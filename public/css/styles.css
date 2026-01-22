@@ -1,0 +1,204 @@
+/* Custom Scrollbar for better aesthetics */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #e5e7eb;
+    border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #d1d5db;
+}
+
+/* Animations */
+.animate-in {
+    animation-fill-mode: both;
+}
+
+.fade-in {
+    animation-name: fadeIn;
+}
+
+.zoom-in {
+    animation-name: zoomIn;
+}
+
+.slide-in-from-bottom-6 {
+    animation-name: slideInBottom;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Standardized Typography Classes */
+.h1-hero {
+    font-size: 3rem;
+    /* text-5xl */
+    font-weight: 900;
+    /* font-black */
+    letter-spacing: -0.05em;
+    /* tracking-tighter */
+    line-height: 0.9;
+}
+
+@media (min-width: 768px) {
+    .h1-hero {
+        font-size: 4.5rem;
+    }
+
+    /* md:text-7xl */
+}
+
+@media (min-width: 1024px) {
+    .h1-hero {
+        font-size: 6rem;
+    }
+
+    /* lg:text-8xl */
+}
+
+.h2-section {
+    font-size: 2.25rem;
+    /* text-4xl */
+    line-height: 2.5rem;
+    font-weight: 900;
+    /* font-black */
+    letter-spacing: -0.025em;
+    /* tracking-tight */
+}
+
+@media (min-width: 768px) {
+    .h2-section {
+        font-size: 3rem;
+        line-height: 1;
+    }
+
+    /* md:text-5xl */
+}
+
+.h3-subsection {
+    font-size: 1.5rem;
+    /* text-2xl */
+    line-height: 2rem;
+    font-weight: 700;
+    /* font-bold */
+    letter-spacing: -0.025em;
+    /* tracking-tight */
+}
+
+@media (min-width: 768px) {
+    .h3-subsection {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+
+    /* md:text-3xl */
+}
+
+.h4-card {
+    font-size: 1.25rem;
+    /* text-xl */
+    line-height: 1.75rem;
+    font-weight: 700;
+    /* font-bold */
+    letter-spacing: -0.025em;
+    /* tracking-tight */
+}
+
+/* Card Standardization Classes */
+.card-interactive-lg {
+    border-radius: 2.5rem;
+    padding: 2.5rem;
+    min-height: 340px;
+    background-color: #f9fafb;
+    /* gray-50 */
+    border: 1px solid transparent;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-interactive-lg:hover {
+    background-color: #ffffff;
+    border-color: #f3f4f6;
+    /* gray-100 */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.card-interactive-md {
+    border-radius: 2rem;
+    padding: 2rem;
+    min-height: 240px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    /* gray-200 */
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.card-interactive-md:hover {
+    border-color: #000000;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.card-info {
+    border-radius: 1.75rem;
+    padding: 2rem;
+    background-color: #f9fafb;
+    /* gray-50 */
+    border: 1px solid #f3f4f6;
+    /* gray-100 */
+    transition: all 0.4s ease;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.card-info:hover {
+    background-color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}

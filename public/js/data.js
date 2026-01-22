@@ -1,0 +1,168 @@
+// --- 1. DATA LAYER (Konten Global) ---
+
+window.CHAPTERS = [
+  { id: '1.1', title: 'Pengenalan Sains', number: '1.1', locked: true },
+  { id: '1.2', title: 'Makmal Sains dan Langkah Keselamatan', number: '1.2', locked: false }, // Satu-satunya yang aktif
+  { id: '1.3', title: 'Kuantiti Fizik & Unit', number: '1.3', locked: true },
+  { id: '1.4', title: 'Alat Pengukur', number: '1.4', locked: true },
+  { id: '1.5', title: 'Ketumpatan', number: '1.5', locked: true },
+  { id: '1.6', title: 'Langkah Penyiasatan', number: '1.6', locked: true },
+  { id: '1.7', title: 'Sikap Saintifik', number: '1.7', locked: true },
+];
+
+window.LEVEL_1_CHAPTERS = [
+  { id: '1.0', title: 'Bab 1: Pengenalan kepada Penyiasatan Saintifik', active: true },
+  { id: '2.0', title: 'Bab 2: Sel Sebagai Unit Asas Hidupan', active: false },
+  { id: '3.0', title: 'Bab 3: Koordinasi dan Gerak Balas', active: false }
+];
+
+window.LEVEL_2_SUBCHAPTERS = [
+  { id: '1.1', parentId: '1.0', title: 'Sains adalah Sebahagian daripada Kehidupan Harian' },
+  { id: '1.2', parentId: '1.0', title: 'Makmal Sains Anda' },
+  { id: '1.3', parentId: '1.0', title: 'Kuantiti Fizik dan Unitnya' },
+  { id: '1.4', parentId: '1.0', title: 'Penggunaan Alat Pengukur' },
+  { id: '1.5', parentId: '1.0', title: 'Ketumpatan' },
+  { id: '1.6', parentId: '1.0', title: 'Langkah dalam Penyiasatan Saintifik' },
+  { id: '1.7', parentId: '1.0', title: 'Sikap Saintifik dan Nilai Murni' }
+];
+
+window.LEVEL_3_TOPICS = [
+  {
+    id: '1.2.1',
+    parentId: '1.2',
+    number: '1.2.1',
+    title: 'Peraturan Makmal',
+    desc: 'Menjelaskan peraturan dan langkah keselamatan di dalam makmal sains',
+    transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh sebab pelbagai radas dan bahan digunakan di dalam makmal, aspek keselamatan amat penting.",
+    contentPages: [
+      { type: 'video', title: 'Pengenalan Peraturan', content: 'Video pengenalan tentang peraturan asas makmal.' },
+      { type: 'text', title: 'Senarai Peraturan', content: '1. Jangan makan/minum. 2. Pakai kasut bertutup. 3. Ikat rambut panjang.' },
+      { type: 'interactive', title: 'Situasi Bahaya', content: 'Kenal pasti situasi bahaya dalam gambar ini.' }
+    ]
+  },
+  {
+    id: '1.2.2',
+    parentId: '1.2',
+    number: '1.2.2',
+    title: 'Peralatan Keselamatan',
+    desc: 'Menyenaraikan peralatan keselamatan di dalam makmal sains',
+    transcript: "Setiap makmal sains dilengkapi dengan peralatan keselamatan untuk melindungi murid semasa menjalankan eksperimen.",
+    contentPages: [
+      { type: 'video', title: 'Peralatan Perlindungan', content: 'Video tentang PPE (Personal Protective Equipment).' },
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.' }
+    ]
+  },
+  {
+    id: '1.2.3',
+    parentId: '1.2',
+    number: '1.2.3',
+    title: 'Fungsi Radas',
+    desc: 'Mengenal pasti dan menyatakan fungsi radas',
+    transcript: "Di dalam makmal sains, terdapat pelbagai radas yang digunakan semasa eksperimen dijalankan.",
+    contentPages: [
+      { type: 'video', title: 'Jenis-jenis Radas', content: 'Video pengenalan radas kaca dan radas pemanas.' }
+    ]
+  },
+  {
+    id: '1.2.4',
+    parentId: '1.2',
+    number: '1.2.4',
+    title: 'Lukisan Saintifik',
+    desc: 'Melukis, melabel serta menamakan radas dan rajah saintifiknya',
+    transcript: "Dalam sains, lukisan digunakan untuk menyampaikan maklumat dengan jelas dan tepat.",
+    contentPages: [
+      { type: 'video', title: 'Teknik Melukis', content: 'Cara melukis radas dengan betul (2D).' }
+    ]
+  },
+  {
+    id: '1.2.5',
+    parentId: '1.2',
+    number: '1.2.5',
+    title: 'Simbol Amaran',
+    desc: 'Mengenal pasti simbol amaran bahaya di dalam makmal sains dan contohnya',
+    transcript: "Di dalam makmal sains, simbol digunakan untuk memberi amaran tentang bahaya.",
+    contentPages: [
+      { type: 'video', title: 'Simbol Bahaya', content: 'Kenali simbol bahan beracun, mudah terbakar, dll.' }
+    ]
+  }
+];
+
+window.OBJECTIVES_LIST = [
+  "Mengenal pasti dan menyatakan fungsi radas yang digunakan di dalam makmal sains.",
+  "Mengenal pasti simbol amaran bahaya serta contoh bahan berbahaya di dalam makmal.",
+  "Melukis dan melabel radas yang biasa digunakan di dalam makmal serta mengelaskan radas berdasarkan kegunaannya.",
+  "Menjustifikasikan peraturan dan langkah keselamatan di dalam makmal sains."
+];
+
+window.ACTIVITY_DATA = [
+  {
+    id: 1,
+    question: "Seorang murid menjalankan eksperimen untuk mengukur isipadu cecair.",
+    correct: true,
+    feedback: "Betul. Makmal sains digunakan untuk menjalankan eksperimen."
+  },
+  {
+    id: 2,
+    question: "Seorang murid makan dan minum semasa berada di makmal sains.",
+    correct: false,
+    feedback: "Tidak. Makan dan minum tidak dibenarkan di dalam makmal sains."
+  }
+];
+
+window.QUIZ_QUESTIONS = [
+  {
+    id: 1,
+    question: "Apakah fungsi utama makmal sains?",
+    options: [
+      "Tempat menjalankan aktiviti hiburan",
+      "Tempat menjalankan eksperimen sains",
+      "Tempat menyimpan makanan",
+      "Tempat berehat"
+    ],
+    correctIndex: 1
+  },
+  {
+    id: 2,
+    question: "Antara berikut, yang manakah dibenarkan di dalam makmal sains?",
+    options: [
+      "Makan dan minum",
+      "Bermain permainan video",
+      "Menjalankan eksperimen mengikut arahan guru",
+      "Berlari di dalam makmal"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 3,
+    question: "Mengapakah murid tidak dibenarkan makan dan minum di dalam makmal sains?",
+    options: [
+      "Menjaga kebersihan makmal",
+      "Mengelakkan pembaziran makanan",
+      "Mengelakkan risiko pencemaran dan kemalangan",
+      "Mengikut peraturan sekolah semata-mata"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 4,
+    question: "Apakah kemudahan yang terdapat di dalam makmal sains untuk membersihkan radas?",
+    options: [
+      "Almari",
+      "Sink",
+      "Meja",
+      "Rak"
+    ],
+    correctIndex: 1
+  },
+  {
+    id: 5,
+    question: "Situasi manakah menunjukkan penggunaan makmal sains yang betul?",
+    options: [
+      "Murid menonton video permainan",
+      "Murid menjalankan eksperimen untuk mengukur isipadu cecair",
+      "Murid makan bersama rakan",
+      "Murid berehat selepas kelas"
+    ],
+    correctIndex: 1
+  }
+];

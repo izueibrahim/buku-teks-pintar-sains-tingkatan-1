@@ -1,0 +1,59 @@
+window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+  const ModernShell = window.ModernShell;
+  const OBJECTIVES_LIST = window.OBJECTIVES_LIST;
+  const getIcon = window.getIcon;
+
+  const renderContent = () => {
+    const content = document.createElement('div');
+    content.className = "flex-1 flex flex-col md:flex-row h-full overflow-hidden";
+
+    content.innerHTML = `
+        <!-- Left: Intro / Header -->
+        <div class="w-full md:w-[400px] bg-gray-50 p-12 flex flex-col justify-center border-r border-gray-100">
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Bab 1</span>
+          <h2 class="h2-section text-gray-900 mb-8 leading-none">
+            Standard<br/>Pembelajaran
+          </h2>
+          <div class="w-16 h-2 bg-black mb-8"></div>
+          <p class="text-gray-500 text-sm leading-relaxed font-medium">
+            Objektif pembelajaran bagi bab ini merangkumi pengenalan radas, simbol amaran, dan langkah keselamatan.
+          </p>
+        </div>
+
+        <!-- Right: Objectives List -->
+        <div class="flex-1 bg-white p-12 md:p-20 flex flex-col justify-center relative overflow-y-auto">
+          <div class="max-w-3xl space-y-10">
+            ${OBJECTIVES_LIST.map((obj, i) => `
+              <div class="flex gap-6 items-start group animate-in slide-in-from-right" style="animation-delay: ${i * 100}ms">
+                <div class="flex-shrink-0 w-3 h-3 mt-2.5 rounded-full bg-black group-hover:scale-150 transition-transform duration-300"></div>
+                <p class="text-xl md:text-2xl text-gray-800 font-medium leading-tight tracking-tight group-hover:text-black transition-colors">
+                  ${obj}
+                </p>
+              </div>
+            `).join('')}
+            <div class="pt-16">
+              <button id="next-btn"
+                class="px-10 py-5 bg-gray-900 text-white font-bold rounded-full hover:bg-black transition-all flex items-center justify-center gap-3 text-lg shadow-lg hover:translate-x-2 w-full md:w-auto"
+              >
+                Mula Video Intro ${getIcon('ChevronRight', { size: 20 })}
+              </button>
+            </div>
+          </div>
+        </div>
+    `;
+
+    content.querySelector('#next-btn').addEventListener('click', onNext);
+
+    return content;
+  };
+
+  return ModernShell({
+    children: renderContent(),
+    onHome, onBack, canGoBack,
+    title: "Standard Pembelajaran",
+    breadcrumbs,
+    showSidebar: true,
+    onSelectTopic,
+    activeTopicId
+  });
+};

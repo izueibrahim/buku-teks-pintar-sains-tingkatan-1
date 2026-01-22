@@ -1,0 +1,224 @@
+window.ModernShell = function ({
+  children, showHome = true, onHome, onBack, canGoBack, title, breadcrumbs = [],
+  showSidebar = true, onSelectTopic, activeTopicId
+}) {
+  const getIcon = window.getIcon;
+  const LEVEL_1_CHAPTERS = window.LEVEL_1_CHAPTERS;
+  const LEVEL_2_SUBCHAPTERS = window.LEVEL_2_SUBCHAPTERS;
+  const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
+
+  // Persist sidebar state globally or locally within the session
+  if (window.isSidebarCollapsed === undefined) {
+    window.isSidebarCollapsed = true; // Default to collapsed
+  }
+
+  // Persist expanded states
+  if (!window.expandedL1) window.expandedL1 = ['1.0'];
+  if (!window.expandedL2) window.expandedL2 = ['1.2'];
+
+  const toggleCollapse = () => {
+    window.isSidebarCollapsed = !window.isSidebarCollapsed;
+    window.app.render(); // Re-render from app instance
+  };
+
+  const toggleL1 = (id) => {
+    if (window.expandedL1.includes(id)) {
+      window.expandedL1 = window.expandedL1.filter(x => x !== id);
+    } else {
+      window.expandedL1.push(id);
+    }
+    window.app.render();
+  };
+
+  const toggleL2 = (id) => {
+    if (window.expandedL2.includes(id)) {
+      window.expandedL2 = window.expandedL2.filter(x => x !== id);
+    } else {
+      window.expandedL2.push(id);
+    }
+    window.app.render();
+  };
+
+  const renderSidebar = () => {
+    const isCollapsed = window.isSidebarCollapsed;
+    const sidebar = document.createElement('div');
+    sidebar.className = `relative flex flex-col border-r border-gray-100 bg-white transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[70px]' : 'w-[320px]'} flex-shrink-0 h-full z-20 shadow-sm`;
+
+    let innerHTML = `
+      <div class="p-4 border-b border-gray-100 flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
+         ${!isCollapsed ? `<h3 class="font-bold text-gray-400 text-xs tracking-widest uppercase whitespace-nowrap pl-2">Senarai Topik</h3>` : ''}
+         <button id="toggle-sidebar" class="p-2 hover:bg-gray-100 rounded-lg text-gray-500 transition-colors">
+           ${isCollapsed ? getIcon('PanelLeftOpen', { size: 20 }) : getIcon('PanelLeftClose', { size: 20 })}
+         </button>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto custom-scrollbar">
+    `;
+
+    if (!isCollapsed) {
+      LEVEL_1_CHAPTERS.forEach(l1 => {
+        const isExp1 = window.expandedL1.includes(l1.id);
+        innerHTML += `
+          <div>
+            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm text-gray-800 border-b border-gray-50">
+              ${l1.title}
+              <div class="transition-transform ${isExp1 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 16 })}</div>
+            </button>
+            ${isExp1 ? `
+              <div class="bg-gray-50/50">
+                ${LEVEL_2_SUBCHAPTERS.filter(l2 => l2.parentId === l1.id).map(l2 => {
+          const isExp2 = window.expandedL2.includes(l2.id);
+          return `
+                    <div key="${l2.id}">
+                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-gray-100 flex justify-between items-center text-xs font-semibold text-gray-600 border-b border-gray-100">
+                         <span>${l2.id} ${l2.title}</span>
+                         <div class="transition-transform ${isExp2 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 14 })}</div>
+                      </button>
+                      ${isExp2 ? `
+                        <div>
+                          ${LEVEL_3_TOPICS.filter(l3 => l3.parentId === l2.id).map(l3 => `
+                            <button data-l3-id="${l3.id}" class="w-full text-left p-3 pl-12 text-xs font-medium border-l-4 transition-all
+                              ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-gray-500 border-transparent hover:bg-gray-200'}
+                            ">
+                              ${l3.number} ${l3.title}
+                            </button>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+        }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+    } else {
+      LEVEL_3_TOPICS.forEach(l3 => {
+        innerHTML += `
+           <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-gray-100 text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-gray-400'}" title="${l3.title}">
+             ${l3.number}
+           </button>
+        `;
+      });
+    }
+
+    innerHTML += `</div>`;
+    sidebar.innerHTML = innerHTML;
+
+    // Listeners
+    sidebar.querySelector('#toggle-sidebar').addEventListener('click', toggleCollapse);
+    if (!isCollapsed) {
+      sidebar.querySelectorAll('[data-l1]').forEach(btn => {
+        btn.addEventListener('click', () => toggleL1(btn.dataset.l1));
+      });
+      sidebar.querySelectorAll('[data-l2]').forEach(btn => {
+        btn.addEventListener('click', () => toggleL2(btn.dataset.l2));
+      });
+    }
+    sidebar.querySelectorAll('[data-l3-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const topic = LEVEL_3_TOPICS.find(t => t.id === btn.dataset.l3Id);
+        if (onSelectTopic) onSelectTopic(topic);
+      });
+    });
+
+    return sidebar;
+  };
+
+  const container = document.createElement('div');
+  container.className = "min-h-screen bg-white text-gray-900 font-sans flex flex-col selection:bg-black selection:text-white";
+
+  container.innerHTML = `
+    <!-- Bilah Navigasi -->
+    <nav class="px-8 py-6 flex justify-between items-center border-b border-gray-100 sticky top-0 bg-white/80 backdrop-blur-md z-50">
+      <div class="flex items-center gap-6">
+        <div id="nav-back-container"></div>
+        <div class="flex flex-col">
+          <span class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-1">Sains Tingkatan 1</span>
+          <h1 class="text-xl font-black tracking-tight text-gray-900">${title || ''}</h1>
+        </div>
+      </div>
+      
+      <div id="nav-home-container"></div>
+    </nav>
+
+    <!-- Breadcrumbs Section -->
+    <div id="breadcrumbs-container"></div>
+
+    <!-- Main Layout Area with Sidebar -->
+    <div class="flex-1 flex flex-row relative overflow-hidden h-full">
+      <div id="sidebar-target" class="h-full"></div>
+      <main id="main-content" class="flex-1 flex flex-col relative overflow-y-auto">
+        <!-- Children injected here -->
+      </main>
+    </div>
+  `;
+
+  // Inject Back Button
+  if (canGoBack) {
+    const backBtn = document.createElement('button');
+    backBtn.className = "p-3 rounded-full hover:bg-gray-100 transition-colors border border-transparent hover:border-gray-200";
+    backBtn.title = "Kembali (Back)";
+    backBtn.innerHTML = getIcon('ArrowLeft', { size: 24 });
+    backBtn.addEventListener('click', onBack);
+    container.querySelector('#nav-back-container').appendChild(backBtn);
+  }
+
+  // Inject Home Button
+  if (showHome) {
+    const homeBtn = document.createElement('button');
+    homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
+    homeBtn.innerHTML = `
+      ${getIcon('Home', { size: 16 })}
+      <span>Kembali ke Utama</span>
+    `;
+    homeBtn.addEventListener('click', onHome);
+    container.querySelector('#nav-home-container').appendChild(homeBtn);
+  }
+
+  // Inject Breadcrumbs
+  if (breadcrumbs.length > 0) {
+    const bcContainer = container.querySelector('#breadcrumbs-container');
+    bcContainer.className = "px-8 py-3 bg-gray-50 border-b border-gray-100 flex items-center gap-2 text-xs font-medium text-gray-500 overflow-x-auto";
+
+    const homeCrumb = document.createElement('span');
+    homeCrumb.className = "flex items-center gap-1 hover:text-black cursor-pointer transition-colors";
+    homeCrumb.textContent = "Utama";
+    homeCrumb.addEventListener('click', onHome);
+    bcContainer.appendChild(homeCrumb);
+
+    breadcrumbs.forEach((crumb, index) => {
+      const sep = document.createElement('div');
+      sep.className = "flex items-center gap-2";
+      sep.innerHTML = `<div class="text-gray-400">${getIcon('ChevronRight', { size: 12 })}</div>`;
+      bcContainer.appendChild(sep);
+
+      const span = document.createElement('span');
+      // Current page is last index, other pages are clickable
+      const isLast = index === breadcrumbs.length - 1;
+      span.className = `whitespace-nowrap ${isLast ? 'text-black font-bold' : 'hover:text-black cursor-pointer transition-colors'}`;
+      span.textContent = crumb.label;
+
+      if (!isLast && crumb.view) {
+        span.addEventListener('click', () => {
+          // Access app instance from window to navigate
+          if (window.app) window.app.navigate(crumb.view);
+        });
+      }
+      bcContainer.appendChild(span);
+    });
+  }
+
+  // Inject Sidebar
+  if (showSidebar) {
+    container.querySelector('#sidebar-target').appendChild(renderSidebar());
+  } else {
+    container.querySelector('#sidebar-target').remove();
+  }
+
+  // Inject Children
+  container.querySelector('#main-content').appendChild(children);
+
+  return container;
+};

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Pintar - Sains Tingkatan 1</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'zoom-in': 'zoomIn 0.5s ease-out',
+                        'slide-in-bottom': 'slideInBottom 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        zoomIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        slideInBottom: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <!-- Icons (Heroicons - Local via icons.js) -->
+    <script src="js/icons.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-white text-gray-900 font-sans selection:bg-black selection:text-white overflow-hidden">
+    <div id="app" class="h-screen w-full flex flex-col">
+        <!-- App content will be rendered here -->
+    </div>
+
+    <!-- Scripts Ordered for Dependency Management -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+
+    <!-- Components -->
+    <script src="js/components/ModernShell.js"></script>
+    <script src="js/components/TitleScreen.js"></script>
+    <script src="js/components/TocScreen.js"></script>
+    <script src="js/components/VideoIntroScreen.js"></script>
+    <script src="js/components/TopicSelectionScreen.js"></script>
+    <script src="js/components/ObjectivesScreen.js"></script>
+    <script src="js/components/MenuScreen.js"></script>
+    <script src="js/components/ActivitySelectionScreen.js"></script>
+    <script src="js/components/SummaryScreens.js"></script>
+    <script src="js/components/GameScreen.js"></script>
+    <script src="js/components/InteractiveScreen.js"></script>
+    <script src="js/components/QuizScreen.js"></script>
+    <script src="js/components/WatchScreen.js"></script>
+
+    <!-- Main App -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+class App {
+    constructor() {
+        this.view = 'title'; // Start at Title Page (Cover)
+        this.selectedTopic = null;
+        this.watchCurrentPage = 0;
+        this.history = [];
+        this.nextModule = null;
+        this.appElement = document.getElementById('app');
+        this.init();
+    }
+
+    init() {
+        this.render();
+    }
+
+    navigate(view, addToHistory = true) {
+        if (addToHistory) {
+            this.history.push({ view: this.view, selectedTopic: this.selectedTopic, nextModule: this.nextModule });
+        }
+        this.view = view;
+        this.render();
+    }
+
+    goBack() {
+        if (this.history.length > 0) {
+            const lastState = this.history.pop();
+            this.view = lastState.view;
+            this.selectedTopic = lastState.selectedTopic;
+            this.watchCurrentPage = lastState.watchCurrentPage || 0;
+            this.nextModule = lastState.nextModule;
+            this.render();
+        }
+    }
+
+    goHome() {
+        this.history = [];
+        this.view = 'title';
+        this.selectedTopic = null;
+        this.watchCurrentPage = 0;
+        this.nextModule = null;
+        this.render();
+    }
+
+    getBreadcrumbs() {
+        if (this.view === 'title') return [];
+
+        let crumbs = [];
+
+        if (this.view === 'toc') {
+            crumbs = [{ label: 'Pilih Bab', view: 'toc' }];
+        } else if (this.view === 'menu') {
+            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Menu', view: 'menu' }];
+        } else if (this.view === 'objectives') {
+            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Objektif', view: 'objectives' }];
+        } else if (this.view === 'topic_selection') {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Pilih Topik', view: 'topic_selection' }];
+        } else if (this.view === 'watch') {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Tonton', view: 'topic_selection' }];
+            if (this.selectedTopic) {
+                crumbs.push({ label: this.selectedTopic.number, view: 'watch' });
+                crumbs.push({ label: `Halaman ${this.watchCurrentPage + 1}`, view: 'watch' });
+            }
+        } else if (this.view === 'activity') {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Aktiviti', view: 'topic_selection' }];
+            const stepNum = (window.currentActivityStep || 0) + 1;
+            crumbs.push({ label: `Soalan ${stepNum}`, view: 'activity' });
+        } else if (this.view === 'quiz') {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Penilaian', view: 'quiz' }];
+            const qNum = (window.quizCurrentQ || 0) + 1;
+            crumbs.push({ label: `Soalan ${qNum}`, view: 'quiz' });
+        } else if (this.view === 'summary_selection' || this.view.startsWith('summary_')) {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Rumusan', view: 'summary_selection' }];
+            if (this.view === 'summary_intipati') crumbs.push({ label: 'Intipati', view: 'summary_intipati' });
+            if (this.view === 'summary_glosari') crumbs.push({ label: 'Glosari', view: 'summary_glosari' });
+        }
+
+        return crumbs;
+    }
+
+    handleTopicSelection(topic) {
+        this.selectedTopic = topic;
+        this.watchCurrentPage = 0; // Reset pagination when topic changes
+        if (this.view === 'topic_selection') {
+            this.navigate(this.nextModule || 'watch');
+        } else {
+            this.render();
+        }
+    }
+
+    render() {
+        this.appElement.innerHTML = '';
+        let screen;
+
+        const commonProps = {
+            onHome: () => this.goHome(),
+            onBack: () => this.goBack(),
+            canGoBack: this.history.length > 0,
+            selectedTopic: this.selectedTopic,
+            watchCurrentPage: this.watchCurrentPage,
+            breadcrumbs: this.getBreadcrumbs(),
+            onSelectTopic: (topic) => this.handleTopicSelection(topic),
+            activeTopicId: this.selectedTopic?.id
+        };
+
+        switch (this.view) {
+            case 'title':
+                screen = window.TitleScreen({
+                    onStart: () => this.navigate('toc'),
+                    onBack: this.history.length > 0 ? () => this.goBack() : undefined
+                });
+                break;
+            case 'toc':
+                screen = window.TocScreen({
+                    ...commonProps,
+                    onSelectChapter: (id) => {
+                        if (id === '1.2') this.navigate('objectives');
+                    }
+                });
+                break;
+            case 'objectives':
+                screen = window.ObjectivesScreen({
+                    ...commonProps,
+                    onNext: () => this.navigate('video_intro')
+                });
+                break;
+            case 'video_intro':
+                screen = window.VideoIntroScreen({
+                    onNext: () => this.navigate('menu')
+                });
+                break;
+            case 'menu':
+                screen = window.MenuScreen({
+                    ...commonProps,
+                    onNavigate: (module) => {
+                        if (module === 'watch' || module === 'activity') {
+                            this.nextModule = module;
+                            this.navigate('topic_selection');
+                        } else {
+                            this.navigate(module);
+                        }
+                    }
+                });
+                break;
+            case 'topic_selection':
+                screen = window.TopicSelectionScreen({
+                    ...commonProps,
+                    onSelectTopic: (topic) => this.handleTopicSelection(topic)
+                });
+                break;
+            case 'watch':
+                screen = window.WatchScreen({
+                    ...commonProps,
+                    onTopicChange: (topic) => this.handleTopicSelection(topic)
+                });
+                break;
+            case 'activity':
+                screen = window.InteractiveScreen({
+                    ...commonProps
+                });
+                break;
+            case 'quiz':
+                screen = window.QuizScreen({
+                    ...commonProps
+                });
+                break;
+            case 'summary_selection':
+                screen = window.SummarySelectionScreen({
+                    ...commonProps,
+                    onNavigate: (module) => this.navigate(module)
+                });
+                break;
+            case 'summary_intipati':
+                screen = window.SummaryIntipatiScreen({ ...commonProps });
+                break;
+            case 'summary_glosari':
+                screen = window.SummaryGlosariScreen({ ...commonProps });
+                break;
+            default:
+                screen = document.createElement('div');
+                screen.className = "p-10 text-center";
+                screen.innerHTML = `<h1 class="text-2xl font-bold">Laman ${this.view} sedang dibangunkan.</h1>`;
+        }
+
+        this.appElement.appendChild(screen);
+        if (window.refreshIcons) window.refreshIcons();
+        window.scrollTo(0, 0);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.app = new App();
+});
