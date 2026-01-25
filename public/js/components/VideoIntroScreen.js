@@ -4,30 +4,60 @@ window.VideoIntroScreen = function ({ onNext }) {
   container.className = "h-screen w-full bg-black flex flex-col items-center justify-center relative overflow-hidden";
 
   container.innerHTML = `
-    <!-- Mock Video UI -->
-    <div class="absolute inset-0 flex items-center justify-center">
-      <div class="w-full h-full bg-gray-900 flex items-center justify-center relative">
-         <span class="opacity-50 animate-pulse">${getIcon('PlayCircle', { size: 80, className: 'text-white' })}</span>
-         <span class="absolute bottom-10 text-white text-sm font-bold tracking-widest uppercase">Memainkan Video Pengenalan...</span>
-      </div>
-      
-      <!-- Skip Button -->
-      <button 
-        id="btn-skip"
-        class="absolute bottom-8 right-8 px-6 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white text-sm font-bold transition-all z-20"
+    <!-- Video Player -->
+    <div class="absolute inset-0 flex items-center justify-center bg-black">
+      <video 
+        id="intro-video"
+        class="w-full h-full object-cover"
+        autoplay 
+        muted 
+        playsinline
       >
-        Langkau Video (Skip)
-      </button>
-    `;
+        <source src="./src/KANDUNGAN 1.2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    
+    <!-- Skip Button -->
+    <button 
+      id="btn-skip"
+      class="absolute bottom-8 right-8 px-6 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white text-sm font-bold transition-all z-20"
+    >
+      Langkau Video (Skip)
+    </button>
+  `;
 
-  // Auto navigate timer
-  const timer = setTimeout(() => {
-    onNext();
-  }, 5000);
+  // // Auto navigate timer
+  // const timer = setTimeout(() => {
+  //   onNext();
+  // }, 15000);
+
+  // Get video element and ensure it plays
+  const videoElement = container.querySelector('video');
+  if (videoElement) {
+    // Attempt to play the video
+    videoElement.play().catch(err => {
+      console.log('Video autoplay prevented:', err);
+    });
+
+    // Click to unmute and show controls
+    videoElement.addEventListener('click', () => {
+      videoElement.muted = false;
+      videoElement.controls = true;
+    });
+
+    // Auto-advance when video ends
+    videoElement.addEventListener('ended', () => {
+      onNext();
+    });
+  }
 
   // Listeners
   container.querySelector('#btn-skip').addEventListener('click', () => {
-    clearTimeout(timer);
+    // Pause video if playing
+    if (videoElement) {
+      videoElement.pause();
+    }
     onNext();
   });
 

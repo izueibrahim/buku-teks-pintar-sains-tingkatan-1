@@ -112,17 +112,82 @@ window.ACTIVITY_DATA = [
 window.QUIZ_QUESTIONS = [
   {
     id: 1,
-    question: "Apakah fungsi utama makmal sains?",
+    question: "Antara berikut, yang manakah merupakan tindakan TIDAK selamat di dalam makmal sains?<br><br><span style='font-size: 0.9em;'>i. Memakai cermin mata keselamatan<br>ii. Berlari di dalam makmal<br>iii. Mengikut arahan guru</span>",
     options: [
-      "Tempat menjalankan aktiviti hiburan",
-      "Tempat menjalankan eksperimen sains",
-      "Tempat menyimpan makanan",
-      "Tempat berehat"
+      "i sahaja",
+      "ii sahaja",
+      "i dan iii",
+      "ii dan iii"
     ],
-    correctIndex: 1
+    correctIndex: 1,
+    explanation: "Berlari di dalam makmal boleh menyebabkan kemalangan dan kecederaan."
   },
   {
     id: 2,
+    question: "Mengapakah peraturan keselamatan makmal perlu dipatuhi?",
+    options: [
+      " Supaya eksperimen siap dengan cepat",
+      "Untuk mengelakkan hukuman",
+      "Untuk mencegah kemalangan dan kecederaan",
+      "Untuk menarik perhatian guru"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 3,
+    question: "Yang manakah merupakan peralatan perlindungan diri?",
+    options: [
+      " i sahaja",
+      "ii sahaja",
+      "i dan iii",
+      "ii dan iii"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 4,
+    question: "Apakah peralatan yang digunakan untuk membilas mata jika terkena bahan kimia?",
+    options: [
+      "Alat pemadam api",
+      "Peti pertolongan cemas",
+      "Stesen basuhan mata",
+      "Kebuk wasap"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 5,
+    question: "Apakah fungsi silinder penyukat?",
+    options: [
+      "Mengukur jisim",
+      "Mengukur suhu",
+      "Mengukur isipadu cecair",
+      "Memanaskan bahan"
+    ],
+    correctIndex: 2
+  },
+  {
+    id: 6,
+    type: 'matching',
+    question: "Pilih fungsi yang betul bagi setiap radas makmal berikut.",
+    rows: [
+      "Silinder penyukat",
+      "Penunu Bunsen",
+      "Bikar"
+    ],
+    columns: [
+      "Mengukur isipadu cecair",
+      "Memanaskan bahan",
+      "Menyimpan bahan"
+    ],
+    correctMapping: {
+      0: 0, // Silinder -> Mengukur
+      1: 1, // Bunsen -> Memanaskan
+      2: 2  // Bikar -> Menyimpan
+    }
+  },
+  {
+    id: 7,
     question: "Antara berikut, yang manakah dibenarkan di dalam makmal sains?",
     options: [
       "Makan dan minum",
@@ -133,7 +198,7 @@ window.QUIZ_QUESTIONS = [
     correctIndex: 2
   },
   {
-    id: 3,
+    id: 8,
     question: "Mengapakah murid tidak dibenarkan makan dan minum di dalam makmal sains?",
     options: [
       "Menjaga kebersihan makmal",
@@ -144,7 +209,7 @@ window.QUIZ_QUESTIONS = [
     correctIndex: 2
   },
   {
-    id: 4,
+    id: 9,
     question: "Apakah kemudahan yang terdapat di dalam makmal sains untuk membersihkan radas?",
     options: [
       "Almari",
@@ -155,7 +220,7 @@ window.QUIZ_QUESTIONS = [
     correctIndex: 1
   },
   {
-    id: 5,
+    id: 10,
     question: "Situasi manakah menunjukkan penggunaan makmal sains yang betul?",
     options: [
       "Murid menonton video permainan",

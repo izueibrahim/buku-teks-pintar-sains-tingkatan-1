@@ -1,11 +1,7 @@
 class App {
     constructor() {
-        this.view = 'title'; // Start at Title Page (Cover)
-        this.selectedTopic = null;
-        this.watchCurrentPage = 0;
-        this.history = [];
-        this.nextModule = null;
         this.appElement = document.getElementById('app');
+        this.loadState(); // Load state from storage or defaults
         this.init();
     }
 
@@ -13,11 +9,65 @@ class App {
         this.render();
     }
 
+    saveState() {
+        const state = {
+            view: this.view,
+            selectedTopic: this.selectedTopic,
+            watchCurrentPage: this.watchCurrentPage,
+            history: this.history,
+            nextModule: this.nextModule,
+            // Global state persistence
+            quizGameState: window.quizGameState,
+            quizCurrentQ: window.quizCurrentQ,
+            quizScore: window.quizScore,
+            quizMatchingAnswers: window.quizMatchingAnswers,
+            quizShowFeedback: window.quizShowFeedback,
+            currentActivityStep: window.currentActivityStep
+        };
+        localStorage.setItem('appState', JSON.stringify(state));
+    }
+
+    loadState() {
+        const saved = localStorage.getItem('appState');
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                this.view = state.view || 'title';
+                this.selectedTopic = state.selectedTopic || null;
+                this.watchCurrentPage = state.watchCurrentPage || 0;
+                this.history = state.history || [];
+                this.nextModule = state.nextModule || null;
+
+                // Restore global state
+                window.quizGameState = state.quizGameState;
+                window.quizCurrentQ = state.quizCurrentQ;
+                window.quizScore = state.quizScore;
+                window.quizMatchingAnswers = state.quizMatchingAnswers;
+                window.quizShowFeedback = state.quizShowFeedback;
+                window.currentActivityStep = state.currentActivityStep;
+            } catch (e) {
+                console.error("Failed to load state", e);
+                this.resetState();
+            }
+        } else {
+            this.resetState();
+        }
+    }
+
+    resetState() {
+        this.view = 'title';
+        this.selectedTopic = null;
+        this.watchCurrentPage = 0;
+        this.history = [];
+        this.nextModule = null;
+    }
+
     navigate(view, addToHistory = true) {
         if (addToHistory) {
             this.history.push({ view: this.view, selectedTopic: this.selectedTopic, nextModule: this.nextModule });
         }
         this.view = view;
+        this.saveState(); // Save after navigation
         this.render();
     }
 
@@ -28,6 +78,7 @@ class App {
             this.selectedTopic = lastState.selectedTopic;
             this.watchCurrentPage = lastState.watchCurrentPage || 0;
             this.nextModule = lastState.nextModule;
+            this.saveState();
             this.render();
         }
     }
@@ -38,6 +89,7 @@ class App {
         this.selectedTopic = null;
         this.watchCurrentPage = 0;
         this.nextModule = null;
+        this.saveState();
         this.render();
     }
 
@@ -80,6 +132,7 @@ class App {
     handleTopicSelection(topic) {
         this.selectedTopic = topic;
         this.watchCurrentPage = 0; // Reset pagination when topic changes
+        this.saveState(); // Save on topic change
         if (this.view === 'topic_selection') {
             this.navigate(this.nextModule || 'watch');
         } else {
@@ -135,6 +188,10 @@ class App {
                         if (module === 'watch' || module === 'activity') {
                             this.nextModule = module;
                             this.navigate('topic_selection');
+                            this.appElement.appendChild(screen);
+                            if (window.refreshIcons) window.refreshIcons();
+                            window.scrollTo(0, 0);
+                            this.saveState(); // Save after render to capture general updates
                         } else {
                             this.navigate(module);
                         }
