@@ -1,10 +1,10 @@
-version: 41
+version: 35
+
 jobs:
-  deploy_main:
-    name: Deploy to Lightsail (main)
+  - name: deploy-main
     triggers:
-      - event: branch_updated
-        branches: main
+      - branch_updated:
+          branches: main
 
     steps:
       - checkout
@@ -12,28 +12,18 @@ jobs:
       - run: |
           set -e
 
-          # Install tools (runner image/agent may already have these;
-          # keep it for safety)
-          if command -v apt-get >/dev/null 2>&1; then
-            sudo apt-get update -y
-            sudo apt-get install -y rsync openssh-client
-          fi
-
-          # Write SSH key
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          echo "$DEPLOY_SSH_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
 
-          # Trust host key (simple POC approach)
+          # write private key from secret
+          echo "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          # trust host key (POC-friendly)
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
-          # Deploy static files
+          # deploy static site
           rsync -avz --delete ./public/ ${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/html/
 
-          # Reload nginx (requires sudoers NOPASSWD rule)
+          # reload nginx
           ssh ${DEPLOY_USER}@${DEPLOY_HOST} "sudo systemctl reload nginx"
-    environment:
-      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
