@@ -1,4 +1,4 @@
-version: 35
+version: 41
 jobs:
   deploy_main:
     name: Deploy to Lightsail (main)
