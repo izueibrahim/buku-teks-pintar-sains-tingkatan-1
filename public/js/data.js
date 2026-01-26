@@ -135,14 +135,14 @@ window.QUIZ_QUESTIONS = [
   },
   {
     id: 3,
-    question: "Yang manakah merupakan peralatan perlindungan diri?",
+    question: "Yang manakah merupakan peralatan perlindungan diri?<br><br><span style='font-size: 0.9em;'>i.Cermin mata keselamatan<br>ii.Kot makmal<br>iii. Termometer </span>",
     options: [
       " i sahaja",
       "ii sahaja",
       "i dan iii",
       "ii dan iii"
     ],
-    correctIndex: 2
+    correctIndex: 0
   },
   {
     id: 4,
@@ -188,45 +188,45 @@ window.QUIZ_QUESTIONS = [
   },
   {
     id: 7,
-    question: "Antara berikut, yang manakah dibenarkan di dalam makmal sains?",
+    question: "Yang manakah merupakan ciri lukisan saintifik yang betul?",
     options: [
-      "Makan dan minum",
-      "Bermain permainan video",
-      "Menjalankan eksperimen mengikut arahan guru",
-      "Berlari di dalam makmal"
+      "Lukisan berbayang",
+      "Garisan label melengkung",
+      "Garisan jelas dan berterusan",
+      "Lukisan berbentuk 3D"
     ],
     correctIndex: 2
   },
   {
     id: 8,
-    question: "Mengapakah murid tidak dibenarkan makan dan minum di dalam makmal sains?",
+    question: "Pernyataan manakah yang BETUL tentang pelabelan rajah saintifik?<br><br><span style='font-size: 0.9em;'>i.Garis label mestilah lurus<br>ii. Garis label tidak boleh bersilang<br> iii.Label ditulis dengan kemas </span>",
     options: [
-      "Menjaga kebersihan makmal",
-      "Mengelakkan pembaziran makanan",
-      "Mengelakkan risiko pencemaran dan kemalangan",
-      "Mengikut peraturan sekolah semata-mata"
+      "i dan iii sahaja",
+      "ii dan iii sahaja",
+      " i dan ii sahaja",
+      "i, ii dan iii"
     ],
-    correctIndex: 2
+    correctIndex: 3
   },
   {
     id: 9,
-    question: "Apakah kemudahan yang terdapat di dalam makmal sains untuk membersihkan radas?",
+    question: "Simbol manakah menunjukkan bahan mudah terbakar?",
     options: [
-      "Almari",
-      "Sink",
-      "Meja",
-      "Rak"
+      "Simbol tengkorak",
+      "Simbol api",
+      "Simbol radioaktif",
+      "Simbol biohazard"
     ],
     correctIndex: 1
   },
   {
     id: 10,
-    question: "Situasi manakah menunjukkan penggunaan makmal sains yang betul?",
+    question: "Antara berikut, yang manakah merupakan simbol amaran bahaya di dalam makmal?<br><br><span style='font-size: 0.9em;'>i.Bahan bertoksik<br> ii.Bahan radioaktif<br> iii.Bahan kitar semula </span>",
     options: [
-      "Murid menonton video permainan",
-      "Murid menjalankan eksperimen untuk mengukur isipadu cecair",
-      "Murid makan bersama rakan",
-      "Murid berehat selepas kelas"
+      "i dan ii sahaja",
+      "ii dan iii sahaja",
+      "i dan iii sahaja",
+      "i, ii dan iii"
     ],
     correctIndex: 1
   }
