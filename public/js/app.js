@@ -116,6 +116,11 @@ class App {
             crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Aktiviti', view: 'topic_selection' }];
             const stepNum = (window.currentActivityStep || 0) + 1;
             crumbs.push({ label: `Soalan ${stepNum}`, view: 'activity' });
+        } else if (this.view === 'articulate_activity') {
+            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Aktiviti', view: 'topic_selection' }];
+            if (this.selectedTopic) {
+                crumbs.push({ label: this.selectedTopic.number, view: 'articulate_activity' });
+            }
         } else if (this.view === 'quiz') {
             crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Penilaian', view: 'quiz' }];
             const qNum = (window.quizCurrentQ || 0) + 1;
@@ -134,7 +139,9 @@ class App {
         this.watchCurrentPage = 0; // Reset pagination when topic changes
         this.saveState(); // Save on topic change
         if (this.view === 'topic_selection') {
-            this.navigate(this.nextModule || 'watch');
+            // Navigate to articulate_activity when coming from Aktiviti flow
+            const targetView = this.nextModule === 'activity' ? 'articulate_activity' : (this.nextModule || 'watch');
+            this.navigate(targetView);
         } else {
             this.render();
         }
@@ -212,6 +219,11 @@ class App {
                 break;
             case 'activity':
                 screen = window.InteractiveScreen({
+                    ...commonProps
+                });
+                break;
+            case 'articulate_activity':
+                screen = window.ArticulateActivityScreen({
                     ...commonProps
                 });
                 break;
