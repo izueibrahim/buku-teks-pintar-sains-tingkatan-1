@@ -1,0 +1,17 @@
+version: 41
+jobs:
+- name: ci
+  steps:
+  - type: SSHCommandStep
+    name: ssh-bukuteks
+    remoteMachine: 54.255.203.17
+    userName: '@secret:DEPLOY_USER@'
+    privateKeySecret: DEPLOY_SSH_KEY
+    commands: |
+      cd /home/ubuntu/bukuteks
+      ls -la
+    condition: SUCCESSFUL
+    optional: false
+  maxRetries: 3
+  retryDelay: 30
+  timeout: 14400
