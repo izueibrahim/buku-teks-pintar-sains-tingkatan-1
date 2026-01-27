@@ -3,44 +3,65 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
   const getIcon = window.getIcon;
 
   const menuCards = [
-    { id: 'watch', title: 'Tonton & Pelajari', icon: getIcon('Monitor', { size: 24 }), items: ['Animasi', 'Kandungan'], desc: "Video animasi dan nota kandungan." },
-    { id: 'activity', title: 'Aktiviti', icon: getIcon('Activity', { size: 24 }), items: ['Simulasi', 'Latihan'], desc: "Latihan simulasi interaktif." },
-    { id: 'quiz', title: 'Penilaian', icon: getIcon('ClipboardCheck', { size: 24 }), items: ['Kuiz'], desc: "Uji kefahaman anda." },
-    { id: 'summary_selection', title: 'Rumusan', icon: getIcon('FileText', { size: 24 }), items: ['Intipati', 'Glosari'], desc: "Ringkasan padat dan glosari." }
+    { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan'], desc: "Video animasi dan nota kandungan.", color: '#529FBE' },
+    { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Simulasi'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F' },
+    { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972' },
+    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Mind Map'], desc: "Ringkasan padat dan glosari.", color: '#71B17B' }
   ];
 
   const renderContent = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-white overflow-y-auto";
+    content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center";
 
     content.innerHTML = `
         <div class="max-w-[1400px] mx-auto">
-          <div class="mb-10 max-w-2xl">
-            <h2 class="h2-section text-gray-900 mb-4 tracking-tight">Pilih Modul</h2>
-            <p className="text-lg text-gray-400 font-medium">Sila pilih modul di bawah untuk memulakan.</p>
+          <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4">
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">E-Learing Module Selector</span>
+            <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Pilih Modul Pembelajaran</h2>
+            <div class="h-1 w-20 bg-black mx-auto"></div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-8 delay-100">
             ${menuCards.map((card) => `
-              <div class="card-interactive-lg group">
-                <div class="flex justify-between items-start mb-4 relative z-10">
-                  <div class="w-12 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-900 shadow-sm group-hover:scale-110 transition-transform duration-500">
-                    ${card.icon}
-                  </div>
-                  <div class="flex flex-col items-end gap-1">
+              <button
+                data-nav="${card.id}"
+                class="group relative flex flex-col p-10 rounded-[2.5rem] transition-all duration-500 overflow-hidden text-left bg-white border-4 hover:shadow-2xl hover:-translate-y-2 cursor-pointer"
+                style="min-height: 340px; border-color: ${card.color}; color: ${card.color}"
+              >
+                <!-- Watermark Icon -->
+                <div class="absolute -bottom-8 -right-8 opacity-[0.08] group-hover:opacity-[0.15] scale-[2.5] group-hover:scale-[3] transition-all duration-700 pointer-events-none">
+                  ${getIcon(card.icon, { size: 64 })}
+                </div>
+
+                <!-- Header: Badge & Icon -->
+                <div class="flex justify-between items-start mb-6 relative z-10 w-full">
+                  <div class="flex flex-col gap-1.5">
                     ${card.items.map((item) => `
-                      <span class="text-[8px] font-bold tracking-widest uppercase text-white bg-black px-2 py-1 rounded-full">${item}</span>
+                      <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-black tracking-widest uppercase text-white" style="background-color: ${card.color}">
+                        ${item}
+                      </span>
                     `).join('')}
                   </div>
+                  <div class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-900 shadow-sm border border-gray-100 group-hover:scale-110 transition-transform duration-500">
+                    ${getIcon(card.icon, { size: 20 })}
+                  </div>
                 </div>
-                <h3 class="h3-subsection text-gray-900 mb-2 relative z-10">${card.title}</h3>
-                <p class="text-gray-500 mb-4 leading-relaxed text-[10px] font-medium relative z-10 max-w-md line-clamp-2">${card.desc}</p>
-                <div class="mt-auto relative z-10">
-                  <button data-nav="${card.id}" class="flex items-center gap-2 text-xs font-bold text-gray-900 group-hover:gap-4 transition-all duration-300">
-                    Mula <div class="w-5 h-5 rounded-full bg-black text-white flex items-center justify-center">${getIcon('ArrowLeft', { size: 10, className: 'rotate-180' })}</div>
-                  </button>
+
+                <!-- Content -->
+                <div class="relative z-10 mt-auto">
+                  <h3 class="text-2xl font-black mb-3 leading-tight text-gray-900 group-hover:text-black transition-colors">
+                    ${card.title}
+                  </h3>
+                  <p class="text-gray-500 text-xs font-medium leading-relaxed max-w-[200px]">
+                    ${card.desc}
+                  </p>
                 </div>
-                <div class="absolute -bottom-16 -right-16 w-32 h-32 bg-gray-200/50 rounded-full blur-2xl group-hover:bg-gray-200/80 transition-all duration-700"></div>
-              </div>
+
+                <!-- Action Footer -->
+                <div class="mt-8 pt-4 border-t border-gray-100 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
+                  Mula Belajar <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
+                </div>
+              </button>
             `).join('')}
           </div>
         </div>

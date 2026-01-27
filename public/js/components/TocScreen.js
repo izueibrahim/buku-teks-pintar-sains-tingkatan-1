@@ -8,38 +8,59 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
     content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center";
 
     content.innerHTML = `
-        <div class="w-full max-w-6xl">
-          <div class="text-center mb-12 animate-in fade-in slide-in-from-bottom-4">
+        <div class="w-full max-w-7xl">
+          <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 ">
             <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
-            <h2 class="h2-section text-gray-900 mb-6">Pilih Bab Pembelajaran</h2>
+            <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Pilih Bab Pembelajaran</h2>
             <div class="h-1 w-20 bg-black mx-auto"></div>
           </div>
-
-          <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-in fade-in slide-in-from-bottom-8 delay-100">
-            ${CHAPTERS.map((chap) => `
-              <button
-                data-id="${chap.id}"
-                ${chap.locked ? 'disabled' : ''}
-                class="card-interactive-md group ${chap.locked ? 'opacity-60 cursor-not-allowed !bg-gray-50' : ''}"
-              >
-                <div class="flex justify-between items-start w-full">
-                  <span class="text-xs font-black uppercase tracking-wider px-2 py-1 rounded-md ${chap.locked ? 'bg-gray-200 text-gray-500' : 'bg-black text-white'}">
-                    BAB ${chap.number}
+          
+          <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-8 delay-100">
+            ${CHAPTERS.map((chap) => {
+      const isLocked = chap.locked;
+      const chapterNum = chap.id.includes('.') ? chap.id.split('.')[1] : chap.id;
+      return `
+                <button
+                  data-id="${chap.id}"
+                  ${isLocked ? 'disabled' : ''}
+                  class="group relative flex flex-col p-6 rounded-2xl transition-all duration-300 overflow-hidden text-left ${isLocked ? 'bg-gray-50/50 border border-gray-100 opacity-60 cursor-not-allowed' : 'bg-white border border-[#71B17B] border-4 text-[#71B17B] hover:border-[#71B17B] hover:shadow-xl hover:-translate-y-1 cursor-pointer'}"
+                  style="min-height: 160px"
+                >
+                  <!-- Watermark Number -->
+                  <span class="absolute bottom-4 right-2 text-9xl font-black tracking-tighter select-none pointer-events-none ${isLocked ? 'text-black opacity-[0.03] ' : 'text-[#F06972] opacity-[0.20]'}">
+                    ${chapterNum} 
                   </span>
-                  ${chap.locked ? getIcon('Lock', { size: 16, className: 'text-gray-300' }) : ''}
-                </div>
-                
-                <h3 class="h3-subsection mt-3 text-left ${chap.locked ? 'text-gray-400' : 'text-gray-900'}">
-                  ${chap.title}
-                </h3>
-                
-                ${!chap.locked ? `
-                  <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span class="rotate-180 inline-block text-black">${getIcon('ArrowLeft', { size: 18 })}</span>
+
+                  <!-- Header: Badge & Status -->
+                  <div class="flex justify-between items-start mb-4 relative z-10">
+                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-widest uppercase ${isLocked ? 'bg-gray-200 text-gray-500' : 'bg-[#F06972] text-white'}">
+                      BAB ${chap.id}
+                    </span>
+                    ${isLocked ?
+          getIcon('Lock', { size: 14, className: 'text-gray-400' }) :
+          `<div class="flex items-center gap-1.5">
+                         <span class="relative flex h-2 w-2">
+                           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                           <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                         </span>
+                      </div>`
+        }
                   </div>
-                ` : ''}
-              </button>
-            `).join('')}
+
+                  <!-- Title -->
+                  <h3 class="text-lg font-bold leading-tight relative z-10 pr-4 ${isLocked ? 'text-gray-400' : 'text-black'}">
+                    ${chap.title}
+                  </h3>
+
+                  <!-- Action Indicator (Active only) -->
+                  ${!isLocked ? `
+                    <div class="mt-auto pt-4 flex items-center gap-2 text-[10px] font-bold text-black transition-colors relative z-10 uppercase">
+                      AKSES KANDUNGAN <span class="rotate-180 transition-transform inline-block">${getIcon('ArrowLeft', { size: 12 })}</span>
+                    </div>
+                  ` : ''}
+                </button>
+              `;
+    }).join('')}
           </div>
         </div>
     `;

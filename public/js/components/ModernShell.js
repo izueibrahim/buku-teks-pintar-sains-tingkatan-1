@@ -45,11 +45,11 @@ window.ModernShell = function ({
     sidebar.className = `relative flex flex-col border-r border-gray-100 bg-white transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[70px]' : 'w-[320px]'} flex-shrink-0 h-full z-20 shadow-sm`;
 
     let innerHTML = `
-      <div class="p-4 border-b border-gray-100 flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
-         ${!isCollapsed ? `<h3 class="font-bold text-gray-400 text-xs tracking-widest uppercase whitespace-nowrap pl-2">Senarai Topik</h3>` : ''}
-         <button id="toggle-sidebar" class="p-2 hover:bg-gray-100 rounded-lg text-gray-500 transition-colors">
-           ${isCollapsed ? getIcon('PanelLeftOpen', { size: 20 }) : getIcon('PanelLeftClose', { size: 20 })}
-         </button>
+      <div class="p-4 bg-[#F6AE4F] border-2 border-black flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
+         ${!isCollapsed ? `<h3 class="font-bold text-black text-xs tracking-widest uppercase whitespace-nowrap pl-2">Senarai Topik</h3>` : ''}
+         <button id="toggle-sidebar" class="p-2 hover:bg-[#F6AE4F]rounded-lg text-gray-500 transition-colors">
+           ${isCollapsed ? getIcon('ChevronRight', { size: 24 }) : getIcon('ChevronLeft', { size: 24 })}
+         </button>    
       </div>
       
       <div class="flex-1 overflow-y-auto custom-scrollbar">
@@ -135,8 +135,8 @@ window.ModernShell = function ({
       <div class="flex items-center gap-6">
         <div id="nav-back-container"></div>
         <div class="flex flex-col">
-          <span class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-1">Sains Tingkatan 1</span>
-          <h1 class="text-xl font-black tracking-tight text-gray-900">${title || ''}</h1>
+          <span class="text-xs font-bold tracking-widest text-black uppercase mb-1">Pengenalan Sains Dan Langkah Keselamatan </span>
+          <h1 class="text-xl font-black tracking-tight text-black">${title || ''}</h1>
         </div>
       </div>
       
@@ -158,9 +158,9 @@ window.ModernShell = function ({
   // Inject Back Button
   if (canGoBack) {
     const backBtn = document.createElement('button');
-    backBtn.className = "p-3 rounded-full hover:bg-gray-100 transition-colors border border-transparent hover:border-gray-200";
+    backBtn.className = "p-3 rounded-full bg-[#F06972] border-2 border-black transition-colors hover:border-black transition-all hover:scale-105  ";
     backBtn.title = "Kembali (Back)";
-    backBtn.innerHTML = getIcon('ArrowLeft', { size: 24 });
+    backBtn.innerHTML = getIcon('ChevronLeft', { size: 24 });
     backBtn.addEventListener('click', onBack);
     container.querySelector('#nav-back-container').appendChild(backBtn);
   }
@@ -168,9 +168,9 @@ window.ModernShell = function ({
   // Inject Home Button
   if (showHome) {
     const homeBtn = document.createElement('button');
-    homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
+    homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-black  border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
     homeBtn.innerHTML = `
-      ${getIcon('Home', { size: 16 })}
+      ${getIcon('Home', { size: 24 })}
       <span>Kembali ke Utama</span>
     `;
     homeBtn.addEventListener('click', onHome);
@@ -180,7 +180,7 @@ window.ModernShell = function ({
   // Inject Breadcrumbs
   if (breadcrumbs.length > 0) {
     const bcContainer = container.querySelector('#breadcrumbs-container');
-    bcContainer.className = "px-8 py-3 bg-gray-50 border-b border-gray-100 flex items-center gap-2 text-xs font-medium text-gray-500 overflow-x-auto";
+    bcContainer.className = "px-8 py-3 bg-[#71B17B] border-2 border-black flex items-center gap-2 text-xs font-medium text-white overflow-x-auto";
 
     const homeCrumb = document.createElement('span');
     homeCrumb.className = "flex items-center gap-1 hover:text-black cursor-pointer transition-colors";

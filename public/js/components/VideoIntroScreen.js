@@ -13,7 +13,7 @@ window.VideoIntroScreen = function ({ onNext }) {
         muted 
         playsinline
       >
-        <source src="./src/KANDUNGAN 1.2.mp4" type="video/mp4">
+        <source src="./src/video/KANDUNGAN 1.2.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>
