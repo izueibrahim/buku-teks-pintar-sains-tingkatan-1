@@ -1,6 +1,23 @@
-window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, canGoBack, breadcrumbs }) {
+window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
+
+  // Activity titles mapping
+  const ACTIVITY_TITLES = {
+    '1.2.1': 'Selamat atau Tidak Selamat?',
+    '1.2.2': 'Peralatan Keselamatan di dalam Makmal Sains.',
+    '1.2.3': 'Radas Makmal dan Fungsinya.',
+    '1.2.4': 'Rajah Radas Saintifik: Betul atau Salah?',
+    '1.2.5': 'Simbol amaran bahaya di dalam makmal.'
+  };
+
+  // Get activity title based on topic number
+  const getActivityTitle = () => {
+    if (!selectedTopic || !selectedTopic.number) {
+      return 'Aktiviti';
+    }
+    return ACTIVITY_TITLES[selectedTopic.number] || selectedTopic.title;
+  };
 
   // Construct the activity path based on the topic number
   const getActivityPath = () => {
@@ -16,6 +33,7 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     content.className = "flex-1 flex flex-col bg-white overflow-hidden";
 
     const activityPath = getActivityPath();
+    const activityTitle = getActivityTitle();
 
     if (!activityPath) {
       content.innerHTML = `
@@ -31,14 +49,25 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
       `;
     } else {
       content.innerHTML = `
-        <div class="flex-1 relative">
+        <!-- Activity Header -->
+        <div class="px-6 py-4 flex items-center gap-4">
+          <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full bg-[#F06972] text-white text-sm font-bold border-2 border-black shadow-sm">
+            ${selectedTopic.number}
+          </span>
+          <h2 class="text-black text-xl md:text-2xl font-bold tracking-tight">
+            ${activityTitle}
+          </h2>
+        </div>
+        
+        <!-- Activity Content iframe -->
+        <div class="flex-1 relative bg-white">
           <iframe 
             id="activity-iframe"
             src="${activityPath}" 
             class="w-full h-full border-0"
             allow="fullscreen"
             allowfullscreen
-            title="Aktiviti ${selectedTopic.number}: ${selectedTopic.title}"
+            title="Aktiviti ${selectedTopic.number}: ${activityTitle}"
           ></iframe>
         </div>
       `;
@@ -52,8 +81,10 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     onHome,
     onBack,
     canGoBack,
-    title: selectedTopic ? `Aktiviti: ${selectedTopic.title}` : "Aktiviti",
+    title: "Aktiviti",
     breadcrumbs: breadcrumbs,
-    showSidebar: false
+    showSidebar: true,
+    onSelectTopic: onSelectTopic,
+    activeTopicId: selectedTopic?.id
   });
 };
