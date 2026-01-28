@@ -32,12 +32,12 @@ window.LEVEL_3_TOPICS = [
     parentId: '1.2',
     number: '1.2.1',
     title: 'Peraturan Makmal',
-    desc: 'Menjelaskan peraturan dan langkah keselamatan di dalam makmal sains',
+    desc: 'Kenal Pasti Peraturan Keselamatan di Makmal Sains',
     transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh sebab pelbagai radas dan bahan digunakan di dalam makmal, aspek keselamatan amat penting.",
     contentPages: [
+      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.' },
       { type: 'video', title: 'Pengenalan Peraturan', content: 'Video pengenalan tentang peraturan asas makmal.' },
       { type: 'text', title: 'Senarai Peraturan', content: '1. Jangan makan/minum. 2. Pakai kasut bertutup. 3. Ikat rambut panjang.' },
-      { type: 'interactive', title: 'Situasi Bahaya', content: 'Kenal pasti situasi bahaya dalam gambar ini.' }
     ]
   },
   {

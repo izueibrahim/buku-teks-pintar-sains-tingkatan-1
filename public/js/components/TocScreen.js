@@ -6,13 +6,17 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
   const renderContent = () => {
     const content = document.createElement('div');
     content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center";
+    content.style.backgroundImage = "url('src/bg/bg3.png')";
+    content.style.backgroundSize = "cover";
+    content.style.backgroundPosition = "center";
+    content.style.backgroundRepeat = "no-repeat";
 
     content.innerHTML = `
         <div class="w-full max-w-7xl">
           <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 ">
-            <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
-            <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Pilih Bab Pembelajaran</h2>
-            <div class="h-1 w-20 bg-black mx-auto"></div>
+            <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Bab</h2>
+            <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
           
           <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-8 delay-100">
@@ -23,7 +27,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
                 <button
                   data-id="${chap.id}"
                   ${isLocked ? 'disabled' : ''}
-                  class="group relative flex flex-col p-6 rounded-2xl transition-all duration-300 overflow-hidden text-left ${isLocked ? 'bg-gray-50/50 border border-gray-100 opacity-60 cursor-not-allowed' : 'bg-white border border-[#71B17B] border-4 text-[#71B17B] hover:border-[#71B17B] hover:shadow-xl hover:-translate-y-1 cursor-pointer'}"
+                  class="group relative flex flex-col p-6 rounded-2xl transition-all duration-300 overflow-hidden text-left ${isLocked ? 'bg-gray-50/50 border border-black-50 opacity-60 cursor-not-allowed' : 'bg-white border border-[#71B17B] border-4 text-[#71B17B] hover:border-[#71B17B] hover:shadow-xl hover:-translate-y-1 cursor-pointer'}"
                   style="min-height: 160px"
                 >
                   <!-- Watermark Number -->

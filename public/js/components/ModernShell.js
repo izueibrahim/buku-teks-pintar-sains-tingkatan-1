@@ -42,12 +42,12 @@ window.ModernShell = function ({
   const renderSidebar = () => {
     const isCollapsed = window.isSidebarCollapsed;
     const sidebar = document.createElement('div');
-    sidebar.className = `relative flex flex-col border-r border-gray-100 bg-white transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[70px]' : 'w-[320px]'} flex-shrink-0 h-full z-20 shadow-sm`;
+    sidebar.className = `relative flex flex-col border-black border-t border-r border-4 bg-white transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[70px]' : 'w-[320px]'} flex-shrink-0 h-full z-20 shadow-sm`;
 
     let innerHTML = `
-      <div class="p-4 bg-[#F6AE4F] border-2 border-black flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
+      <div class="p-4 bg-[#F6AE4F] border-4 border-r border-t border-l border-black flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
          ${!isCollapsed ? `<h3 class="font-bold text-black text-xs tracking-widest uppercase whitespace-nowrap pl-2">Senarai Topik</h3>` : ''}
-         <button id="toggle-sidebar" class="p-2 hover:bg-[#F6AE4F]rounded-lg text-gray-500 transition-colors">
+         <button id="toggle-sidebar" class="p-2 hover:bg-[#F6AE4F]rounded-lg text-black transition-colors">
            ${isCollapsed ? getIcon('ChevronRight', { size: 24 }) : getIcon('ChevronLeft', { size: 24 })}
          </button>    
       </div>
@@ -60,17 +60,17 @@ window.ModernShell = function ({
         const isExp1 = window.expandedL1.includes(l1.id);
         innerHTML += `
           <div>
-            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm text-gray-800 border-b border-gray-50">
+            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm text-black border-b border-gray-50">
               ${l1.title}
               <div class="transition-transform ${isExp1 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 16 })}</div>
             </button>
             ${isExp1 ? `
-              <div class="bg-gray-50/50">
+              <div class="bg-white">
                 ${LEVEL_2_SUBCHAPTERS.filter(l2 => l2.parentId === l1.id).map(l2 => {
           const isExp2 = window.expandedL2.includes(l2.id);
           return `
                     <div key="${l2.id}">
-                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-gray-100 flex justify-between items-center text-xs font-semibold text-gray-600 border-b border-gray-100">
+                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-[#F6AE4F] flex justify-between items-center text-xs font-semibold text-black border-b border-black">
                          <span>${l2.id} ${l2.title}</span>
                          <div class="transition-transform ${isExp2 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 14 })}</div>
                       </button>
@@ -78,7 +78,7 @@ window.ModernShell = function ({
                         <div>
                           ${LEVEL_3_TOPICS.filter(l3 => l3.parentId === l2.id).map(l3 => `
                             <button data-l3-id="${l3.id}" class="w-full text-left p-3 pl-12 text-xs font-medium border-l-4 transition-all
-                              ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-gray-500 border-transparent hover:bg-gray-200'}
+                              ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-black border-transparent hover:bg-[#F6AE4F]'}
                             ">
                               ${l3.number} ${l3.title}
                             </button>
@@ -96,7 +96,7 @@ window.ModernShell = function ({
     } else {
       LEVEL_3_TOPICS.forEach(l3 => {
         innerHTML += `
-           <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-gray-100 text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-gray-400'}" title="${l3.title}">
+           <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'}" title="${l3.title}">
              ${l3.number}
            </button>
         `;

@@ -5,17 +5,22 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
 
   const renderContent = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center overflow-y-auto";
+    content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center overflow-y-auto ";
+    content.style.backgroundImage = "url('src/bg/bg3.png')";
+    content.style.backgroundSize = "cover";
+    content.style.backgroundPosition = "center";
+    content.style.backgroundRepeat = "no-repeat";
+
 
     const THEME_COLOR = '#71B17B';
     const THEME_COLOR_2 = '#F16B72';
 
     content.innerHTML = `
         <div class="w-full max-w-6xl">
-          <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4">
-            <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">Indeks Bab 1</span>
-            <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Pilih Topik Pembelajaran</h2>
-            <div class="h-1 w-20 bg-black mx-auto"></div>
+          <div class="text-center mb-24 animate-in fade-in slide-in-from-bottom-4">
+            <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">Indeks Bab 1</span>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik Pembelajaran</h2>
+            <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
 
           <div id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-in fade-in slide-in-from-bottom-8 delay-100">

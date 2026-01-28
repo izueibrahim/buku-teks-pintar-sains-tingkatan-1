@@ -9,13 +9,13 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
 
     content.innerHTML = `
         <!-- Left: Intro / Header -->
-        <div class="w-full md:w-[600px] bg-gray-50 p-12 flex flex-col justify-center border-r border-gray-100">
-          <span class="text-xs font-bold text-black uppercase tracking-widest mb-4">Bab 1</span>
-          <h2 class="h2-section text-black mb-8 leading-none">
+        <div class="w-full md:w-[600px] bg-[#529FBE] p-12 flex flex-col justify-center border-b border-t border-black border-4">
+          <span class="text-xl font-bold text-white uppercase tracking-widest mb-4">Bab 1.2</span>
+          <h2 class="h2-section text-white mb-8 leading-none">
             Standard<br/>Pembelajaran
           </h2>
-          <div class="w-16 h-2 bg-black mb-8"></div>
-          <p class="text-gray-500 text-sm leading-relaxed font-medium">
+          <div class="w-16 h-2 bg-[#F06972] border-black border-2 mb-8"></div>
+          <p class="text-white text-xl leading-relaxed font-medium">
             Objektif pembelajaran bagi bab ini merangkumi pengenalan radas, simbol amaran, dan langkah keselamatan.
           </p>
         </div>
@@ -26,7 +26,7 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
             ${OBJECTIVES_LIST.map((obj, i) => `
               <div class="flex gap-6 items-start group animate-in slide-in-from-right" style="animation-delay: ${i * 100}ms">
                 <div class="flex-shrink-0 w-3 h-3 mt-2.5 rounded-full bg-[#71B17B] group-hover:scale-150 transition-transform duration-300"></div>
-                <p class="text-xl md:text-2xl text-black font-bold leading-tight tracking-tight group-hover:text-black transition-colors">
+                <p class="text-xl md:text-xl text-black font-bold leading-tight tracking-tight group-hover:text-black transition-colors">
                   ${obj}
                 </p>
               </div>

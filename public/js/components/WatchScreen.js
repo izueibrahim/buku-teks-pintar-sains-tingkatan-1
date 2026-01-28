@@ -36,10 +36,10 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
             
             <!-- Header Ringkas -->
             <div class="mb-8 flex items-center gap-4">
-               <span class="inline-block px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold text-gray-900 uppercase tracking-widest shadow-sm">
+               <span class="inline-block px-4 py-2 bg-[#F06972] border-2 border-black rounded-full text-xs font-bold text-black uppercase tracking-widest shadow-sm">
                  ${activeSub.number}
                </span>
-               <h2 class="h3-subsection text-gray-900 tracking-tight line-clamp-1">${activeSub.desc}</h2>
+               <h2 class="h3-subsection text-black tracking-tight line-clamp-1">${activeSub.desc}</h2>
             </div>
 
             <!-- Susun Atur Utama -->
@@ -47,27 +47,8 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
               
               <!-- Kiri: Konten Utama -->
               <div class="lg:w-2/3">
-                <div class="w-full bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative flex items-center justify-center min-h-[450px]">
-                   ${currentPage.type === 'video' ? `
-                     <div class="w-full aspect-video bg-black relative flex items-center justify-center group cursor-pointer">
-                       <div class="absolute inset-0 bg-gray-900/40 flex items-center justify-center">
-                         <div class="text-center">
-                            <span class="text-white/80 font-black text-2xl tracking-widest block mb-2">VIDEO</span>
-                            <span class="text-white/60 font-bold text-sm tracking-widest block">${currentPage.title}</span>
-                         </div>
-                       </div>
-                       <div class="relative w-24 h-24 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300 border border-white/30">
-                         ${getIcon('Play', { size: 40, className: 'text-white fill-white ml-2' })}
-                       </div>
-                     </div>
-                   ` : `
-                     <div class="p-12 text-center animate-in fade-in slide-in-from-bottom-4">
-                       <h3 class="h2-section mb-8 font-black text-gray-900">${currentPage.title}</h3>
-                       <div class="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium">
-                          ${currentPage.content}
-                       </div>
-                     </div>
-                   `}
+                <div id="main-content-target" class="w-full bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative flex items-center justify-center min-h-[450px]">
+                   <!-- Content loaded by ContentRenderer -->
                 </div>
               </div>
 
@@ -111,9 +92,9 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
            <div class="max-w-5xl mx-auto flex flex-col gap-4 pointer-events-auto">
               
               <!-- Segmented Progress Bar -->
-              <div class="flex gap-2 h-1.5 w-full bg-gray-200/50 rounded-full overflow-hidden">
+              <div class="flex gap-2 h-1.5 w-full bg-[#529FBE]/20 rounded-full overflow-hidden">
                  ${contentPages.map((_, i) => `
-                   <div class="flex-1 h-full rounded-full transition-all duration-700 ${i <= currentPageIndex ? 'bg-black shadow-[0_0_10px_rgba(0,0,0,0.3)]' : 'bg-gray-300/30'}"></div>
+                   <div class="flex-1 h-full rounded-full transition-all duration-700 ${i <= currentPageIndex ? 'bg-[#529FBE] shadow-[0_0_10px_rgba(0,0,0,0.3)]' : 'bg-[#529FBE'}"></div>
                  `).join('')}
               </div>
 
@@ -155,6 +136,12 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
       alert("Tahniah! Anda telah selesai topik ini.");
       onHome();
     });
+
+    // Use ContentRenderer for modular content
+    const contentTarget = content.querySelector('#main-content-target');
+    if (contentTarget) {
+      contentTarget.appendChild(window.ContentRenderer.render(currentPage));
+    }
 
     return content;
   };

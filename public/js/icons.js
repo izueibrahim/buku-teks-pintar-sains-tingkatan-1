@@ -15,10 +15,8 @@ window.ICONS = {
     'Home': 'src/icon/home.png',
     'ChevronLeft': 'src/icon/chevron-left.png',
     'ChevronRight': 'src/icon/chevron-right.png',
-    'ChevronDown': {
-        viewBox: '0 0 24 24',
-        content: `<path d="M19 9l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
-    },
+    'ChevronDown': 'src/icon/chevron-bottom.png',
+    'ChevronUp': 'src/icon/chevron-top.png',
 
     // UI Elements
     'Info': { viewBox: '0 0 24 24', content: `<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` },
