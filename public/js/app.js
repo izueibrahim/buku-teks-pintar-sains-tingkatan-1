@@ -129,6 +129,7 @@ class App {
             crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Rumusan', view: 'summary_selection' }];
             if (this.view === 'summary_intipati') crumbs.push({ label: 'Intipati', view: 'summary_intipati' });
             if (this.view === 'summary_glosari') crumbs.push({ label: 'Glosari', view: 'summary_glosari' });
+            if (this.view === 'summary_mindmap') crumbs.push({ label: 'Mindmap', view: 'summary_mindmap' });
         }
 
         return crumbs;
@@ -243,6 +244,9 @@ class App {
                 break;
             case 'summary_glosari':
                 screen = window.SummaryGlosariScreen({ ...commonProps });
+                break;
+            case 'summary_mindmap':
+                screen = window.SummaryMindmapScreen({ ...commonProps });
                 break;
             default:
                 screen = document.createElement('div');
