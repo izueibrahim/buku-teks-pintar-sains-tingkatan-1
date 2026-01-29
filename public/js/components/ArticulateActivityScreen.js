@@ -2,6 +2,18 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
+  // Check if this is Activity 1.2.4 which uses a custom quiz component
+  if (selectedTopic && selectedTopic.number === '1.2.4') {
+    return window.Activity124QuizScreen({
+      selectedTopic,
+      onHome,
+      onBack,
+      canGoBack,
+      breadcrumbs,
+      onSelectTopic
+    });
+  }
+
   // Activity titles mapping
   const ACTIVITY_TITLES = {
     '1.2.1': 'Selamat atau Tidak Selamat?',
