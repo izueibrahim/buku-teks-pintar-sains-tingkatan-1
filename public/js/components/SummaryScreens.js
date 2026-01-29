@@ -10,38 +10,38 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
     content.innerHTML = `
         <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Intipati Card -->
-          <button id="btn-intipati" class="card-interactive-lg group">
-            <div class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
+          <button id="btn-intipati" class="card-interactive-lg group border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
+            <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform hover:bg-white hover:text-[#71B17B]">
               ${getIcon('FileText', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-gray-900 mb-4">Intipati</h3>
-            <p class="text-gray-400 font-medium mb-10 flex-1">Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.</p>
+            <h3 class="h3-subsection text-black mb-4">Intipati</h3>
+            <p class="text-black font-medium mb-10 flex-1">Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Intipati <span class="rotate-180">${getIcon('ArrowLeft', { size: 16 })}</span>
+               Lihat Intipati <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
 
           <!-- Glosari Card -->
-          <button id="btn-glosari" class="card-interactive-lg group text-left flex flex-col min-h-[400px]">
-            <div class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
+          <button id="btn-glosari" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
+            <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('BookOpen', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-gray-900 mb-4">Glosari</h3>
-            <p class="text-gray-400 font-medium mb-10 flex-1">Definisi dan istilah-istilah sains penting yang perlu anda ketahui dalam bab ini.</p>
+            <h3 class="h3-subsection text-black mb-4">Glosari</h3>
+            <p class="text-black font-medium mb-10 flex-1">Definisi dan istilah-istilah sains penting yang perlu anda ketahui dalam bab ini.</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Glosari <span class="rotate-180">${getIcon('ArrowLeft', { size: 16 })}</span>
+               Lihat Glosari <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
 
           <!-- Mindmap Card -->
-          <button id="btn-mindmap" class="card-interactive-lg group text-left flex flex-col min-h-[400px]">
-            <div class="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
-              ${getIcon('Network', { size: 32 })}
+          <button id="btn-mindmap" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
+            <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
+              ${getIcon('Lightbulb', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-gray-900 mb-4">Mindmap</h3>
-            <p class="text-gray-400 font-medium mb-10 flex-1">Gambaran visual tentang bagaimana topik-topik dalam bab ini saling berkaitan.</p>
+            <h3 class="h3-subsection text-black mb-4">Peta Minda</h3>
+            <p class="text-black font-medium mb-10 flex-1">Gambaran visual tentang bagaimana topik-topik dalam bab ini saling berkaitan.</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Mindmap <span class="rotate-180">${getIcon('ArrowLeft', { size: 16 })}</span>
+               Lihat Peta Minda <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
         </div>
@@ -177,7 +177,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     },
     // Viewport State
     scale: 2.5,
-    translateX: 100,
+    translateX: -1100,
     translateY: -1550,
     isDragging: false,
     startX: 0,
@@ -186,14 +186,14 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
 
   const level2Data = [
     {
-      id: '1.1', text: '1.1 Sains dalam Kehidupan Harian', y: 150, l3: [
+      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 150, l3: [
         { text: 'Peranan sains dalam kehidupan', yOffset: -80 },
         { text: 'Contoh sains di rumah dan sekolah', yOffset: 0 },
         { text: 'Kepentingan sains kepada manusia', yOffset: 80 }
       ]
     },
     {
-      id: '1.2', text: '1.2 Makmal Sains Anda', y: 450, l3: [
+      id: '1.2', text: 'Makmal Sains Anda', y: 450, l3: [
         { text: 'Peraturan makmal', yOffset: -160 },
         { text: 'Radas keselamatan', yOffset: -80 },
         { text: 'Simbol bahaya', yOffset: 0 },
@@ -202,15 +202,15 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
       ]
     },
     {
-      id: '1.3', text: '1.3 Kuantiti Fizik dan Unit', y: 750, l3: [
+      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 750, l3: [
         { text: 'Panjang', yOffset: -40 },
         { text: 'Jisim', yOffset: 40 }
       ]
     },
-    { id: '1.4', text: '1.4 Alat Pengukur dan Ketepatan', y: 1050, l3: [] },
-    { id: '1.5', text: '1.5 Ketumpatan', y: 1350, l3: [] },
-    { id: '1.6', text: '1.6 Penyiasatan Saintifik', y: 1650, l3: [] },
-    { id: '1.7', text: '1.7 Sikap Saintifik dan Nilai Murni', y: 1950, l3: [] }
+    { id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1050, l3: [] },
+    { id: '1.5', text: 'Ketumpatan', y: 1350, l3: [] },
+    { id: '1.6', text: 'Penyiasatan Saintifik', y: 1650, l3: [] },
+    { id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1950, l3: [] }
   ];
 
   const renderSVG = () => {
@@ -222,9 +222,9 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
           </filter>
         </defs>
 
-        <g transform="translate(${state.translateX}, ${state.translateY}) scale(${state.scale})" style="transition: transform 0.4s ease-in-out;">
+        <g transform="translate(${state.translateX}, ${state.translateY}) scale(${state.scale})" style="${state.isDragging ? '' : 'transition: transform 0.4s ease-in-out;'}">
           <!-- Links Level 1 to 2 -->
-          <g class="links" style="stroke: #C3CAFF; stroke-width: 3; fill: none; transition: opacity 0.3s ease;">
+          <g class="links" style="stroke: #71B17B; stroke-width: 3; fill: none; transition: opacity 0.3s ease;">
             ${state.l2Expanded ? level2Data.map(node => `
               <path d="M 360 1050 C 400 1050, 420 ${node.y}, 450 ${node.y}" style="opacity: ${state.l2Expanded ? 1 : 0}; transition: opacity 0.3s;" />
             `).join('') : ''}
@@ -232,12 +232,12 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
 
           <!-- CENTER NODE (Level 1) -->
           <g transform="translate(40, 1005)" filter="url(#shadow)" class="cursor-pointer group" id="root-node">
-            <rect rx="16" ry="16" width="320" height="90" class="fill-[#C3CAFF] group-hover:fill-[#B3BAFF] transition-colors"></rect>
-            <text x="160" y="35" text-anchor="middle" class="text-lg font-bold fill-gray-900 uppercase tracking-wider">Bab 1</text>
-            <text x="160" y="65" text-anchor="middle" class="text-sm font-medium fill-gray-700">Pengenalan Penyiasatan Saintifik</text>
+            <rect rx="16" ry="16" width="320" height="100" class="border-2 border-black fill-[#71B17B] group-hover:fill-[#71B17B] transition-colors"></rect>
+            <text x="160" y="40" text-anchor="middle" class="text-2xl font-bold fill-white uppercase tracking-wider">Bab 1</text>
+            <text x="160" y="75" text-anchor="middle" class="text-lg font-medium fill-white">Pengenalan Penyiasatan Saintifik</text>
             <g class="expand-trigger" id="toggle-l2" style="cursor: pointer;">
-              <circle r="14" cx="320" cy="45" class="fill-white stroke-[#C3CAFF] stroke-2 shadow-sm"></circle>
-              <text x="320" y="45" text-anchor="middle" dominant-baseline="middle" class="text-base font-bold fill-gray-900 pointer-events-none">${state.l2Expanded ? '−' : '+'}</text>
+              <circle r="14" cx="320" cy="50" class="fill-white stroke-[#C3CAFF] stroke-2 shadow-sm"></circle>
+              <text x="320" y="50" text-anchor="middle" dominant-baseline="middle" class="text-base font-bold fill-gray-900 pointer-events-none">${state.l2Expanded ? '−' : '+'}</text>
             </g>
           </g>
 
@@ -245,19 +245,19 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
           ${state.l2Expanded ? level2Data.map(node => `
             <g transform="translate(450, ${node.y - 35})" filter="url(#shadow)">
               <!-- Links Level 2 to 3 -->
-              <g class="links-sub" style="stroke: #BAD3EE; stroke-width: 2; fill: none; stroke-dasharray: 6 4;">
+              <g class="links-sub" style="stroke: #F6AE4F; stroke-width: 2; fill: none; stroke-dasharray: 6 4;">
                 ${state.expandedL2Nodes[node.id] ? node.l3.map(l3Node => `
                   <path d="M 360 35 C 400 35, 420 ${35 + l3Node.yOffset}, 450 ${35 + l3Node.yOffset}" />
                 `).join('') : ''}
               </g>
 
               <g class="group">
-                <rect rx="12" ry="12" width="360" height="70" class="fill-[#BAD3EE] group-hover:fill-[#A9C3DE] transition-colors"></rect>
-                <text x="20" y="40" class="text-base font-bold fill-gray-900">${node.text}</text>
+                <rect rx="12" ry="12" width="360" height="70" class="border-2 border-black fill-[#F6AE4F] group-hover:fill-[#F6AE4F] transition-colors"></rect>
+                <text x="20" y="40" class="text-lg font-bold fill-white">${node.text}</text>
                 ${node.l3.length > 0 ? `
                   <g class="expand-trigger-l3" data-id="${node.id}" style="cursor: pointer;">
                     <circle r="12" cx="360" cy="35" class="fill-white stroke-[#BAD3EE] stroke-2"></circle>
-                    <text x="360" y="35" text-anchor="middle" dominant-baseline="middle" class="text-sm font-bold fill-gray-900 pointer-events-none">${state.expandedL2Nodes[node.id] ? '−' : '+'}</text>
+                    <text x="360" y="35" text-anchor="middle" dominant-baseline="middle" class="text-lg font-bold fill-gray-900 pointer-events-none">${state.expandedL2Nodes[node.id] ? '−' : '+'}</text>
                   </g>
                 ` : ''}
               </g>
@@ -266,8 +266,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
               <g transform="translate(450, 0)">
                 ${state.expandedL2Nodes[node.id] ? node.l3.map(l3Node => `
                   <g transform="translate(0, ${35 + l3Node.yOffset - 30})" filter="url(#shadow)" class="group">
-                    <rect rx="10" ry="10" width="320" height="60" class="fill-[#BAD3EE] group-hover:fill-[#A9C3DE] transition-colors"></rect>
-                    <text x="20" y="35" class="text-sm font-bold fill-gray-900">${l3Node.text}</text>
+                    <rect rx="10" ry="10" width="400" height="60" class="fill-[#529FBE] group-hover:fill-[#529FBE] overflow-hidden transition-colors"></rect>
+                    <text x="20" y="35" class="text-lg font-bold fill-white">${l3Node.text}</text>
                   </g>
                 `).join('') : ''}
               </g>
@@ -286,8 +286,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
         <div class="max-w-7xl w-full h-full flex flex-col">
           <div class="mb-8">
             <h2 class="h2-section text-gray-900 mb-4">Peta Minda Interaktif</h2>
-            <p class="text-gray-500 font-medium">Klik pada ikon <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-gray-300 text-[10px] font-bold">+</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.</p>
-            <div class="h-1 w-20 bg-black mt-4"></div>
+            <p class="text-gray-500 font-medium">Klik pada ikon <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-gray-300 text-xs font-bold">+</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.</p>
           </div>
 
           <div class="flex-1 bg-white rounded-3xl border border-gray-200 shadow-sm relative flex items-center justify-center overflow-hidden bg-dot-pattern min-h-[600px]" id="svg-container">
@@ -295,13 +294,13 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
             
             <!-- Floating Controls -->
             <div class="absolute bottom-6 right-6 flex flex-col gap-3">
-              <button id="zoom-in" class="w-12 h-12 rounded-2xl bg-white shadow-lg border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-colors">
+              <button id="zoom-in" class="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors">
                 ${window.getIcon('Plus', { size: 24 })}
               </button>
-              <button id="zoom-out" class="w-12 h-12 rounded-2xl bg-white shadow-lg border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-colors">
+              <button id="zoom-out" class="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors">
                 ${window.getIcon('Minus', { size: 24 })}
               </button>
-              <button id="reset-view" class="w-12 h-12 rounded-2xl bg-black text-white shadow-lg flex items-center justify-center hover:bg-gray-800 transition-colors">
+              <button id="reset-view" class="w-12 h-12 rounded-full bg-[#F06972] text-white shadow-lg flex items-center justify-center hover:bg-[#F06972]/80 transition-colors">
                 ${window.getIcon('RefreshCw', { size: 20 })}
               </button>
             </div>
@@ -316,14 +315,14 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
         svgCont.innerHTML = `
           ${renderSVG()}
           <!-- Floating Controls -->
-          <div class="absolute bottom-6 right-6 flex flex-col gap-3">
-            <button id="zoom-in" class="w-12 h-12 rounded-2xl bg-white shadow-lg border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-colors">
+          <div class="absolute bottom-6 right-6 flex flex-col  gap-3">
+            <button id="zoom-in" class="w-12 h-12 rounded-full bg-white shadow-lg border-2 border-black flex items-center justify-center hover:bg-gray-50 transition-colors transition-all hover:scale-105 shadow-xl hover:shadow-2xl">
               ${window.getIcon('Plus', { size: 24 })}
             </button>
-            <button id="zoom-out" class="w-12 h-12 rounded-2xl bg-white shadow-lg border border-gray-100 flex items-center justify-center hover:bg-gray-50 transition-colors">
+            <button id="zoom-out" class="w-12 h-12 rounded-full bg-white shadow-lg border-2 border-black flex items-center justify-center hover:bg-gray-50 transition-colors transition-all hover:scale-105 shadow-xl hover:shadow-2xl">
               ${window.getIcon('Minus', { size: 24 })}
             </button>
-            <button id="reset-view" class="w-12 h-12 rounded-2xl bg-black text-white shadow-lg flex items-center justify-center hover:bg-gray-800 transition-colors">
+            <button id="reset-view" class="w-12 h-12 rounded-full bg-[#F06972] border-2 border-black text-white shadow-lg flex items-center justify-center hover:bg-[#F06972]/80 transition-colors transition-all hover:scale-105 shadow-xl hover:shadow-2xl">
               ${window.getIcon('RefreshCw', { size: 20 })}
             </button>
           </div>
@@ -364,8 +363,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
         });
         root.querySelector('#reset-view').addEventListener('click', () => {
           state.scale = 2.5;
-          state.translateX = 100;
-          state.translateY = -1550;
+          state.translateX = 300;
+          state.translateY = -1540;
           state.l2Expanded = false;
           Object.keys(state.expandedL2Nodes).forEach(k => state.expandedL2Nodes[k] = false);
           refreshUI();

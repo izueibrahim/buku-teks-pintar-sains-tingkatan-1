@@ -63,5 +63,10 @@ window.ICONS = {
         viewBox: '0 0 24 24',
         content: `<path d="M18 19V5M4 19V5m6 7l4-4m0 8l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
     },
-    'Pause': { viewBox: '0 0 24 24', content: `` }
+    'Pause': { viewBox: '0 0 24 24', content: `` },
+    'Lightbulb': { viewBox: '0 0 24 24', content: `<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 008 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
+    'Plus': { viewBox: '0 0 24 24', content: `<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
+    'Minus': { viewBox: '0 0 24 24', content: `<path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
+    'RefreshCw': { viewBox: '0 0 24 24', content: `<path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
+    'Network': { viewBox: '0 0 24 24', content: `<rect x="9" y="17" width="6" height="5" rx="1" stroke="currentColor" stroke-width="2"/><rect x="9" y="2" width="6" height="5" rx="1" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="6" height="5" rx="1" stroke="currentColor" stroke-width="2"/><rect x="16" y="9" width="6" height="5" rx="1" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` }
 };
