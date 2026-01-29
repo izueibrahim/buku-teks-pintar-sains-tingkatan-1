@@ -124,23 +124,23 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
   const renderIntro = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 bg-[url('src/bg/bg2.png')] bg-cover bg-center flex flex-col items-center justify-center";
 
     content.innerHTML = `
               <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4" >
-         <div class="w-24 h-24 bg-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
+         <div class="w-24 h-24 bg-[#F6AE4F] rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
            ${getIcon('ClipboardCheck', { size: 48, className: 'text-white' })}
          </div>
          
-         <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">Modul Penilaian</span>
-         <h2 class="h2-section text-gray-900 mb-6">Uji Kefahaman Anda</h2>
-         <p class="text-xl text-gray-500 font-medium mb-12 leading-relaxed">
+         <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">Modul Penilaian</span>
+         <h2 class="h2-section text-black mb-6">Uji Kefahaman Anda</h2>
+         <p class="text-xl text-black font-medium mb-12 leading-relaxed">
            Jawab soalan-soalan berikut untuk menguji sejauh mana anda memahami topik ini. Pilih jawapan yang paling tepat.
          </p>
          
          <button 
            id="btn-start"
-           class="px-10 py-5 rounded-full bg-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 mx-auto shadow-xl hover:scale-105 transition-all"
+           class="px-10 py-5 rounded-full bg-[#F06972] border-black border-4 text-white text-lg font-bold hover:bg-[#F06972] flex items-center justify-center gap-3 mx-auto shadow-xl hover:scale-105 transition-all"
          >
            Mula Penilaian ${getIcon('ChevronRight', { size: 20 })}
          </button>
@@ -256,35 +256,34 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     <div class="max-w-4xl w-full" >
            <!--Progress Bar and Timer-->
            <div class="mb-8 flex items-center gap-4">
-             <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+             <div class="flex-1 h-2 bg-black rounded-full overflow-hidden">
                <div 
                  class="h-full bg-black transition-all duration-500 ease-out" 
                  style="width: ${((window.quizCurrentQ + 1) / QUIZ_QUESTIONS.length) * 100}%"
                ></div>
              </div>
-             <span class="text-xs font-bold text-gray-400 whitespace-nowrap">
+             <span class="text-xs font-bold text-black whitespace-nowrap">
                ${window.quizCurrentQ + 1} / ${QUIZ_QUESTIONS.length}
              </span>
-             <div id="quiz-timer-display" class="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold text-gray-600 min-w-[3rem] text-center">
+             <div id="quiz-timer-display" class="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold text-black min-w-[3rem] text-center">
                ${window.quizTimeLeft}s
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 overflow-hidden min-h-[500px] flex flex-col">
+           <div class="bg-white rounded-[2.5rem] shadow-xl border border-black overflow-hidden min-h-[500px] flex flex-col">
               <!-- Question Header -->
               <div class="p-8 pb-4">
                 <h3 class="h3-section text-gray-900 mb-2">${question.question}</h3>
-                <p class="text-gray-500">Pilih fungsi yang betul bagi setiap radas makmal berikut.</p>
               </div>
 
               <!-- Matching Grid -->
               <div class="p-8 pt-4 overflow-x-auto">
-                <table class="w-full min-w-[600px] border-collapse">
+                <table class="w-full min-w-[600px] border-black border-collapse">
                   <thead>
                     <tr>
-                      <th class="p-4 text-left border-b-2 border-gray-100 font-bold text-gray-900 w-1/4">Radas Makmal</th>
+                      <th class="p-4 text-left border-b-2 border-black font-bold text-gray-900 w-1/4">Radas Makmal</th>
                       ${question.columns.map(col => `
-                        <th class="p-4 text-center border-b-2 border-gray-100 font-bold text-gray-900 w-1/4 align-top text-sm uppercase tracking-wide">
+                        <th class="p-4 text-center border-b-2 border-black font-bold text-gray-900 w-1/4 align-top text-sm uppercase tracking-wide">
                           ${col}
                         </th>
                       `).join('')}
@@ -292,8 +291,8 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                   </thead>
                   <tbody>
                     ${question.rows.map((row, rIdx) => `
-                      <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="p-4 border-b border-gray-100 font-medium text-gray-800">${row}</td>
+                      <tr class="hover:bg-gray-100 transition-colors">
+                        <td class="p-4 border-b border-gray-100 font-medium text-black">${row}</td>
                         ${question.columns.map((col, cIdx) => {
       const isSelected = window.quizMatchingAnswers[rIdx] === cIdx;
       const isCorrectCell = window.quizShowFeedback && question.correctMapping[rIdx] === cIdx;
@@ -378,7 +377,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
   const renderQuestion = () => {
     const question = QUIZ_QUESTIONS[window.quizCurrentQ];
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-gray-50 flex items-center justify-center";
+    content.className = "flex-1 p-8 md:p-12 bg-[url('src/bg/bg2.png')] bg-cover bg-center flex items-center justify-center";
 
     if (question.type === 'matching') {
       renderMatchingQuestion(question, content);
@@ -389,26 +388,23 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     <div class="max-w-4xl w-full" >
            <!--Progress Bar and Timer-->
            <div class="mb-8 flex items-center gap-4">
-             <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+             <div class="flex-1 h-2 bg-[#529FBE]/25 rounded-full overflow-hidden">
                <div 
-                 class="h-full bg-black transition-all duration-500 ease-out" 
+                 class="h-full bg-[#529FBE] transition-all duration-500 ease-out" 
                  style="width: ${((window.quizCurrentQ + 1) / QUIZ_QUESTIONS.length) * 100}%"
                ></div>
              </div>
              <span class="text-xs font-bold text-gray-400 whitespace-nowrap">
                ${window.quizCurrentQ + 1} / ${QUIZ_QUESTIONS.length}
              </span>
-             <div id="quiz-timer-display" class="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold text-gray-600 min-w-[3rem] text-center">
+             <div id="quiz-timer-display" class="bg-[#F6AE4F] border-black border-4 px-3 py-1 rounded-full text-2xl font-bold text-black min-w-[3rem] text-center">
                ${window.quizTimeLeft}s
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 overflow-hidden flex flex-col md:flex-row min-h-[500px]">
-             <div class="w-full md:w-1/2 p-10 bg-black text-white flex flex-col justify-center relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-10 opacity-10">
-                  ${getIcon('AlertCircle', { size: 200 })}
-                </div>
-                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 relative z-10"></span>
+           <div class="bg-white rounded-[2.5rem] shadow-xl border border-black border-4 overflow-hidden flex flex-col md:flex-row min-h-[400px]">
+             <div class="w-full md:w-1/2 p-10 bg-[#71B17B] border-r-2 border-black text-white flex flex-col justify-center relative overflow-hidden">
+                <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 relative z-10"></span>
                 <h3 class="h3-subsection leading-snug relative z-10">
                   ${question.question}
                 </h3>
@@ -417,11 +413,11 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              <div id="options-container" class="w-full md:w-1/2 p-10 flex flex-col justify-center bg-white">
                <div class="space-y-4">
                  ${question.options.map((opt, idx) => {
-      let stateStyle = "border-gray-200 hover:border-black hover:bg-gray-50";
+      let stateStyle = "border-black border-4 hover:border-black hover:bg-[#71B17B]";
       if (window.quizShowFeedback) {
-        if (idx === question.correctIndex) stateStyle = "border-green-500 bg-green-50 text-green-700";
-        else if (idx === window.quizSelectedOption) stateStyle = "border-red-500 bg-red-50 text-red-700";
-        else stateStyle = "border-gray-100 text-gray-400 opacity-50";
+        if (idx === question.correctIndex) stateStyle = "border-[#71B17B] bg-[#71B17B]/10 text-[#71B17B]";
+        else if (idx === window.quizSelectedOption) stateStyle = "border-[#F06972] bg-[#F06972]/10 text-[#F06972]";
+        else stateStyle = "border-black border-2 text-black opacity-50";
       }
 
       return `
@@ -431,8 +427,8 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                        class="w-full text-left p-5 rounded-2xl border-2 font-medium transition-all duration-200 flex items-center justify-between ${stateStyle}"
                      >
                        <span>${opt}</span>
-                       ${window.quizShowFeedback && idx === question.correctIndex ? getIcon('Check', { size: 20, className: 'text-green-600' }) : ''}
-                       ${window.quizShowFeedback && idx === window.quizSelectedOption && idx !== question.correctIndex ? getIcon('X', { size: 20, className: 'text-red-600' }) : ''}
+                       ${window.quizShowFeedback && idx === question.correctIndex ? getIcon('Check', { size: 20, className: 'text-[#71B17B]' }) : ''}
+                       ${window.quizShowFeedback && idx === window.quizSelectedOption && idx !== question.correctIndex ? getIcon('X', { size: 20, className: 'text-[#F06972]' }) : ''}
                      </button>
                    `;
     }).join('')}
@@ -440,12 +436,12 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
                ${window.quizShowFeedback ? `
                  <div class="mt-8 animate-in slide-in-from-bottom-4 fade-in">
-                   <div class="p-4 rounded-xl mb-4 text-sm font-medium ${window.quizSelectedOption === question.correctIndex ? 'text-green-700 bg-green-50' : 'text-red-700 bg-red-50'}">
+                   <div class="p-4 rounded-xl mb-4 text-sm font-medium ${window.quizSelectedOption === question.correctIndex ? 'text-[#71B17B] bg-[#71B17B]/10' : 'text-[#F06972] bg-[#F06972]/10'}">
                      ${window.quizSelectedOption === question.correctIndex ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
                    </div>
                     <button 
                       id="btn-next"
-                      class="w-full py-4 bg-black text-white rounded-xl font-bold hover:bg-gray-800 transition-all flex items-center justify-center gap-2"
+                      class="w-full py-4 bg-white border-black border-4 text-black rounded-xl font-bold hover:bg-[#F06972] hover:scale-105 shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2"
                     >
                       ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 18 })}
                     </button>
