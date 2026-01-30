@@ -63,7 +63,7 @@ window.ICONS = {
         viewBox: '0 0 24 24',
         content: `<path d="M18 19V5M4 19V5m6 7l4-4m0 8l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
     },
-    'Pause': { viewBox: '0 0 24 24', content: `` },
+    'Pause': { viewBox: '0 0 24 24', content: `<rect x="6" y="4" width="4" height="16" stroke="currentColor" stroke-width="2" fill="currentColor"/><rect x="14" y="4" width="4" height="16" stroke="currentColor" stroke-width="2" fill="currentColor"/>` },
     'Lightbulb': { viewBox: '0 0 24 24', content: `<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 008 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
     'Plus': { viewBox: '0 0 24 24', content: `<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
     'Minus': { viewBox: '0 0 24 24', content: `<path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` },
