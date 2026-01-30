@@ -11,19 +11,36 @@ window.ContentRenderer = {
 
     switch (page.type) {
       case 'video':
-        container.innerHTML = `
-          <div class="w-full h-full aspect-video bg-black relative flex items-center justify-center group cursor-pointer">
-            <div class="absolute inset-0 bg-gray-900/40 flex items-center justify-center">
-              <div class="text-center">
-                 <span class="text-white/80 font-black text-2xl tracking-widest block mb-2">VIDEO</span>
-                 <span class="text-white/60 font-bold text-sm tracking-widest block">${page.title}</span>
+        if (page.videoSrc) {
+          // Render actual video player
+          container.innerHTML = `
+            <div class="w-full h-full aspect-video bg-black relative flex items-center justify-center">
+              <video 
+                class="w-full h-full object-contain"
+                controls
+                playsinline
+              >
+                <source src="${page.videoSrc}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          `;
+        } else {
+          // Fallback placeholder if no video source
+          container.innerHTML = `
+            <div class="w-full h-full aspect-video bg-black relative flex items-center justify-center group cursor-pointer">
+              <div class="absolute inset-0 bg-gray-900/40 flex items-center justify-center">
+                <div class="text-center">
+                   <span class="text-white/80 font-black text-2xl tracking-widest block mb-2">VIDEO</span>
+                   <span class="text-white/60 font-bold text-sm tracking-widest block">${page.title}</span>
+                </div>
+              </div>
+              <div class="relative w-24 h-24 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300 border border-white/30">
+                ${getIcon('Play', { size: 40, className: 'text-white fill-white ml-2' })}
               </div>
             </div>
-            <div class="relative w-24 h-24 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300 border border-white/30">
-              ${getIcon('Play', { size: 40, className: 'text-white fill-white ml-2' })}
-            </div>
-          </div>
-        `;
+          `;
+        }
         break;
 
       case 'text':
