@@ -14,8 +14,8 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform hover:bg-white hover:text-[#71B17B]">
               ${getIcon('FileText', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-black mb-4">Intipati</h3>
-            <p class="text-black font-medium mb-10 flex-1">Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.</p>
+            <h3 class="h3-subsection text-black mb-4 text-left">Intipati</h3>
+            <p class="text-black font-medium mb-10 flex-1 text-left">Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
                Lihat Intipati <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
@@ -75,22 +75,28 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
     content.className = "flex-1 p-8 md:p-12 bg-white overflow-y-auto";
 
     content.innerHTML = `
-        <div class="max-w-4xl mx-auto">
+        <div class="max-w-full mx-auto">
           <div class="mb-12">
-            <h2 class="h2-section text-gray-900 mb-4">Intipati Pembelajaran</h2>
+            <h2 class="h2-section text-gray-900 mb-4">Intipati</h2>
+            <p class="text-lg text-black font-medium leading-relaxed pb-6">Pengenalan kepada Sains dan Langkah Keselamatan</p>
             <div class="h-1 w-20 bg-black"></div>
           </div>
           
-          <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             ${[
-        'Sains merupakan disiplin ilmu yang melibatkan pemerhatian dan eksperimen yang sistematik terhadap fenomena alam semula jadi.',
-        'Makmal sains adalah tempat untuk melakukan penyiasatan saintifik yang dilengkapi dengan pelbagai radas.',
-        'Simbol amaran pada label botol bahan kimia perlu difahami untuk mengelakkan kemalangan.',
-        'Peraturan dan langkah keselamatan dalam makmal mesti sentiasa dipatuhi demi keselamatan semua.'
+        'Sains mengkaji alam semula jadi melalui pemerhatian dan eksperimen.',
+        'Sains penting dalam kehidupan harian dan membantu menyelesaikan masalah.',
+        'Makmal sains ialah tempat menjalankan eksperimen menggunakan radas dan bahan kimia.',
+        'Peraturan dan langkah keselamatan mesti dipatuhi untuk mengelakkan kemalangan.',
+        'Peralatan keselamatan melindungi murid semasa eksperimen dijalankan.',
+        'Radas makmal mempunyai fungsi tertentu dan perlu digunakan dengan betul.',
+        'Lukisan dan rajah saintifik perlu dilukis mengikut peraturan.',
+        'Simbol amaran bahaya memberi amaran tentang risiko di dalam makmal.'
+
       ].map((text, i) => `
-              <div class="card-info animate-in slide-in-from-bottom-4" style="animation-delay: ${i * 100}ms">
+              <div class="card-info animate-in slide-in-from-bottom-4 flex gap-2 p-5 border-2 border-black rounded-2xl h-full shadow-sm" style="animation-delay: ${i * 100}ms">
                 <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">${i + 1}</div>
-                <p class="text-lg text-gray-700 font-medium leading-relaxed">${text}</p>
+                <p class="text-md text-black font-medium leading-relaxed">${text}</p>
               </div>
             `).join('')}
           </div>
@@ -117,10 +123,13 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   const getIcon = window.getIcon;
 
   const glossary = [
-    { term: 'Sains', def: 'Disiplin ilmu yang melibatkan pemerhatian dan eksperimen yang sistematik.' },
-    { term: 'Fenomena', def: 'Suatu kejadian atau peristiwa yang dapat diperhatikan.' },
-    { term: 'Radas', def: 'Alat-alat yang digunakan dalam eksperimen sains di makmal.' },
-    { term: 'Simbol Amaran', def: 'Tanda pada label bahan kimia yang menunjukkan sifat bahayanya.' }
+    { term: 'Bahan berbahaya', def: 'Bahan yang boleh mendatangkan kemudaratan kepada kesihatan atau keselamatan jika tidak dikendalikan dengan betul.' },
+    { term: 'Bikar', def: 'Radas makmal yang digunakan untuk mengandungi, mencampur dan memanaskan bahan kimia.' },
+    { term: 'Cermin mata keselamatan', def: ' Peralatan perlindungan mata yang digunakan untuk mengelakkan percikan bahan kimia atau serpihan daripada memasuki mata.' },
+    { term: 'Garisan label', def: 'Garisan lurus yang digunakan untuk melabel bahagian radas dalam lukisan atau rajah saintifik.' },
+    { term: 'Keselamatan makmal', def: 'Langkah-langkah yang diambil untuk mencegah kemalangan semasa menjalankan aktiviti di dalam makmal sains.' },
+    { term: 'Lukisan saintifik', def: 'Lukisan radas atau struktur yang dilukis secara dua dimensi mengikut peraturan tertentu.' }
+
   ];
 
   const renderContent = () => {
@@ -128,17 +137,17 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     content.className = "flex-1 p-8 md:p-12 bg-white overflow-y-auto";
 
     content.innerHTML = `
-        <div class="max-w-4xl mx-auto">
+        <div class="max-w-full mx-auto">
           <div class="mb-12">
             <h2 class="h2-section text-gray-900 mb-4">Glosari Istilah</h2>
             <div class="h-1 w-20 bg-black"></div>
           </div>
           
-          <div class="grid grid-cols-1 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             ${glossary.map((item, i) => `
-              <div class="card-info !block animate-in slide-in-from-bottom-4" style="animation-delay: ${i * 50}ms">
-                <h4 class="h4-card text-gray-900 mb-2 group-hover:text-black">${item.term}</h4>
-                <p class="text-gray-500 font-medium">${item.def}</p>
+              <div class="card-info !block animate-in slide-in-from-bottom-4 p-6 border-2 border-black rounded-2xl h-full shadow-sm" style="animation-delay: ${i * 50}ms">
+                <h4 class="h4-card text-black font-black mb-2 group-hover:text-black">${item.term}</h4>
+                <p class="text-black font-medium leading-relaxed">${item.def}</p>
               </div>
             `).join('')}
           </div>
@@ -236,8 +245,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
             <text x="160" y="40" text-anchor="middle" class="text-2xl font-bold fill-white uppercase tracking-wider">Bab 1</text>
             <text x="160" y="75" text-anchor="middle" class="text-lg font-medium fill-white">Pengenalan Penyiasatan Saintifik</text>
             <g class="expand-trigger" id="toggle-l2" style="cursor: pointer;">
-              <circle r="14" cx="320" cy="50" class="fill-white stroke-[#C3CAFF] stroke-2 shadow-sm"></circle>
-              <text x="320" y="50" text-anchor="middle" dominant-baseline="middle" class="text-base font-bold fill-gray-900 pointer-events-none">${state.l2Expanded ? '−' : '+'}</text>
+              <circle r="14" cx="320" cy="50" class="fill-white stroke-black stroke-2 shadow-sm"></circle>
+              <text x="320" y="50" text-anchor="middle" dominant-baseline="middle" class="text-base font-bold fill-black pointer-events-none">${state.l2Expanded ? '−' : '+'}</text>
             </g>
           </g>
 
@@ -285,11 +294,11 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     container.innerHTML = `
         <div class="max-w-7xl w-full h-full flex flex-col">
           <div class="mb-8">
-            <h2 class="h2-section text-gray-900 mb-4">Peta Minda Interaktif</h2>
-            <p class="text-gray-500 font-medium">Klik pada ikon <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-gray-300 text-xs font-bold">+</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.</p>
+            <h2 class="h2-section text-black mb-4">Peta Minda Interaktif</h2>
+            <p class="text-black font-bold">Klik pada ikon <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold">+</span><span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold">-</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.</p>
           </div>
 
-          <div class="flex-1 bg-white rounded-3xl border border-gray-200 shadow-sm relative flex items-center justify-center overflow-hidden bg-dot-pattern min-h-[600px]" id="svg-container">
+          <div class="flex-1 bg-white rounded-3xl border border-black shadow-sm relative flex items-center justify-center overflow-hidden bg-dot-pattern min-h-[400px]" id="svg-container">
             ${renderSVG()}
             
             <!-- Floating Controls -->
@@ -419,7 +428,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Mindmap",
+    title: "Peta Minda",
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,

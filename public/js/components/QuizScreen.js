@@ -377,7 +377,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
   const renderQuestion = () => {
     const question = QUIZ_QUESTIONS[window.quizCurrentQ];
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-[url('src/bg/bg2.png')] bg-cover bg-center flex items-center justify-center";
+    content.className = "flex-1 p-8 md:p-12 bg-[url('src/bg/bg4.png')] bg-cover bg-center flex items-center justify-center";
 
     if (question.type === 'matching') {
       renderMatchingQuestion(question, content);

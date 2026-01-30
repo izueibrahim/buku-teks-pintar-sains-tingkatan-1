@@ -9,11 +9,10 @@ window.VideoIntroScreen = function ({ onNext }) {
       <video 
         id="intro-video"
         class="w-full h-full object-cover"
-        autoplay 
-        muted 
+        autoplay  
         playsinline
       >
-        <source src="./src/video/KANDUNGAN 1.2.mp4" type="video/mp4">
+        <source src="./src/video/video1.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>

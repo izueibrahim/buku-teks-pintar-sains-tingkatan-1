@@ -6,7 +6,7 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
     { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan'], desc: "Video animasi dan nota kandungan.", color: '#529FBE' },
     { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Simulasi'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F' },
     { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972' },
-    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Mind Map'], desc: "Ringkasan padat dan glosari.", color: '#71B17B' }
+    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Peta Minda'], desc: "Ringkasan padat dan glosari.", color: '#71B17B' }
   ];
 
   const renderContent = () => {
