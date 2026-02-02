@@ -1,4 +1,4 @@
-window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGoBack, onSelectTopic, breadcrumbs }) {
+window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -85,6 +85,9 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId: null
+    onSelectTopic,
+    activeTopicId: null,
+    onTitle,
+    showHome: false
   });
 };

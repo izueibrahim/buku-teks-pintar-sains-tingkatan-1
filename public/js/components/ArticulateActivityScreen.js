@@ -1,4 +1,4 @@
-window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic }) {
+window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -10,7 +10,11 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
       onBack,
       canGoBack,
       breadcrumbs,
-      onSelectTopic
+      onBack,
+      canGoBack,
+      breadcrumbs,
+      onSelectTopic,
+      onTitle
     });
   }
 
@@ -18,23 +22,28 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
   const ACTIVITY_DETAILS = {
     '1.2.1': {
       title: 'Selamat atau Tidak Selamat?',
-      description: 'Seret setiap pernyataan ke kategori Selamat atau Tidak Selamat.'
+      description: 'Seret setiap pernyataan ke kategori Selamat atau Tidak Selamat.',
+      backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.2': {
       title: 'Peralatan Keselamatan di dalam Makmal Sains',
-      description: 'Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul.'
+      description: 'Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul.',
+      backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.3': {
       title: 'Radas Makmal dan Fungsinya',
-      description: 'Padankan setiap radas dengan fungsi yang betul, kemudian klik Semak.'
+      description: 'Padankan setiap radas dengan fungsi yang betul, kemudian klik Semak.',
+      backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.4': {
       title: 'Rajah Radas Saintifik: Betul atau Salah?',
-      description: 'Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah.'
+      description: 'Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah.',
+      backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.5': {
       title: 'Simbol amaran bahaya di dalam makmal',
-      description: 'Perhatikan situasi di dalam makmal. Klik simbol amaran bahaya yang betul berdasarkan arahan yang diberikan.'
+      description: 'Perhatikan situasi di dalam makmal. Klik simbol amaran bahaya yang betul berdasarkan arahan yang diberikan.',
+      backgroundImage: "bg-[url('src/bg/bg4.png')]"
     }
   };
 
@@ -66,13 +75,13 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
   };
 
   const renderIntro = () => {
-    const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center";
     const details = getActivityDetails();
+    const content = document.createElement('div');
+    content.className = `flex-1 p-8 ${details.backgroundImage || 'bg-white'} bg-cover bg-center flex flex-col items-center justify-center`;
 
     content.innerHTML = `
       <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4">
-        <div class="w-24 h-24 bg-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
+        <div class="w-24 h-24 bg-[#F6AE4F] border-4 border-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
           ${getIcon('ClipboardCheck', { size: 48, className: 'text-white' })}
         </div>
         
@@ -82,16 +91,25 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
           ${details.description}
         </p>
         
-        <button 
-          id="btn-start-activity"
-          class="px-10 py-5 rounded-full bg-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 mx-auto shadow-xl hover:scale-105 transition-all"
-        >
-          Mula Aktiviti ${getIcon('ChevronRight', { size: 20 })}
-        </button>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button 
+            id="btn-back-to-list"
+            class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-lg font-bold hover:bg-gray-50 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+          >
+            ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
+          </button>
+          <button 
+            id="btn-start-activity"
+            class="px-10 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+          >
+            Mula Aktiviti ${getIcon('ChevronRight', { size: 20 })}
+          </button>
+        </div>
       </div>
     `;
 
     content.querySelector('#btn-start-activity').addEventListener('click', startActivity);
+    content.querySelector('#btn-back-to-list').addEventListener('click', onBack);
     return content;
   };
 
@@ -151,11 +169,13 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     children: currentView,
     onHome,
     onBack,
-    canGoBack,
+    canGoBack: currentState === 'intro' ? false : canGoBack,
+    showHome: currentState === 'intro' ? false : true,
     title: "Aktiviti",
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic: onSelectTopic,
-    activeTopicId: selectedTopic?.id
+    activeTopicId: selectedTopic?.id,
+    onTitle
   });
 };

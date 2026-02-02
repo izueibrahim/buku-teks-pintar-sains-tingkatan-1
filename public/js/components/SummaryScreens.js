@@ -1,5 +1,5 @@
 // 1. Selection Screen
-window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -10,8 +10,8 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
     content.innerHTML = `
         <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Intipati Card -->
-          <button id="btn-intipati" class="card-interactive-lg group border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
-            <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform hover:bg-white hover:text-[#71B17B]">
+          <button id="btn-intipati" class="card-interactive-lg group border-[#71B17B] border-4 hover:border-[#71B17B]">
+            <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('FileText', { size: 32 })}
             </div>
             <h3 class="h3-subsection text-black mb-4 text-left">Intipati</h3>
@@ -22,7 +22,7 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
           </button>
 
           <!-- Glosari Card -->
-          <button id="btn-glosari" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
+          <button id="btn-glosari" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:border-[#71B17B]">
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('BookOpen', { size: 32 })}
             </div>
@@ -34,7 +34,7 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
           </button>
 
           <!-- Mindmap Card -->
-          <button id="btn-mindmap" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:bg-[#71B17B] hover:text-white hover:border-[#71B17B]">
+          <button id="btn-mindmap" class="card-interactive-lg group text-left flex flex-col min-h-[400px] border-[#71B17B] border-4 hover:border-[#71B17B]">
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('Lightbulb', { size: 32 })}
             </div>
@@ -61,12 +61,13 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle
   });
 };
 
 // 2. Intipati Screen
-window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -113,12 +114,13 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle
   });
 };
 
 // 3. Glosari Screen
-window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -164,12 +166,13 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle
   });
 };
 
 // 4. Mindmap Screen
-window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
 
   // Local State
@@ -195,31 +198,31 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
 
   const level2Data = [
     {
-      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 150, l3: [
-        { text: 'Peranan sains dalam kehidupan', yOffset: -80 },
+      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 465, l3: [
+        { text: 'Peranan sains dalam kehidupan', yOffset: -55 },
         { text: 'Contoh sains di rumah dan sekolah', yOffset: 0 },
-        { text: 'Kepentingan sains kepada manusia', yOffset: 80 }
+        { text: 'Kepentingan sains kepada manusia', yOffset: 55 }
       ]
     },
     {
-      id: '1.2', text: 'Makmal Sains Anda', y: 450, l3: [
-        { text: 'Peraturan makmal', yOffset: -160 },
-        { text: 'Radas keselamatan', yOffset: -80 },
+      id: '1.2', text: 'Makmal Sains Anda', y: 645, l3: [
+        { text: 'Peraturan makmal', yOffset: -110 },
+        { text: 'Radas keselamatan', yOffset: -55 },
         { text: 'Simbol bahaya', yOffset: 0 },
-        { text: 'Amalan selamat', yOffset: 80 },
-        { text: 'Situasi risiko', yOffset: 160 }
+        { text: 'Amalan selamat', yOffset: 55 },
+        { text: 'Situasi risiko', yOffset: 110 }
       ]
     },
     {
-      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 750, l3: [
-        { text: 'Panjang', yOffset: -40 },
-        { text: 'Jisim', yOffset: 40 }
+      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 825, l3: [
+        { text: 'Panjang', yOffset: -30 },
+        { text: 'Jisim', yOffset: 30 }
       ]
     },
-    { id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1050, l3: [] },
-    { id: '1.5', text: 'Ketumpatan', y: 1350, l3: [] },
-    { id: '1.6', text: 'Penyiasatan Saintifik', y: 1650, l3: [] },
-    { id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1950, l3: [] }
+    { id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1005, l3: [] },
+    { id: '1.5', text: 'Ketumpatan', y: 1185, l3: [] },
+    { id: '1.6', text: 'Penyiasatan Saintifik', y: 1365, l3: [] },
+    { id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1545, l3: [] }
   ];
 
   const renderSVG = () => {
@@ -265,8 +268,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
                 <text x="20" y="40" class="text-lg font-bold fill-white">${node.text}</text>
                 ${node.l3.length > 0 ? `
                   <g class="expand-trigger-l3" data-id="${node.id}" style="cursor: pointer;">
-                    <circle r="12" cx="360" cy="35" class="fill-white stroke-[#BAD3EE] stroke-2"></circle>
-                    <text x="360" y="35" text-anchor="middle" dominant-baseline="middle" class="text-lg font-bold fill-gray-900 pointer-events-none">${state.expandedL2Nodes[node.id] ? '−' : '+'}</text>
+                    <circle r="12" cx="360" cy="35" class="fill-white stroke-black stroke-2"></circle>
+                    <text x="360" y="35" text-anchor="middle" dominant-baseline="middle" class="text-lg font-bold fill-black pointer-events-none">${state.expandedL2Nodes[node.id] ? '−' : '+'}</text>
                   </g>
                 ` : ''}
               </g>
@@ -372,8 +375,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
         });
         root.querySelector('#reset-view').addEventListener('click', () => {
           state.scale = 2.5;
-          state.translateX = 300;
-          state.translateY = -1540;
+          state.translateX = 50;
+          state.translateY = -1500;
           state.l2Expanded = false;
           Object.keys(state.expandedL2Nodes).forEach(k => state.expandedL2Nodes[k] = false);
           refreshUI();
@@ -432,6 +435,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle
   });
 };

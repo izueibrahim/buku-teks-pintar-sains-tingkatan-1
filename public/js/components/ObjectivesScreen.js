@@ -1,4 +1,4 @@
-window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const OBJECTIVES_LIST = window.OBJECTIVES_LIST;
   const getIcon = window.getIcon;
@@ -54,6 +54,8 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
     breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle,
+    showHome: false
   });
 };

@@ -1,4 +1,4 @@
-window.InteractiveScreen = function ({ onHome, onBack, canGoBack, selectedTopic, onSelectTopic, breadcrumbs }) {
+window.InteractiveScreen = function ({ onHome, onBack, canGoBack, selectedTopic, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
   const ACTIVITY_DATA = window.ACTIVITY_DATA;
   const getIcon = window.getIcon;
@@ -83,7 +83,9 @@ window.InteractiveScreen = function ({ onHome, onBack, canGoBack, selectedTopic,
     title: "Aktiviti: Bolehkah Ini Dilakukan?",
     breadcrumbs: breadcrumbs,
     showSidebar: true,
+    showSidebar: true,
     onSelectTopic,
-    activeTopicId: selectedTopic?.id
+    activeTopicId: selectedTopic?.id,
+    onTitle
   });
 };

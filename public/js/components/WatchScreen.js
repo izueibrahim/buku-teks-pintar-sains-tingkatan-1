@@ -1,4 +1,4 @@
-window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTopicChange, breadcrumbs, activeTopicId, onSelectTopic, watchCurrentPage }) {
+window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTopicChange, breadcrumbs, activeTopicId, onSelectTopic, watchCurrentPage, onTitle }) {
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
   const getIcon = window.getIcon;
@@ -90,7 +90,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                 <div id="next-overlay" class="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm rounded-[2.5rem] hidden animate-in fade-in duration-500">
                   <button id="btn-next-overlay" class="group flex items-center gap-4 px-10 py-5 bg-[#F06972] border-4 border-black rounded-full shadow-[0_0_50px_rgba(240,105,114,0.4)] hover:scale-110 active:scale-95 transition-all">
                     <span class="text-2xl font-black text-black uppercase tracking-widest">Seterusnya</span>
-                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
                       ${getIcon('ChevronRight', { size: 24 })}
                     </div>
                   </button>
@@ -136,7 +136,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
 
      <!-- Completion Modal (Hidden by default) -->
      <div id="completion-modal" class="absolute inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm hidden animate-in fade-in duration-300">
-       <div class="bg-white rounded-[2rem] p-8 max-w-lg w-full mx-4 shadow-2xl border-4 border-white text-center transform transition-all scale-100">
+       <div class="bg-white rounded-[2rem] p-8 max-w-lg w-full mx-4 shadow-2xl border-4 border-black text-center transform transition-all scale-100">
           <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             ${getIcon('Check', { size: 40, className: 'text-green-600' })}
           </div>
@@ -148,8 +148,11 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
               Topik Seterusnya
               ${getIcon('ChevronRight', { size: 20 })}
             </button>
-            <button id="btn-modal-home" class="w-full py-4 bg-gray-100 border-2 border-transparent hover:border-gray-200 rounded-xl text-gray-700 font-bold text-lg hover:bg-gray-200 active:scale-[0.98] transition-all">
-              Kembali ke Menu
+            <button id="btn-modal-home" class="w-full py-4 bg-[#F6AE4F] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
+              ${getIcon('Home', { size: 20 })} Kembali ke Menu
+            </button>
+            <button id="btn-modal-logout" class="w-full py-4 bg-white border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
+              ${getIcon('LogOut', { size: 20 })} Keluar ke Mula
             </button>
           </div>
         </div>
@@ -187,8 +190,10 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
     // Modal Button Listeners
     const btnModalHome = content.querySelector('#completion-modal #btn-modal-home');
     const btnModalNextTopic = content.querySelector('#completion-modal #btn-modal-next-topic');
+    const btnModalLogout = content.querySelector('#completion-modal #btn-modal-logout');
 
     if (btnModalHome) btnModalHome.addEventListener('click', onHome);
+    if (btnModalLogout) btnModalLogout.addEventListener('click', onTitle);
 
     if (btnModalNextTopic) {
       btnModalNextTopic.addEventListener('click', () => {
@@ -323,6 +328,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic: onSelectTopic || onTopicChange,
-    activeTopicId: activeSub.id
+    activeTopicId: activeSub.id,
+    onTitle
   });
 };

@@ -85,7 +85,7 @@ class App {
 
     goHome() {
         this.history = [];
-        this.view = 'title';
+        this.view = 'menu';
         this.selectedTopic = null;
         this.watchCurrentPage = 0;
         this.nextModule = null;
@@ -160,7 +160,8 @@ class App {
             watchCurrentPage: this.watchCurrentPage,
             breadcrumbs: this.getBreadcrumbs(),
             onSelectTopic: (topic) => this.handleTopicSelection(topic),
-            activeTopicId: this.selectedTopic?.id
+            activeTopicId: this.selectedTopic?.id,
+            onTitle: () => this.navigate('title')
         };
 
         switch (this.view) {
