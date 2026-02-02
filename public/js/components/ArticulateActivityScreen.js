@@ -82,12 +82,12 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     content.innerHTML = `
       <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4">
         <div class="w-24 h-24 bg-[#F6AE4F] border-4 border-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
-          ${getIcon('ClipboardCheck', { size: 48, className: 'text-white' })}
+          ${getIcon('Activity', { size: 48, className: 'text-white' })}
         </div>
         
         <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 block">Aktiviti ${selectedTopic?.number || ''}</span>
         <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">${details.title}</h2>
-        <p class="text-xl text-gray-500 font-medium mb-12 leading-relaxed">
+        <p class="text-xl text-black font-medium mb-12 leading-relaxed">
           ${details.description}
         </p>
         
