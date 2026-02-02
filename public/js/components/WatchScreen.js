@@ -148,11 +148,8 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
               Topik Seterusnya
               ${getIcon('ChevronRight', { size: 20 })}
             </button>
-            <button id="btn-modal-home" class="w-full py-4 bg-[#F6AE4F] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
-              ${getIcon('Home', { size: 20 })} Kembali ke Menu
-            </button>
-            <button id="btn-modal-logout" class="w-full py-4 bg-white border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
-              ${getIcon('LogOut', { size: 20 })} Keluar ke Mula
+            <button id="btn-modal-back" class="w-full py-4 bg-[#F6AE4F] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
+              ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
             </button>
           </div>
         </div>
@@ -188,12 +185,10 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
     });
 
     // Modal Button Listeners
-    const btnModalHome = content.querySelector('#completion-modal #btn-modal-home');
+    const btnModalBack = content.querySelector('#completion-modal #btn-modal-back');
     const btnModalNextTopic = content.querySelector('#completion-modal #btn-modal-next-topic');
-    const btnModalLogout = content.querySelector('#completion-modal #btn-modal-logout');
 
-    if (btnModalHome) btnModalHome.addEventListener('click', onHome);
-    if (btnModalLogout) btnModalLogout.addEventListener('click', onTitle);
+    if (btnModalBack) btnModalBack.addEventListener('click', onBack);
 
     if (btnModalNextTopic) {
       btnModalNextTopic.addEventListener('click', () => {
