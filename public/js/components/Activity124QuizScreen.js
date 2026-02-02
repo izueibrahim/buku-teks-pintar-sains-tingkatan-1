@@ -1,5 +1,5 @@
 // Activity 1.2.4 Quiz - Rajah Radas Saintifik: Betul atau Salah?
-window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, selectedTopic }) {
+window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, selectedTopic, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
@@ -129,7 +129,7 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
 
   const renderIntro = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 bg-[url('src/bg/bg4.png')] bg-cover bg-center flex flex-col items-center justify-center";
 
     content.innerHTML = `
       <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4">
@@ -143,23 +143,32 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
           Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah berdasarkan ciri-ciri lukisan saintifik yang baik.
         </p>
         
-        <button 
-          id="btn-start"
-          class="px-10 py-5 rounded-full bg-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 mx-auto shadow-xl hover:scale-105 transition-all"
-        >
-          Mula Aktiviti ${getIcon('ChevronRight', { size: 20 })}
-        </button>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button 
+            id="btn-back-to-list"
+            class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-lg font-bold hover:bg-gray-50 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+          >
+            ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
+          </button>
+          <button 
+            id="btn-start"
+            class="px-10 py-5 rounded-full bg-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+          >
+            Mula Aktiviti ${getIcon('ChevronRight', { size: 20 })}
+          </button>
+        </div>
       </div>
     `;
 
     content.querySelector('#btn-start').addEventListener('click', startQuiz);
+    content.querySelector('#btn-back-to-list').addEventListener('click', onBack);
     return content;
   };
 
   const renderResult = () => {
     const isPassed = window.activity124Score === ACTIVITY_124_QUESTIONS.length;
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 bg-[url('src/bg/bg4.png')] bg-cover bg-center flex flex-col items-center justify-center";
 
     content.innerHTML = `
       <div class="text-center animate-in zoom-in">
@@ -207,7 +216,7 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
   const renderQuestion = () => {
     const question = ACTIVITY_124_QUESTIONS[window.activity124CurrentQ];
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-gray-50 flex items-center justify-center";
+    content.className = "flex-1 p-8 md:p-12 bg-[url('src/bg/bg4.png')] bg-cover bg-center flex items-center justify-center";
 
     const isCorrect = window.activity124SelectedAnswer === question.correctAnswer;
 
@@ -340,11 +349,14 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
 
   return ModernShell({
     children: currentView,
-    onHome, onBack, canGoBack,
+    onHome, onBack,
+    canGoBack: window.activity124State === 'intro' ? false : canGoBack,
+    showHome: window.activity124State === 'intro' ? false : true,
     title: "Aktiviti",
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId: selectedTopic?.id
+    activeTopicId: selectedTopic?.id,
+    onTitle
   });
 };

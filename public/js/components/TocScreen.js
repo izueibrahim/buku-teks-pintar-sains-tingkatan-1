@@ -1,4 +1,4 @@
-window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId }) {
+window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const CHAPTERS = window.CHAPTERS;
   const getIcon = window.getIcon;
@@ -87,6 +87,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
     breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    activeTopicId
+    activeTopicId,
+    onTitle
   });
 };

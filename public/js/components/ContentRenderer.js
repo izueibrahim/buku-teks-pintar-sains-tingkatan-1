@@ -19,6 +19,7 @@ window.ContentRenderer = {
                 class="w-full h-full object-contain"
                 controls
                 playsinline
+                autoplay
               >
                 <source src="${page.videoSrc}" type="video/mp4">
                 Your browser does not support the video tag.

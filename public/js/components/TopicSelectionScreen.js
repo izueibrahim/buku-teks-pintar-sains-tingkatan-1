@@ -1,4 +1,4 @@
-window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs }) {
+window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
   const getIcon = window.getIcon;
@@ -85,6 +85,8 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
     title: "Pilih Topik",
     breadcrumbs: breadcrumbs,
     showSidebar: true, // Uses global sidebar state
-    onSelectTopic
+    showSidebar: true, // Uses global sidebar state
+    onSelectTopic,
+    onTitle
   });
 };

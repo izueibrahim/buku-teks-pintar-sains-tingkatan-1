@@ -1,4 +1,4 @@
-window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs }) {
+window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS;
   const getIcon = window.getIcon;
@@ -128,7 +128,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
     content.innerHTML = `
               <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4" >
-         <div class="w-24 h-24 bg-[#F6AE4F] rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
+         <div class="w-24 h-24 bg-[#F06972] border-4 border-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
            ${getIcon('ClipboardCheck', { size: 48, className: 'text-white' })}
          </div>
          
@@ -138,16 +138,25 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
            Jawab soalan-soalan berikut untuk menguji sejauh mana anda memahami topik ini. Pilih jawapan yang paling tepat.
          </p>
          
-         <button 
-           id="btn-start"
-           class="px-10 py-5 rounded-full bg-[#F06972] border-black border-4 text-white text-lg font-bold hover:bg-[#F06972] flex items-center justify-center gap-3 mx-auto shadow-xl hover:scale-105 transition-all"
-         >
-           Mula Penilaian ${getIcon('ChevronRight', { size: 20 })}
-         </button>
+         <div class="flex flex-col sm:flex-row gap-4 justify-center">
+           <button 
+             id="btn-back-to-list"
+             class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-lg font-bold hover:bg-gray-50 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+           >
+             ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
+           </button>
+           <button 
+             id="btn-start"
+             class="px-10 py-5 rounded-full bg-[#F06972] border-black border-4 text-white text-lg font-bold hover:bg-[#F06972] flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+           >
+             Mula Penilaian ${getIcon('ChevronRight', { size: 20 })}
+           </button>
+         </div>
       </div>
     `;
 
     content.querySelector('#btn-start').addEventListener('click', startQuiz);
+    content.querySelector('#btn-back-to-list').addEventListener('click', onBack);
     return content;
   };
 
@@ -480,10 +489,13 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
   return ModernShell({
     children: currentView,
-    onHome, onBack, canGoBack,
+    onHome, onBack,
+    canGoBack: window.quizGameState === 'intro' ? false : canGoBack,
+    showHome: window.quizGameState === 'intro' ? false : true,
     title: window.quizGameState === 'finished' ? "Keputusan" : "Penilaian Formatif",
     breadcrumbs: breadcrumbs,
     showSidebar: true,
-    onSelectTopic
+    onSelectTopic,
+    onTitle
   });
 };

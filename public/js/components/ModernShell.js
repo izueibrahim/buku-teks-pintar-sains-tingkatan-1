@@ -1,6 +1,6 @@
 window.ModernShell = function ({
   children, showHome = true, onHome, onBack, canGoBack, title, breadcrumbs = [],
-  showSidebar = true, onSelectTopic, activeTopicId
+  showSidebar = true, onSelectTopic, activeTopicId, onTitle
 }) {
   const getIcon = window.getIcon;
   const LEVEL_1_CHAPTERS = window.LEVEL_1_CHAPTERS;
@@ -140,7 +140,10 @@ window.ModernShell = function ({
         </div>
       </div>
       
-      <div id="nav-home-container"></div>
+      <div class="flex items-center gap-3">
+        <div id="nav-home-container"></div>
+        <div id="nav-title-container"></div>
+      </div>
     </nav>
 
     <!-- Breadcrumbs Section -->
@@ -171,10 +174,23 @@ window.ModernShell = function ({
     homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-black  border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
     homeBtn.innerHTML = `
       ${getIcon('Home', { size: 24 })}
-      <span>Kembali ke Utama</span>
+      <span>Kembali ke Menu Utama</span>
     `;
     homeBtn.addEventListener('click', onHome);
     container.querySelector('#nav-home-container').appendChild(homeBtn);
+  }
+
+  // Inject Title Button
+  if (onTitle) {
+    const titleBtn = document.createElement('button');
+    titleBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-gray-200 border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold text-gray-500";
+    titleBtn.title = "Keluar ke Mula";
+    titleBtn.innerHTML = `
+      ${getIcon('LogOut', { size: 24 })}
+      <span>Keluar</span>
+    `;
+    titleBtn.addEventListener('click', onTitle);
+    container.querySelector('#nav-title-container').appendChild(titleBtn);
   }
 
   // Inject Breadcrumbs
@@ -184,8 +200,8 @@ window.ModernShell = function ({
 
     const homeCrumb = document.createElement('span');
     homeCrumb.className = "flex items-center gap-1 hover:text-black cursor-pointer transition-colors";
-    homeCrumb.textContent = "Utama";
-    homeCrumb.addEventListener('click', onHome);
+    homeCrumb.textContent = "Mula";
+    homeCrumb.addEventListener('click', onTitle);
     bcContainer.appendChild(homeCrumb);
 
     breadcrumbs.forEach((crumb, index) => {

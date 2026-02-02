@@ -36,7 +36,7 @@ window.LEVEL_3_TOPICS = [
     transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh sebab pelbagai radas dan bahan digunakan di dalam makmal, aspek keselamatan amat penting.",
     contentPages: [
       { type: 'video', title: 'Pengenalan Peraturan', content: 'Video pengenalan tentang peraturan asas makmal.', videoSrc: './src/video/video2.mp4' },
-      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.' },
+      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.', audioSrc: './src/audio/audio1.wav' },
       // { type: 'text', title: 'Senarai Peraturan', content: '1. Jangan makan/minum. 2. Pakai kasut bertutup. 3. Ikat rambut panjang.' },
     ]
   },
@@ -49,7 +49,7 @@ window.LEVEL_3_TOPICS = [
     transcript: "Setiap makmal sains dilengkapi dengan peralatan keselamatan untuk melindungi murid semasa menjalankan eksperimen.",
     contentPages: [
       { type: 'video', title: 'Peralatan Perlindungan', content: 'Video tentang PPE (Personal Protective Equipment).', videoSrc: './src/video/video3.mp4' },
-      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.' }
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.', audioSrc: './src/audio/audio2.wav' }
     ]
   },
   {
@@ -60,7 +60,8 @@ window.LEVEL_3_TOPICS = [
     desc: 'Mengenal pasti dan menyatakan fungsi radas',
     transcript: "Di dalam makmal sains, terdapat pelbagai radas yang digunakan semasa eksperimen dijalankan.",
     contentPages: [
-      { type: 'video', title: 'Jenis-jenis Radas', content: 'Video pengenalan radas kaca dan radas pemanas.', videoSrc: './src/video/video4.mp4' }
+      { type: 'video', title: 'Jenis-jenis Radas', content: 'Video pengenalan radas kaca dan radas pemanas.', videoSrc: './src/video/video4.mp4' },
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.', audioSrc: './src/audio/audio3.wav' }
     ]
   },
   {
@@ -71,7 +72,8 @@ window.LEVEL_3_TOPICS = [
     desc: 'Melukis, melabel serta menamakan radas dan rajah saintifiknya',
     transcript: "Dalam sains, lukisan digunakan untuk menyampaikan maklumat dengan jelas dan tepat.",
     contentPages: [
-      { type: 'video', title: 'Teknik Melukis', content: 'Cara melukis radas dengan betul (2D).', videoSrc: './src/video/video5.mp4' }
+      { type: 'video', title: 'Teknik Melukis', content: 'Cara melukis radas dengan betul (2D).', videoSrc: './src/video/video5.mp4' },
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.', audioSrc: './src/audio/audio4.wav' }
     ]
   },
   {
@@ -82,7 +84,8 @@ window.LEVEL_3_TOPICS = [
     desc: 'Mengenal pasti simbol amaran bahaya di dalam makmal sains dan contohnya',
     transcript: "Di dalam makmal sains, simbol digunakan untuk memberi amaran tentang bahaya.",
     contentPages: [
-      { type: 'video', title: 'Simbol Bahaya', content: 'Kenali simbol bahan beracun, mudah terbakar, dll.', videoSrc: './src/video/video6.mp4' }
+      { type: 'video', title: 'Simbol Bahaya', content: 'Kenali simbol bahan beracun, mudah terbakar, dll.', videoSrc: './src/video/video6.mp4' },
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.', audioSrc: './src/audio/audio5.wav' }
     ]
   }
 ];
