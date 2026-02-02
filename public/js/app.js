@@ -66,6 +66,7 @@ class App {
         if (addToHistory) {
             this.history.push({ view: this.view, selectedTopic: this.selectedTopic, nextModule: this.nextModule });
         }
+        if (window.AudioManager) window.AudioManager.stop();
         this.view = view;
         this.saveState(); // Save after navigation
         this.render();
@@ -78,6 +79,7 @@ class App {
             this.selectedTopic = lastState.selectedTopic;
             this.watchCurrentPage = lastState.watchCurrentPage || 0;
             this.nextModule = lastState.nextModule;
+            if (window.AudioManager) window.AudioManager.stop();
             this.saveState();
             this.render();
         }
@@ -89,6 +91,7 @@ class App {
         this.selectedTopic = null;
         this.watchCurrentPage = 0;
         this.nextModule = null;
+        if (window.AudioManager) window.AudioManager.stop();
         this.saveState();
         this.render();
     }
@@ -262,6 +265,74 @@ class App {
     }
 }
 
+/**
+ * Persistent Audio Manager to handle audio across re-renders
+ */
+window.AudioManager = {
+    audioElement: null,
+    currentKey: null,
+    isPlaying: false,
+
+    init() {
+        if (!this.audioElement) {
+            this.audioElement = document.createElement('audio');
+            this.audioElement.id = 'persistent-audio-player';
+            this.audioElement.style.display = 'none';
+            document.body.appendChild(this.audioElement);
+        }
+    },
+
+    play(src, key) {
+        this.init();
+        if (this.currentKey === key) {
+            console.log("Audio already playing for key:", key);
+            return;
+        }
+
+        console.log("Starting new audio for key:", key, src);
+        this.currentKey = key;
+        this.audioElement.src = src;
+        this.audioElement.play().catch(err => {
+            console.log("Autoplay blocked or failed:", err);
+            this.isPlaying = false;
+        });
+        this.isPlaying = true;
+    },
+
+    pause() {
+        if (this.audioElement) {
+            this.audioElement.pause();
+            this.isPlaying = false;
+        }
+    },
+
+    resume() {
+        if (this.audioElement && this.currentKey) {
+            this.audioElement.play().catch(err => console.log("Resume failed:", err));
+            this.isPlaying = true;
+        }
+    },
+
+    toggle() {
+        if (this.isPlaying) {
+            this.pause();
+        } else {
+            this.resume();
+        }
+        return this.isPlaying;
+    },
+
+    stop() {
+        if (this.audioElement) {
+            this.audioElement.pause();
+            this.audioElement.currentTime = 0;
+            this.currentKey = null;
+            this.isPlaying = false;
+        }
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new App();
+    window.AudioManager.init(); // Initialize audio manager
 });

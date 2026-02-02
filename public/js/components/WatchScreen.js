@@ -184,6 +184,16 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
       }
     });
 
+    // Click outside modal to cancel
+    const modal = content.querySelector('#completion-modal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+        }
+      });
+    }
+
     // Modal Button Listeners
     const btnModalBack = content.querySelector('#completion-modal #btn-modal-back');
     const btnModalNextTopic = content.querySelector('#completion-modal #btn-modal-next-topic');
@@ -277,40 +287,29 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
       });
     }
 
-    // Audio control functionality (Post-Append)
+    // Audio control functionality (Post-Append) using global AudioManager
     const btnAudioControl = content.querySelector('#btn-audio-control');
     if (btnAudioControl && currentPage.audioSrc) {
-      let isAudioPlaying = true; // Set to true for autoplay
-      btnAudioControl.innerHTML = getIcon('VolumeX', { size: 18 });
+      // Use current key based on subsection + page index
+      const audioKey = `${activeSub.id}_page_${currentPageIndex}`;
 
-      const triggerPlay = () => {
-        const audioElement = content.querySelector('audio');
-        if (audioElement) {
-          audioElement.play().catch(err => {
-            console.log("Audio autoplay failed:", err);
-            isAudioPlaying = false;
-            btnAudioControl.innerHTML = getIcon('Volume2', { size: 18 });
-          });
-        }
-      };
+      // Auto-trigger play through manager
+      window.AudioManager.play(currentPage.audioSrc, audioKey);
 
-      // Small delay to ensure DOM is ready
-      setTimeout(triggerPlay, 100);
+      // Set initial button state based on manager
+      btnAudioControl.innerHTML = window.AudioManager.isPlaying
+        ? getIcon('VolumeX', { size: 18 })
+        : getIcon('Volume2', { size: 18 });
 
       btnAudioControl.addEventListener('click', () => {
-        const audioElement = content.querySelector('audio');
-        if (audioElement) {
-          if (isAudioPlaying) {
-            audioElement.pause();
-            audioElement.currentTime = 0;
-            btnAudioControl.innerHTML = getIcon('Volume2', { size: 18 });
-          } else {
-            audioElement.play();
-            btnAudioControl.innerHTML = getIcon('VolumeX', { size: 18 });
-          }
-          isAudioPlaying = !isAudioPlaying;
-        }
+        const isNowPlaying = window.AudioManager.toggle();
+        btnAudioControl.innerHTML = isNowPlaying
+          ? getIcon('VolumeX', { size: 18 })
+          : getIcon('Volume2', { size: 18 });
       });
+    } else {
+      // Stop current audio if page has no audio (e.g. video page)
+      if (window.AudioManager) window.AudioManager.stop();
     }
 
     return content;
