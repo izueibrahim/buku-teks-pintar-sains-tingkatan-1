@@ -36,7 +36,7 @@ window.LEVEL_3_TOPICS = [
     transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh sebab pelbagai radas dan bahan digunakan di dalam makmal, aspek keselamatan amat penting.",
     contentPages: [
       { type: 'video', title: 'Pengenalan Peraturan', content: 'Video pengenalan tentang peraturan asas makmal.', videoSrc: './src/video/video2.mp4' },
-      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.' },
+      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.', audioSrc: './src/audio/audio1.wav' },
       // { type: 'text', title: 'Senarai Peraturan', content: '1. Jangan makan/minum. 2. Pakai kasut bertutup. 3. Ikat rambut panjang.' },
     ]
   },
@@ -49,7 +49,7 @@ window.LEVEL_3_TOPICS = [
     transcript: "Setiap makmal sains dilengkapi dengan peralatan keselamatan untuk melindungi murid semasa menjalankan eksperimen.",
     contentPages: [
       { type: 'video', title: 'Peralatan Perlindungan', content: 'Video tentang PPE (Personal Protective Equipment).', videoSrc: './src/video/video3.mp4' },
-      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.' }
+      { type: 'text', title: 'Fungsi Peralatan', content: 'Gogal: Lindungi mata. Sarung tangan: Lindungi kulit.', audioSrc: './src/audio/audio1.wav' }
     ]
   },
   {

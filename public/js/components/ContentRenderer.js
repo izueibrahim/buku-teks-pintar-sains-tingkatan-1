@@ -19,6 +19,7 @@ window.ContentRenderer = {
                 class="w-full h-full object-contain"
                 controls
                 playsinline
+                autoplay
               >
                 <source src="${page.videoSrc}" type="video/mp4">
                 Your browser does not support the video tag.
@@ -80,6 +81,16 @@ window.ContentRenderer = {
 
       default:
         container.innerHTML = `<div class="p-8 text-center text-gray-400 font-bold italic">Tiada kandungan untuk jenis ini.</div>`;
+    }
+
+    // Add audio element if audioSrc is provided
+    if (page.audioSrc) {
+      const audioElement = document.createElement('audio');
+      audioElement.src = page.audioSrc;
+      audioElement.autoplay = true; // Enabled autoplay
+      audioElement.preload = 'auto';
+      audioElement.style.display = 'none'; // Hidden, controlled by button
+      container.appendChild(audioElement);
     }
 
     return container;

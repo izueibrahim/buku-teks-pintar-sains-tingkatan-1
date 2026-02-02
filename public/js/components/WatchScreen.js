@@ -66,6 +66,11 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                     ${getIcon('Play', { size: 18 })}
                   </button>
                 ` : ''}
+                ${currentPage.audioSrc ? `
+                  <button id="btn-audio-control" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Play/Stop Audio">
+                    ${getIcon('Volume2', { size: 18 })}
+                  </button>
+                ` : ''}
                 <button id="btn-toggle-transcript" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Toggle Transcript">
                   ${getIcon('FileText', { size: 18 })}
                 </button>
@@ -73,12 +78,22 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
             </div>
 
             <!-- Main Content Area -->
-            <div class="flex flex-col lg:flex-row gap-8 min-h-0">
+            <div class="flex flex-col lg:flex-row gap-8 min-h-0 relative">
               
               <!-- Content Display -->
-              <div class="transition-all duration-500 ease-in-out" id="main-content-wrapper" style="width: 66.666667%;">
+              <div class="transition-all duration-500 ease-in-out relative" id="main-content-wrapper" style="width: 66.666667%;">
                 <div id="main-content-target" class="w-full bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative flex items-center justify-center min-h-[500px]">
                    <!-- Content loaded by ContentRenderer -->
+                </div>
+
+                <!-- Next Page Overlay (Hidden by default) -->
+                <div id="next-overlay" class="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm rounded-[2.5rem] hidden animate-in fade-in duration-500">
+                  <button id="btn-next-overlay" class="group flex items-center gap-4 px-10 py-5 bg-[#F06972] border-4 border-black rounded-full shadow-[0_0_50px_rgba(240,105,114,0.4)] hover:scale-110 active:scale-95 transition-all">
+                    <span class="text-2xl font-black text-black uppercase tracking-widest">Seterusnya</span>
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                      ${getIcon('ChevronRight', { size: 24 })}
+                    </div>
+                  </button>
                 </div>
               </div>
 
@@ -118,13 +133,72 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
             </div>
           </div>
         </div>
+
+     <!-- Completion Modal (Hidden by default) -->
+     <div id="completion-modal" class="absolute inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm hidden animate-in fade-in duration-300">
+       <div class="bg-white rounded-[2rem] p-8 max-w-lg w-full mx-4 shadow-2xl border-4 border-white text-center transform transition-all scale-100">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            ${getIcon('Check', { size: 40, className: 'text-green-600' })}
+          </div>
+          <h3 class="text-2xl font-black text-gray-900 mb-2">Tahniah!</h3>
+          <p class="text-gray-500 font-medium mb-8">Anda telah selesai mempelajari topik ini.</p>
+
+          <div class="flex flex-col gap-3">
+            <button id="btn-modal-next-topic" class="w-full py-4 bg-[#F06972] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
+              Topik Seterusnya
+              ${getIcon('ChevronRight', { size: 20 })}
+            </button>
+            <button id="btn-modal-home" class="w-full py-4 bg-gray-100 border-2 border-transparent hover:border-gray-200 rounded-xl text-gray-700 font-bold text-lg hover:bg-gray-200 active:scale-[0.98] transition-all">
+              Kembali ke Menu
+            </button>
+          </div>
+        </div>
+      </div>
     `;
 
+    // Logic to find next topic
+    const currentTopicIndex = LEVEL_3_TOPICS.findIndex(t => t.id === activeSub.id);
+    const nextTopic = currentTopicIndex !== -1 && currentTopicIndex < LEVEL_3_TOPICS.length - 1
+      ? LEVEL_3_TOPICS[currentTopicIndex + 1]
+      : null;
+
     content.querySelector('#btn-prev').addEventListener('click', handlePrevPage);
-    content.querySelector('#btn-next').addEventListener('click', hasNextPage ? handleNextPage : () => {
-      alert("Tahniah! Anda telah selesai topik ini.");
-      onHome();
+
+    // Wire up pagination Next button
+    content.querySelector('#btn-next').addEventListener('click', () => {
+      if (hasNextPage) {
+        handleNextPage();
+      } else {
+        // Show completion modal
+        const modal = content.querySelector('#completion-modal');
+        if (modal) {
+          const btnNextTopic = modal.querySelector('#btn-modal-next-topic');
+
+          // If no next topic, hide the "Next Topic" button or change behavior
+          if (!nextTopic) {
+            if (btnNextTopic) btnNextTopic.style.display = 'none';
+          }
+
+          modal.classList.remove('hidden');
+        }
+      }
     });
+
+    // Modal Button Listeners
+    const btnModalHome = content.querySelector('#completion-modal #btn-modal-home');
+    const btnModalNextTopic = content.querySelector('#completion-modal #btn-modal-next-topic');
+
+    if (btnModalHome) btnModalHome.addEventListener('click', onHome);
+
+    if (btnModalNextTopic) {
+      btnModalNextTopic.addEventListener('click', () => {
+        if (nextTopic && onSelectTopic) {
+          onSelectTopic(nextTopic);
+        } else {
+          onHome();
+        }
+      });
+    }
 
     // Transcript toggle functionality
     const transcriptWrapper = content.querySelector('#transcript-wrapper');
@@ -150,29 +224,93 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
       });
     }
 
-    // Play/Pause functionality for videos
+    // Use ContentRenderer for modular content
+    const contentTarget = content.querySelector('#main-content-target');
+    if (contentTarget) {
+      contentTarget.appendChild(window.ContentRenderer.render(currentPage));
+    }
+
+    // --- Post-Append Logic (Elements now exist in DOM) ---
+
+    // Play/Pause & Ended functionality for videos
     const btnPlayPause = content.querySelector('#btn-play-pause');
     if (btnPlayPause && currentPage.type === 'video') {
-      let isPlaying = false;
+      let isPlaying = true; // Initial state for autoplay
+      btnPlayPause.innerHTML = getIcon('Pause', { size: 18 });
+
+      const videoElement = content.querySelector('video');
+      if (videoElement) {
+        // Handle unmuted play (might be blocked)
+        videoElement.play().catch(err => {
+          console.log("Unmuted autoplay blocked, waiting for interaction:", err);
+          isPlaying = false;
+          btnPlayPause.innerHTML = getIcon('Play', { size: 18 });
+        });
+
+        // Add ended event to show next button overlay
+        videoElement.onended = () => {
+          console.log("Video style ended, showing next button...");
+          const overlay = content.querySelector('#next-overlay');
+          if (overlay) {
+            overlay.classList.remove('hidden');
+          }
+        };
+      }
+
+      // Next overlay button click listener (already defined in HTML, but specifically for this sub-module logic)
+      const btnNextOverlay = content.querySelector('#btn-next-overlay');
+      if (btnNextOverlay) {
+        btnNextOverlay.addEventListener('click', handleNextPage);
+      }
+
       btnPlayPause.addEventListener('click', () => {
-        const videoElement = content.querySelector('video');
         if (videoElement) {
           if (isPlaying) {
             videoElement.pause();
-            btnPlayPause.innerHTML = getIcon('Play', { size: 20 });
+            btnPlayPause.innerHTML = getIcon('Play', { size: 18 });
           } else {
-            videoElement.play();
-            btnPlayPause.innerHTML = getIcon('Pause', { size: 20 });
+            videoElement.play().catch(err => console.log("Video play failed:", err));
+            btnPlayPause.innerHTML = getIcon('Pause', { size: 18 });
           }
           isPlaying = !isPlaying;
         }
       });
     }
 
-    // Use ContentRenderer for modular content
-    const contentTarget = content.querySelector('#main-content-target');
-    if (contentTarget) {
-      contentTarget.appendChild(window.ContentRenderer.render(currentPage));
+    // Audio control functionality (Post-Append)
+    const btnAudioControl = content.querySelector('#btn-audio-control');
+    if (btnAudioControl && currentPage.audioSrc) {
+      let isAudioPlaying = true; // Set to true for autoplay
+      btnAudioControl.innerHTML = getIcon('VolumeX', { size: 18 });
+
+      const triggerPlay = () => {
+        const audioElement = content.querySelector('audio');
+        if (audioElement) {
+          audioElement.play().catch(err => {
+            console.log("Audio autoplay failed:", err);
+            isAudioPlaying = false;
+            btnAudioControl.innerHTML = getIcon('Volume2', { size: 18 });
+          });
+        }
+      };
+
+      // Small delay to ensure DOM is ready
+      setTimeout(triggerPlay, 100);
+
+      btnAudioControl.addEventListener('click', () => {
+        const audioElement = content.querySelector('audio');
+        if (audioElement) {
+          if (isAudioPlaying) {
+            audioElement.pause();
+            audioElement.currentTime = 0;
+            btnAudioControl.innerHTML = getIcon('Volume2', { size: 18 });
+          } else {
+            audioElement.play();
+            btnAudioControl.innerHTML = getIcon('VolumeX', { size: 18 });
+          }
+          isAudioPlaying = !isAudioPlaying;
+        }
+      });
     }
 
     return content;
