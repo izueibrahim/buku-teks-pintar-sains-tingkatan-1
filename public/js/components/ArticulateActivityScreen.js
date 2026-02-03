@@ -22,27 +22,27 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
   const ACTIVITY_DETAILS = {
     '1.2.1': {
       title: 'Selamat atau Tidak Selamat?',
-      description: 'Seret setiap pernyataan ke kategori Selamat atau Tidak Selamat.',
+      description: 'Seret setiap pernyataan ke kategori <b>Selamat</b> atau <b>Tidak Selamat</b> berdasarkan <b>peraturan keselamatan makmal</b>.',
       backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.2': {
       title: 'Peralatan Keselamatan di dalam Makmal Sains',
-      description: 'Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul.',
+      description: 'Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul bagi peralatan tersebut.',
       backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.3': {
       title: 'Radas Makmal dan Fungsinya',
-      description: 'Padankan setiap radas dengan fungsi yang betul, kemudian klik Semak.',
+      description: 'Padankan setiap radas dengan fungsi yang betul.',
       backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.4': {
       title: 'Rajah Radas Saintifik: Betul atau Salah?',
-      description: 'Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah.',
+      description: 'Tentukan sama ada rajah radas saintifik yang ditunjukkan adalah betul atau salah.',
       backgroundImage: "bg-[url('src/bg/bg4.png')]"
     },
     '1.2.5': {
       title: 'Simbol amaran bahaya di dalam makmal',
-      description: 'Perhatikan situasi di dalam makmal. Klik simbol amaran bahaya yang betul berdasarkan arahan yang diberikan.',
+      description: 'Cari dan klik simbol amaran bahaya yang tersembunyi. Setiap simbol yang diklik akan memaparkan maklumatnya.',
       backgroundImage: "bg-[url('src/bg/bg4.png')]"
     }
   };
