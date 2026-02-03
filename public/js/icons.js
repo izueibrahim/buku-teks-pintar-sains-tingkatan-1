@@ -21,8 +21,8 @@ window.ICONS = {
     'Pause': 'src/icon/pause.png',
     'Play': 'src/icon/play.png',
     'MediaView': 'src/icon/square.png',
-    'Volume2': 'src/icon/volume.png',
-    'VolumeX': 'src/icon/volumex.png',
+    'VolumeX': 'src/icon/volume.png',
+    'Volume2': 'src/icon/volumex.png',
 
 
     // UI Elements

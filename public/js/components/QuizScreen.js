@@ -196,11 +196,9 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
          </div>
 
          <div class="flex flex-col sm:flex-row gap-6 justify-center">
-           ${!isPassed ? `
              <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-md font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
                ${getIcon('RotateCcw', { size: 24 })} Ulang Semula
              </button>
-           ` : ''}
            
            <button id="btn-finish" class="px-10 py-5 rounded-full border-4 bg-[#F06972]   border-black ${isPassed ? 'bg-[#71B17B] text-white hover:bg-black/90' : 'bg-white text-black hover:bg-gray-50'} text-md font-black flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
              ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 24 })}
