@@ -100,7 +100,7 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
           </button>
           <button 
             id="btn-start-activity"
-            class="px-10 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-lg font-bold hover:bg-gray-900 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+            class="px-10 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-lg font-bold hover:bg-[#F06972] flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
           >
             Mula Aktiviti ${getIcon('ChevronRight', { size: 20 })}
           </button>

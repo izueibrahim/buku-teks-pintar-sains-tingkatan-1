@@ -59,6 +59,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     if (index === QUIZ_QUESTIONS[window.quizCurrentQ].correctIndex) {
       window.quizScore++;
     }
+    window.app.saveState();
     window.app.render();
   };
 
@@ -89,6 +90,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     if (isCorrect) {
       window.quizScore++;
     }
+    window.app.saveState();
     window.app.render();
   };
 
@@ -102,6 +104,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     } else {
       window.quizGameState = 'finished';
     }
+    window.app.saveState();
     window.app.render();
   };
 
@@ -114,42 +117,47 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     window.quizScore = 0;
     window.quizGameState = 'intro';
     window.quizTimeLeft = 60;
+    window.app.saveState();
     window.app.render();
   };
 
   const startQuiz = () => {
     window.quizGameState = 'playing';
+    window.app.saveState();
     window.app.render();
   };
 
   const renderIntro = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-[url('src/bg/bg2.png')] bg-cover bg-center flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 bg-[url('src/bg/bg4.png')] bg-cover bg-center flex flex-col items-center justify-center relative";
 
     content.innerHTML = `
-              <div class="text-center max-w-2xl animate-in fade-in slide-in-from-bottom-4" >
-         <div class="w-24 h-24 bg-[#F06972] border-4 border-black rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-xl">
-           ${getIcon('ClipboardCheck', { size: 48, className: 'text-white' })}
+      <!-- Backdrop Blur for Premium Feel -->
+      <div class="absolute inset-0 bg-white/40 backdrop-blur-sm z-0"></div>
+
+      <div class="text-center max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700 relative z-10">
+         <div class="w-32 h-32 bg-[#F6AE4F] border-4 border-black rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 shadow-2xl transform hover:rotate-3 transition-transform">
+           ${getIcon('ClipboardCheck', { size: 64, className: 'text-white' })}
          </div>
          
-         <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">Modul Penilaian</span>
-         <h2 class="h2-section text-black mb-6">Uji Kefahaman Anda</h2>
-         <p class="text-xl text-black font-medium mb-12 leading-relaxed">
+         <span class="text-sm font-black text-[#529FBE] uppercase tracking-[0.2em] mb-4 block">Penilaian Formatif</span>
+         <h2 class="text-5xl md:text-6xl font-black text-black mb-8 leading-tight">Uji Kefahaman Anda</h2>
+         <p class="text-2xl text-black/80 font-medium mb-16 leading-relaxed max-w-2xl mx-auto">
            Jawab soalan-soalan berikut untuk menguji sejauh mana anda memahami topik ini. Pilih jawapan yang paling tepat.
          </p>
          
-         <div class="flex flex-col sm:flex-row gap-4 justify-center">
+         <div class="flex flex-col sm:flex-row gap-6 justify-center">
            <button 
              id="btn-back-to-list"
-             class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-lg font-bold hover:bg-gray-50 flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+             class="px-12 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
-             ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
+             ${getIcon('ChevronLeft', { size: 24 })} Kembali ke Senarai
            </button>
            <button 
              id="btn-start"
-             class="px-10 py-5 rounded-full bg-[#F06972] border-black border-4 text-white text-lg font-bold hover:bg-[#F06972] flex items-center justify-center gap-3 shadow-xl hover:scale-105 transition-all"
+             class="px-12 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-xl font-black hover:bg-[#F06972] flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
-             Mula Penilaian ${getIcon('ChevronRight', { size: 20 })}
+             Mula Penilaian ${getIcon('ChevronRight', { size: 24 })}
            </button>
          </div>
       </div>
@@ -163,35 +171,38 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
   const renderResult = () => {
     const isPassed = window.quizScore === QUIZ_QUESTIONS.length;
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 bg-white flex flex-col items-center justify-center relative";
 
     content.innerHTML = `
-    <div class="text-center animate-in zoom-in" >
-         <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl ${isPassed ? 'bg-black' : 'bg-red-500'}">
-           ${isPassed ? getIcon('Award', { size: 48, className: 'text-white' }) : getIcon('XCircle', { size: 48, className: 'text-white' })}
+    <!-- Backdrop Blur -->
+    <div class="absolute inset-0 bg-white/40 backdrop-blur-sm z-0"></div>
+
+    <div class="text-center animate-in zoom-in duration-700 relative z-10">
+         <div class="w-32 h-32 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 shadow-2xl border-4 border-black ${isPassed ? 'bg-black' : 'bg-[#F06972]'}">
+           ${isPassed ? getIcon('Award', { size: 64, className: 'text-white' }) : getIcon('XCircle', { size: 64, className: 'text-white' })}
          </div>
          
-         <h2 class="h2-section text-gray-900 mb-4">${isPassed ? "Tahniah!" : "Cuba Lagi!"}</h2>
-         <p class="text-xl text-gray-500 font-medium mb-8">
+         <h2 class="text-5xl md:text-6xl font-black text-black mb-6">${isPassed ? "Tahniah!" : "Cuba Lagi!"}</h2>
+         <p class="text-2xl text-black/60 font-medium mb-12">
            ${isPassed ? "Anda telah menguasai topik ini dengan cemerlang." : "Anda perlu mendapatkan markah penuh untuk lulus."}
          </p>
          
-         <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200 mb-10 w-64 mx-auto">
-           <span class="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-2">Skor Anda</span>
-           <span class="text-6xl font-black ${isPassed ? 'text-green-600' : 'text-red-600'}">
-             ${window.quizScore} <span class="text-black text-2xl">/ ${QUIZ_QUESTIONS.length}</span>
+         <div class="bg-gray-50 rounded-[2.5rem] p-10 border-4 border-black mb-12 w-80 mx-auto shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+           <span class="text-xs font-black text-black/30 uppercase tracking-[0.2em] block mb-4">Skor Anda</span>
+           <span class="text-8xl font-black ${isPassed ? 'text-[#71B17B]' : 'text-[#F06972]'} leading-none">
+             ${window.quizScore}<span class="text-black/20 text-4xl">/${QUIZ_QUESTIONS.length}</span>
            </span>
          </div>
 
-         <div class="flex gap-4 justify-center">
+         <div class="flex flex-col sm:flex-row gap-6 justify-center">
            ${!isPassed ? `
-             <button id="btn-retry" class="px-8 py-3 rounded-full bg-black text-white font-bold hover:bg-gray-800 flex items-center gap-2 shadow-lg">
-               ${getIcon('RotateCcw', { size: 18 })} Ulang Semula
+             <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+               ${getIcon('RotateCcw', { size: 24 })} Ulang Semula
              </button>
            ` : ''}
            
-           <button id="btn-finish" class="px-8 py-3 rounded-full border border-gray-300 font-bold hover:bg-gray-100 flex items-center gap-2 ${!isPassed ? 'bg-white text-gray-900' : 'bg-black text-white hover:bg-gray-800'}">
-             ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 18 })}
+           <button id="btn-finish" class="px-10 py-5 rounded-full border-4 border-black ${isPassed ? 'bg-black text-white hover:bg-black/90' : 'bg-white text-black hover:bg-gray-50'} text-xl font-black flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+             ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 24 })}
            </button>
          </div>
       </div>
@@ -212,159 +223,121 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
     let feedbackContent = '';
     if (window.quizShowFeedback) {
-      if (isCorrect) {
-        feedbackContent = `
-    <div class="animate-in slide-in-from-bottom-4 fade-in bg-white p-6 rounded-2xl border-l-4 border-green-500 shadow-sm mt-6" >
-             <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
-                  ${getIcon('Check', { size: 18, className: 'text-white' })}
-                </div>
-                <h3 class="font-bold text-xl text-green-700">JAWAPAN BETUL</h3>
-             </div>
-             
-             <ul class="space-y-3 mb-6">
-               ${question.rows.map((row, idx) => `
-                 <li class="flex items-center gap-2 text-lg font-medium text-gray-700">
-                   <span class="w-2 h-2 bg-black rounded-full"></span>
-                   ${row} &rarr; <span class="font-bold">${question.columns[question.correctMapping[idx]]}</span>
-                 </li>
-               `).join('')}
-             </ul>
-         </div>
-    `;
-      } else {
-        feedbackContent = `
-    <div class="animate-in slide-in-from-bottom-4 fade-in bg-white p-6 rounded-2xl border-l-4 border-red-500 shadow-sm mt-6" >
-             <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center">
-                  ${getIcon('X', { size: 18, className: 'text-white' })}
-                </div>
-                <h3 class="font-bold text-xl text-red-700">Jika SALAH X</h3>
-             </div>
-             
-             <div class="mb-4">
-               <h4 class="font-bold text-gray-900 mb-2">Cuba lagi!</h4>
-               <p class="text-gray-600 leading-relaxed">
-                 Silinder penyukat digunakan untuk mengukur isipadu cecair, penunu Bunsen untuk memanaskan bahan, dan bikar untuk menyimpan bahan semasa eksperimen.
-               </p>
-             </div>
-             
-             <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-lg flex gap-3 items-start">
-               ${getIcon('AlertTriangle', { size: 20, className: 'text-yellow-600 mt-1' })}
-               <div>
-                  <span class="font-bold text-yellow-800 block italic">Nota:</span>
-                  <p class="text-yellow-900 text-sm">Murid <span class="font-bold">tidak perlu menjawab semula</span>, hanya klik <span class="font-bold">NEXT</span>.</p>
-               </div>
-             </div>
-         </div>
-    `;
-      }
+      const bannerStyle = isCorrect ? "text-[#71B17B] bg-[#71B17B]/10" : "text-[#F06972] bg-[#F06972]/10";
+      const icon = isCorrect ? getIcon('Check', { size: 20 }) : getIcon('X', { size: 20 });
+
+      feedbackContent = `
+        <div class="mt-4 animate-in slide-in-from-bottom-4 fade-in">
+          <div class="p-6 rounded-2xl mb-4 text-md font-bold flex items-center gap-3 ${bannerStyle}">
+            ${getIcon('Info', { size: 20 })}
+            ${isCorrect ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
+          </div>
+        </div>
+      `;
     }
 
     content.innerHTML = `
-    <div class="max-w-4xl w-full" >
+    <div class="max-w-6xl w-full"> 
            <!--Progress Bar and Timer-->
-           <div class="mb-8 flex items-center gap-4">
-             <div class="flex-1 h-2 bg-black rounded-full overflow-hidden">
+           <div class="mb-8 flex items-center gap-4 px-4">
+             <div class="flex-1 h-2 bg-[#529FBE]/25 rounded-full overflow-hidden">
                <div 
-                 class="h-full bg-black transition-all duration-500 ease-out" 
+                 class="h-full bg-[#529FBE] transition-all duration-500 ease-out" 
                  style="width: ${((window.quizCurrentQ + 1) / QUIZ_QUESTIONS.length) * 100}%"
                ></div>
              </div>
-             <span class="text-xs font-bold text-black whitespace-nowrap">
+             <span class="text-xs font-bold text-gray-400 whitespace-nowrap">
                ${window.quizCurrentQ + 1} / ${QUIZ_QUESTIONS.length}
              </span>
-             <div id="quiz-timer-display" class="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold text-black min-w-[3rem] text-center">
+             <div id="quiz-timer-display" class="border-black border-4 px-3 py-1 rounded-full text-2xl font-bold min-w-[3rem] text-center transition-opacity duration-300 ${window.quizShowFeedback ? 'opacity-30 bg-gray-200 text-gray-500' : 'bg-[#F6AE4F] text-black'}">
                ${window.quizTimeLeft}s
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-xl border border-black overflow-hidden min-h-[500px] flex flex-col">
-              <!-- Question Header -->
-              <div class="p-8 pb-4">
-                <h3 class="h3-section text-gray-900 mb-2">${question.question}</h3>
+           <div class="bg-white rounded-[2.5rem] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] border-4 border-black overflow-hidden min-h-[500px] flex flex-col md:flex-row">
+              <!-- Left Panel: Question -->
+              <div class="w-full md:w-1/3 p-10 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-10 opacity-10">
+                    ${getIcon('HelpCircle', { size: 200 })}
+                </div>
+                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.quizCurrentQ + 1}</span>
+                <h3 class="text-3xl font-black leading-tight relative z-10">${question.question}</h3>
               </div>
 
-              <!-- Matching Grid -->
-              <div class="p-8 pt-4 overflow-x-auto">
-                <table class="w-full min-w-[600px] border-black border-collapse">
-                  <thead>
-                    <tr>
-                      <th class="p-4 text-left border-b-2 border-black font-bold text-gray-900 w-1/4">Radas Makmal</th>
-                      ${question.columns.map(col => `
-                        <th class="p-4 text-center border-b-2 border-black font-bold text-gray-900 w-1/4 align-top text-sm uppercase tracking-wide">
-                          ${col}
-                        </th>
-                      `).join('')}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${question.rows.map((row, rIdx) => `
-                      <tr class="hover:bg-gray-100 transition-colors">
-                        <td class="p-4 border-b border-gray-100 font-medium text-black">${row}</td>
-                        ${question.columns.map((col, cIdx) => {
+              <!-- Right Panel: Matching Grid -->
+              <div class="w-full md:w-2/3 p-10 pt-8 flex flex-col relative bg-white">
+                <div class="overflow-x-auto flex-1">
+                  <table class="w-full border-collapse">
+                    <thead>
+                      <tr>
+                        <th class="p-4 text-left font-black text-black uppercase tracking-wider w-1/3 border-b-2 border-black/10">Radas Makmal</th>
+                        ${question.columns.map(col => `
+                          <th class="p-4 text-center font-black text-black uppercase tracking-wider align-top text-xs border-b-2 border-black/10">
+                            ${col}
+                          </th>
+                        `).join('')}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${question.rows.map((row, rIdx) => `
+                        <tr class="hover:bg-gray-50 transition-colors">
+                          <td class="p-4 border-b border-black/5 font-bold text-black">${row}</td>
+                          ${question.columns.map((col, cIdx) => {
       const isSelected = window.quizMatchingAnswers[rIdx] === cIdx;
       const isCorrectCell = window.quizShowFeedback && question.correctMapping[rIdx] === cIdx;
       const isWrongCell = window.quizShowFeedback && isSelected && !isCorrectCell;
 
-      let cellClass = "border border-gray-200 rounded lg";
-      if (isCorrectCell) cellClass = "bg-green-500 border-green-500";
-      else if (isWrongCell) cellClass = "bg-red-200 border-red-300";
-      else if (isSelected) cellClass = "bg-black border-black";
-      else cellClass = "bg-gray-100 border-gray-200 hover:border-gray-400";
+      let cellClass = "rounded-lg border-2";
+      if (isCorrectCell) cellClass = "bg-[#71B17B] border-[#71B17B] shadow-sm";
+      else if (isWrongCell) cellClass = "bg-[#F06972] border-[#F06972] shadow-sm";
+      else if (isSelected) cellClass = "bg-black border-black shadow-md scale-110";
+      else cellClass = "bg-gray-50 border-gray-200 hover:border-black hover:bg-white";
 
       return `
-                            <td class="p-4 border-b border-gray-100 text-center">
+                            <td class="p-4 border-b border-black/5 text-center">
                               <button 
                                 data-row="${rIdx}" data-col="${cIdx}"
                                 ${window.quizShowFeedback ? 'disabled' : ''}
-                                class="w-8 h-8 rounded shadow-sm inline-flex items-center justify-center transition-all duration-200 ${cellClass}"
+                                class="w-10 h-10 inline-flex items-center justify-center transition-all duration-200 ${cellClass}"
                               >
-                                ${isCorrectCell ? getIcon('Check', { size: 16, className: 'text-white' }) :
-          isSelected ? (window.quizShowFeedback && !isCorrectCell ? '' : getIcon('Check', { size: 16, className: 'text-white' })) : ''}
+                                ${isCorrectCell ? getIcon('Check', { size: 20, className: 'text-white' }) :
+          isSelected ? (window.quizShowFeedback && !isCorrectCell ? getIcon('X', { size: 20, className: 'text-white' }) : getIcon('Check', { size: 20, className: 'text-white' })) : ''}
                               </button>
                             </td>
                           `;
     }).join('')}
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-                
-                <div class="mt-4 flex gap-4 text-sm text-gray-500">
-                  <div class="flex items-center gap-2">
-                    <span class="w-4 h-4 rounded-full border-2 border-gray-400"></span> 
-                    <span>Murid perlu <b>tanda (✔)</b> pada kotak yang betul</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-red-500">
-                    ${getIcon('X', { size: 14 })} <span>Tiada drag</span>
-                  </div>
-                   <div class="flex items-center gap-2 text-red-500">
-                    ${getIcon('X', { size: 14 })} <span>Tiada auto-submit</span>
-                  </div>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
                 </div>
-              </div>
 
-              <!-- Feedback Section -->
-              <div class="p-8 bg-gray-50 border-t border-gray-100">
-                ${feedbackContent}
+                <div class="mt-6 flex items-center gap-3 text-xs font-bold text-black/40">
+                    <div class="w-4 h-4 rounded-full border-2 border-black/20"></div>
+                    <span>Sila tanda <b>(✔)</b> pada fungsi yang betul bagi setiap radas.</span>
+                </div>
 
-                ${window.quizShowFeedback ? `
-                   <button 
-                     id="btn-next"
-                     class="w-full mt-6 py-4 bg-black text-white rounded-xl font-bold hover:bg-gray-800 transition-all flex items-center justify-center gap-2 shadow-lg"
-                   >
-                     ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 18 })}
-                   </button>
-                ` : `
-                   <button 
-                     id="btn-check"
-                     class="w-full py-4 bg-black text-white rounded-xl font-bold hover:bg-gray-800 transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                     ${Object.keys(window.quizMatchingAnswers).length < question.rows.length ? 'disabled' : ''}
-                   >
-                     Semak Jawapan ${getIcon('CheckCircle', { size: 18 })}
-                   </button>
-                `}
+                <!-- Action Section -->
+                <div class="mt-8">
+                  ${feedbackContent}
+
+                  ${window.quizShowFeedback ? `
+                     <button 
+                       id="btn-next"
+                       class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3"
+                     >
+                       ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
+                     </button>
+                  ` : `
+                     <button 
+                       id="btn-check"
+                       class="w-full py-5 bg-black border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3 disabled:opacity-30 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none"
+                       ${Object.keys(window.quizMatchingAnswers).length < question.rows.length ? 'disabled' : ''}
+                     >
+                       Semak Jawapan ${getIcon('CheckCircle', { size: 24 })}
+                     </button>
+                  `}
+                </div>
               </div>
            </div>
        </div>
@@ -394,9 +367,9 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     }
 
     content.innerHTML = `
-    <div class="max-w-4xl w-full" >
+    <div class="max-w-5xl w-full" >
            <!--Progress Bar and Timer-->
-           <div class="mb-8 flex items-center gap-4">
+           <div class="mb-8 flex items-center gap-4 px-4">
              <div class="flex-1 h-2 bg-[#529FBE]/25 rounded-full overflow-hidden">
                <div 
                  class="h-full bg-[#529FBE] transition-all duration-500 ease-out" 
@@ -406,38 +379,46 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              <span class="text-xs font-bold text-gray-400 whitespace-nowrap">
                ${window.quizCurrentQ + 1} / ${QUIZ_QUESTIONS.length}
              </span>
-             <div id="quiz-timer-display" class="bg-[#F6AE4F] border-black border-4 px-3 py-1 rounded-full text-2xl font-bold text-black min-w-[3rem] text-center">
+             <div id="quiz-timer-display" class="border-black border-4 px-3 py-1 rounded-full text-2xl font-bold min-w-[3rem] text-center transition-opacity duration-300 ${window.quizShowFeedback ? 'opacity-30 bg-gray-200 text-gray-500' : 'bg-[#F6AE4F] text-black'}">
                ${window.quizTimeLeft}s
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-xl border border-black border-4 overflow-hidden flex flex-col md:flex-row min-h-[400px]">
-             <div class="w-full md:w-1/2 p-10 bg-[#71B17B] border-r-2 border-black text-white flex flex-col justify-center relative overflow-hidden">
-                <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 relative z-10"></span>
-                <h3 class="h3-subsection leading-snug relative z-10">
+           <div class="bg-white rounded-[2.5rem] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] border-4 border-black overflow-hidden flex flex-col md:flex-row min-h-[450px]">
+             <!-- Left Panel: Question -->
+             <div class="w-full md:w-1/2 p-12 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-10 opacity-10">
+                    ${getIcon('HelpCircle', { size: 240 })}
+                </div>
+                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.quizCurrentQ + 1}</span>
+                <h3 class="text-3xl md:text-4xl font-black leading-tight relative z-10">
                   ${question.question}
                 </h3>
              </div>
 
-             <div id="options-container" class="w-full md:w-1/2 p-10 flex flex-col justify-center bg-white">
+             <!-- Right Panel: Options -->
+             <div id="options-container" class="w-full md:w-1/2 p-12 flex flex-col justify-center bg-white">
                <div class="space-y-4">
                  ${question.options.map((opt, idx) => {
-      let stateStyle = "border-black border-4 hover:border-black hover:bg-[#71B17B]";
+      let stateStyle = "border-black border-4 hover:bg-gray-50 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]";
       if (window.quizShowFeedback) {
-        if (idx === question.correctIndex) stateStyle = "border-[#71B17B] bg-[#71B17B]/10 text-[#71B17B]";
-        else if (idx === window.quizSelectedOption) stateStyle = "border-[#F06972] bg-[#F06972]/10 text-[#F06972]";
-        else stateStyle = "border-black border-2 text-black opacity-50";
+        if (idx === question.correctIndex) stateStyle = "border-[#71B17B] bg-[#71B17B]/10 text-[#71B17B] shadow-sm";
+        else if (idx === window.quizSelectedOption) stateStyle = "border-[#F06972] bg-[#F06972]/10 text-[#F06972] shadow-sm";
+        else stateStyle = "border-black border-2 text-black opacity-30 shadow-none grayscale";
       }
 
       return `
                      <button
                        data-idx="${idx}"
                        ${window.quizShowFeedback ? 'disabled' : ''}
-                       class="w-full text-left p-5 rounded-2xl border-2 font-medium transition-all duration-200 flex items-center justify-between ${stateStyle}"
+                       class="w-full text-left p-6 rounded-2xl border-4 font-black transition-all duration-200 flex items-center justify-between group ${stateStyle}"
                      >
-                       <span>${opt}</span>
-                       ${window.quizShowFeedback && idx === question.correctIndex ? getIcon('Check', { size: 20, className: 'text-[#71B17B]' }) : ''}
-                       ${window.quizShowFeedback && idx === window.quizSelectedOption && idx !== question.correctIndex ? getIcon('X', { size: 20, className: 'text-[#F06972]' }) : ''}
+                       <span class="text-xl">${opt}</span>
+                       <div class="p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                         ${window.quizShowFeedback && idx === question.correctIndex ? getIcon('Check', { size: 24, className: 'text-[#71B17B]' }) : ''}
+                         ${window.quizShowFeedback && idx === window.quizSelectedOption && idx !== question.correctIndex ? getIcon('X', { size: 24, className: 'text-[#F06972]' }) : ''}
+                         ${!window.quizShowFeedback ? getIcon('ChevronRight', { size: 24, className: 'text-black/20' }) : ''}
+                       </div>
                      </button>
                    `;
     }).join('')}
@@ -445,14 +426,15 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
                ${window.quizShowFeedback ? `
                  <div class="mt-8 animate-in slide-in-from-bottom-4 fade-in">
-                   <div class="p-4 rounded-xl mb-4 text-sm font-medium ${window.quizSelectedOption === question.correctIndex ? 'text-[#71B17B] bg-[#71B17B]/10' : 'text-[#F06972] bg-[#F06972]/10'}">
+                   <div class="p-6 rounded-2xl mb-6 text-md font-bold flex items-center gap-3 ${window.quizSelectedOption === question.correctIndex ? 'text-[#71B17B] bg-[#71B17B]/10' : 'text-[#F06972] bg-[#F06972]/10'}">
+                     ${getIcon('Info', { size: 20 })}
                      ${window.quizSelectedOption === question.correctIndex ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
                    </div>
                     <button 
                       id="btn-next"
-                      class="w-full py-4 bg-white border-black border-4 text-black rounded-xl font-bold hover:bg-[#F06972] hover:scale-105 shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2"
+                      class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3"
                     >
-                      ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 18 })}
+                      ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
                     </button>
                  </div>
                ` : ''}

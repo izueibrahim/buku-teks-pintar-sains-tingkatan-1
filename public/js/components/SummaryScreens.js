@@ -198,31 +198,56 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
 
   const level2Data = [
     {
-      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 465, l3: [
-        { text: 'Peranan sains dalam kehidupan', yOffset: -55 },
+      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 300, l3: [
+        { text: 'Peranan sains dalam kehidupan', yOffset: -80 },
         { text: 'Contoh sains di rumah dan sekolah', yOffset: 0 },
-        { text: 'Kepentingan sains kepada manusia', yOffset: 55 }
+        { text: 'Kepentingan sains kepada manusia', yOffset: 80 }
       ]
     },
     {
-      id: '1.2', text: 'Makmal Sains Anda', y: 645, l3: [
-        { text: 'Peraturan makmal', yOffset: -110 },
-        { text: 'Radas keselamatan', yOffset: -55 },
+      id: '1.2', text: 'Makmal Sains Anda', y: 550, l3: [
+        { text: 'Peraturan makmal', yOffset: -160 },
+        { text: 'Radas keselamatan', yOffset: -80 },
         { text: 'Simbol bahaya', yOffset: 0 },
-        { text: 'Amalan selamat', yOffset: 55 },
-        { text: 'Situasi risiko', yOffset: 110 }
+        { text: 'Amalan selamat', yOffset: 80 },
+        { text: 'Situasi risiko', yOffset: 160 }
       ]
     },
     {
-      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 825, l3: [
-        { text: 'Panjang', yOffset: -30 },
-        { text: 'Jisim', yOffset: 30 }
+      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 800, l3: [
+        { text: 'Panjang', yOffset: -40 },
+        { text: 'Jisim', yOffset: 40 }
       ]
     },
-    { id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1005, l3: [] },
-    { id: '1.5', text: 'Ketumpatan', y: 1185, l3: [] },
-    { id: '1.6', text: 'Penyiasatan Saintifik', y: 1365, l3: [] },
-    { id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1545, l3: [] }
+    {
+      id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1050, l3: [
+        { text: 'Alat pengukur', yOffset: -160 },
+        { text: 'Ketepatan', yOffset: -80 },
+        { text: 'Kejituan', yOffset: 0 },
+        { text: 'Ralat pengukuran', yOffset: 80 }
+      ]
+    },
+    {
+      id: '1.5', text: 'Ketumpatan', y: 1300, l3: [
+        { text: 'Maksud ketumpatan', yOffset: -40 },
+        { text: 'Hubungan jisim dan isipadu', yOffset: 40 }
+      ]
+    },
+    {
+      id: '1.6', text: 'Penyiasatan Saintifik', y: 1550, l3: [
+        { text: 'Pemerhatian', yOffset: -160 },
+        { text: 'Hipotesis', yOffset: -80 },
+        { text: 'Eksperimen', yOffset: 0 },
+        { text: 'Kesimpulan', yOffset: 80 }
+      ]
+    },
+    {
+      id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1800, l3: [
+        { text: 'Jujur', yOffset: -160 },
+        { text: 'Teliti', yOffset: -80 },
+        { text: 'Bertanggungjawab', yOffset: 0 },
+      ]
+    }
   ];
 
   const renderSVG = () => {

@@ -140,10 +140,10 @@ window.QUIZ_QUESTIONS = [
     id: 3,
     question: "Yang manakah merupakan peralatan perlindungan diri?<br><br><span style='font-size: 0.9em;'>i.Cermin mata keselamatan<br>ii.Kot makmal<br>iii. Termometer </span>",
     options: [
-      " i sahaja",
-      "ii sahaja",
-      "i dan iii",
-      "ii dan iii"
+      " i dan ii sahaja",
+      "ii dan iii sahaja",
+      "i dan iii sahaja",
+      "i, ii dan iii"
     ],
     correctIndex: 0
   },
@@ -231,6 +231,6 @@ window.QUIZ_QUESTIONS = [
       "i dan iii sahaja",
       "i, ii dan iii"
     ],
-    correctIndex: 1
+    correctIndex: 0
   }
 ];

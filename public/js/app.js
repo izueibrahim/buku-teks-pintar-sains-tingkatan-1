@@ -22,7 +22,13 @@ class App {
             quizScore: window.quizScore,
             quizMatchingAnswers: window.quizMatchingAnswers,
             quizShowFeedback: window.quizShowFeedback,
-            currentActivityStep: window.currentActivityStep
+            currentActivityStep: window.currentActivityStep,
+            // Activity 1.2.4 Quiz persistence
+            activity124State: window.activity124State,
+            activity124CurrentQ: window.activity124CurrentQ,
+            activity124Score: window.activity124Score,
+            activity124TimeLeft: window.activity124TimeLeft,
+            activity124ShowFeedback: window.activity124ShowFeedback
         };
         localStorage.setItem('appState', JSON.stringify(state));
     }
@@ -45,6 +51,12 @@ class App {
                 window.quizMatchingAnswers = state.quizMatchingAnswers;
                 window.quizShowFeedback = state.quizShowFeedback;
                 window.currentActivityStep = state.currentActivityStep;
+
+                window.activity124State = state.activity124State;
+                window.activity124CurrentQ = state.activity124CurrentQ;
+                window.activity124Score = state.activity124Score;
+                window.activity124TimeLeft = state.activity124TimeLeft;
+                window.activity124ShowFeedback = state.activity124ShowFeedback;
             } catch (e) {
                 console.error("Failed to load state", e);
                 this.resetState();
@@ -68,8 +80,8 @@ class App {
         }
         if (window.AudioManager) window.AudioManager.stop();
         this.view = view;
-        this.saveState(); // Save after navigation
         this.render();
+        this.saveState(); // Save after render to ensure view-specific cleanup is captured
     }
 
     goBack() {
@@ -106,7 +118,7 @@ class App {
         } else if (this.view === 'menu') {
             crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Menu', view: 'menu' }];
         } else if (this.view === 'objectives') {
-            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Objektif', view: 'objectives' }];
+            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Standard Pembelajaran', view: 'objectives' }];
         } else if (this.view === 'topic_selection') {
             crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Pilih Topik', view: 'topic_selection' }];
         } else if (this.view === 'watch') {
@@ -139,14 +151,15 @@ class App {
     }
 
     handleTopicSelection(topic) {
-        this.selectedTopic = topic;
         this.watchCurrentPage = 0; // Reset pagination when topic changes
         this.saveState(); // Save on topic change
         if (this.view === 'topic_selection') {
             // Navigate to articulate_activity when coming from Aktiviti flow
             const targetView = this.nextModule === 'activity' ? 'articulate_activity' : (this.nextModule || 'watch');
+            this.selectedTopic = topic; // Set selectedTopic here
             this.navigate(targetView);
         } else {
+            this.selectedTopic = topic; // Set selectedTopic here for other views
             this.render();
         }
     }
@@ -154,6 +167,11 @@ class App {
     render() {
         this.appElement.innerHTML = '';
         let screen;
+
+        // Clear selected topic if on top-level screens so sidebar resets context
+        if (this.view === 'title' || this.view === 'toc') {
+            this.selectedTopic = null;
+        }
 
         const commonProps = {
             onHome: () => this.goHome(),
@@ -164,6 +182,7 @@ class App {
             breadcrumbs: this.getBreadcrumbs(),
             onSelectTopic: (topic) => this.handleTopicSelection(topic),
             activeTopicId: this.selectedTopic?.id,
+            activeSubChapterId: '1.2', // Default for this POC module
             onTitle: () => this.navigate('title')
         };
 
@@ -177,6 +196,7 @@ class App {
             case 'toc':
                 screen = window.TocScreen({
                     ...commonProps,
+                    activeSubChapterId: null, // Ensure sidebar shows Chapter list, not SubTopics
                     onSelectChapter: (id) => {
                         if (id === '1.2') this.navigate('objectives');
                     }
@@ -200,7 +220,6 @@ class App {
                         if (module === 'watch' || module === 'activity') {
                             this.nextModule = module;
                             this.navigate('topic_selection');
-                            this.appElement.appendChild(screen);
                             if (window.refreshIcons) window.refreshIcons();
                             window.scrollTo(0, 0);
                             this.saveState(); // Save after render to capture general updates

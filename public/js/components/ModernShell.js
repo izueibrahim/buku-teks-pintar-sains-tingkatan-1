@@ -1,6 +1,6 @@
 window.ModernShell = function ({
   children, showHome = true, onHome, onBack, canGoBack, title, breadcrumbs = [],
-  showSidebar = true, onSelectTopic, activeTopicId, onTitle
+  showSidebar = true, onSelectTopic, activeTopicId, activeSubChapterId, onTitle
 }) {
   const getIcon = window.getIcon;
   const LEVEL_1_CHAPTERS = window.LEVEL_1_CHAPTERS;
@@ -12,9 +12,27 @@ window.ModernShell = function ({
     window.isSidebarCollapsed = true; // Default to collapsed
   }
 
-  // Persist expanded states
-  if (!window.expandedL1) window.expandedL1 = ['1.0'];
-  if (!window.expandedL2) window.expandedL2 = ['1.2'];
+  // Smart Auto-Expansion based on activeTopicId
+  // This ensures the sidebar opens to the correct place (user's current location)
+  // but doesn't prematurely show subtopics if the user is just browsing chapters
+  if (window.expandedL1 === undefined) window.expandedL1 = [];
+  if (window.expandedL2 === undefined) window.expandedL2 = [];
+
+  if (activeTopicId) {
+    // Find hierarchy for active topic
+    const l3 = LEVEL_3_TOPICS.find(t => t.id === activeTopicId);
+    if (l3) {
+      const l2 = LEVEL_2_SUBCHAPTERS.find(s => s.id === l3.parentId);
+      if (l2) {
+        const l1 = LEVEL_1_CHAPTERS.find(c => c.id === l2.parentId);
+        if (l1) {
+          // Auto-expand path to active topic
+          if (!window.expandedL1.includes(l1.id)) window.expandedL1.push(l1.id);
+          if (!window.expandedL2.includes(l2.id)) window.expandedL2.push(l2.id);
+        }
+      }
+    }
+  }
 
   const toggleCollapse = () => {
     window.isSidebarCollapsed = !window.isSidebarCollapsed;
@@ -56,11 +74,25 @@ window.ModernShell = function ({
     `;
 
     if (!isCollapsed) {
+      // Calculate active parents for highlighting
+      let activeL2Id = null;
+      let activeL1Id = null;
+      if (activeTopicId) {
+        const l3 = LEVEL_3_TOPICS.find(t => t.id === activeTopicId);
+        if (l3) {
+          activeL2Id = l3.parentId;
+          const l2 = LEVEL_2_SUBCHAPTERS.find(s => s.id === activeL2Id);
+          if (l2) activeL1Id = l2.parentId;
+        }
+      }
+
       LEVEL_1_CHAPTERS.forEach(l1 => {
         const isExp1 = window.expandedL1.includes(l1.id);
+        const isL1Active = l1.id === activeL1Id;
+
         innerHTML += `
           <div>
-            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm text-black border-b border-gray-50">
+            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm border-b border-gray-50 ${isL1Active ? 'text-[#F6AE4F]' : 'text-black'}">
               ${l1.title}
               <div class="transition-transform ${isExp1 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 16 })}</div>
             </button>
@@ -68,9 +100,11 @@ window.ModernShell = function ({
               <div class="bg-white">
                 ${LEVEL_2_SUBCHAPTERS.filter(l2 => l2.parentId === l1.id).map(l2 => {
           const isExp2 = window.expandedL2.includes(l2.id);
+          const isL2Active = l2.id === activeL2Id;
+
           return `
                     <div key="${l2.id}">
-                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-[#F6AE4F] flex justify-between items-center text-xs font-semibold text-black border-b border-black">
+                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-[#F6AE4F] flex justify-between items-center text-xs font-semibold border-b border-black ${isL2Active ? 'text-[#F6AE4F]' : 'text-black'}">
                          <span>${l2.id} ${l2.title}</span>
                          <div class="transition-transform ${isExp2 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 14 })}</div>
                       </button>
@@ -80,7 +114,7 @@ window.ModernShell = function ({
                             <button data-l3-id="${l3.id}" class="w-full text-left p-3 pl-12 text-xs font-medium border-l-4 transition-all
                               ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-black border-transparent hover:bg-[#F6AE4F]'}
                             ">
-                              ${l3.number} ${l3.title}
+                              Topik ${l3.number} ${l3.title}
                             </button>
                           `).join('')}
                         </div>
@@ -94,13 +128,44 @@ window.ModernShell = function ({
         `;
       });
     } else {
-      LEVEL_3_TOPICS.forEach(l3 => {
-        innerHTML += `
-           <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'}" title="${l3.title}">
-             ${l3.number}
-           </button>
-        `;
-      });
+      // Collapsed View: Context-aware
+      const hasContext = activeTopicId || activeSubChapterId;
+
+      if (!hasContext) {
+        // If no specific topic OR chapter context is active (e.g. Choosing Chapter), show Level 1 Chapters
+        LEVEL_1_CHAPTERS.forEach(l1 => {
+          const chapterNum = l1.id.split('.')[0]; // Extract "1" from "1.0"
+          innerHTML += `
+             <div class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold text-black border-b border-gray-100" title="${l1.title}">
+               Topik ${chapterNum}
+             </div>
+           `;
+        });
+      } else {
+        // If inside a topic OR a specific subchapter context, show relevant Level 3 Subtopics
+        let topicsToShow = LEVEL_3_TOPICS;
+
+        // Filter if activeSubChapterId is present (e.g. '1.2')
+        if (activeSubChapterId) {
+          topicsToShow = LEVEL_3_TOPICS.filter(l3 => l3.parentId === activeSubChapterId);
+        } else if (activeTopicId) {
+          // Fallback: if only activeTopicId known, find its siblings? 
+          // Better to rely on sidebar showing all or filtered. For now show all if no subchapter constraint.
+          // Actually, if activeTopicId is there, we usually know the parent.
+          const current = LEVEL_3_TOPICS.find(t => t.id === activeTopicId);
+          if (current) {
+            topicsToShow = LEVEL_3_TOPICS.filter(l3 => l3.parentId === current.parentId);
+          }
+        }
+
+        topicsToShow.forEach(l3 => {
+          innerHTML += `
+             <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'}" title="${l3.title}">
+               Topik ${l3.number}
+             </button>
+          `;
+        });
+      }
     }
 
     innerHTML += `</div>`;
@@ -183,11 +248,10 @@ window.ModernShell = function ({
   // Inject Title Button
   if (onTitle) {
     const titleBtn = document.createElement('button');
-    titleBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-gray-200 border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold text-gray-500";
+    titleBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-[#F06972] border-2 hover:border-[#F06972] hover:bg-[#F06972]/50 hover:text-white transition-all text-sm font-bold text-[#F06972]";
     titleBtn.title = "Keluar ke Mula";
     titleBtn.innerHTML = `
       ${getIcon('LogOut', { size: 24 })}
-      <span>Keluar</span>
     `;
     titleBtn.addEventListener('click', onTitle);
     container.querySelector('#nav-title-container').appendChild(titleBtn);

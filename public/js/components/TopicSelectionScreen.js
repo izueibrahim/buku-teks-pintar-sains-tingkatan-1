@@ -1,9 +1,12 @@
-window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle }) {
+window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle, activeSubChapterId }) {
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
   const getIcon = window.getIcon;
 
+  // ... (rest of renderContent)
+
   const renderContent = () => {
+    // ... existing implementation ...
     const content = document.createElement('div');
     content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center overflow-y-auto ";
     content.style.backgroundImage = "url('src/bg/bg3.png')";
@@ -53,12 +56,6 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
                   ${topic.title}
                 </h3>
 
-                <!-- Focus Area (Mini) -->
-                <div class="mt-4 space-y-1 relative z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-                   <p class="text-[9px] text-gray-500 uppercase font-black tracking-wider">Fokus Utama:</p>
-                   <p class="text-[10px] text-gray-600 font-bold leading-tight line-clamp-1 italic">Pengenalan & Aplikasi Praktikal</p>
-                </div>
-
                 <!-- Action Footer -->
                 <div class="mt-auto pt-4 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
                   Mula Belajar <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
@@ -84,8 +81,9 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
     onHome, onBack, canGoBack,
     title: "Pilih Topik",
     breadcrumbs: breadcrumbs,
-    showSidebar: true, // Uses global sidebar state
-    showSidebar: true, // Uses global sidebar state
+    showSidebar: true,
+    activeTopicId: null, // Force cleanup of active state
+    activeSubChapterId, // Pass context
     onSelectTopic,
     onTitle
   });

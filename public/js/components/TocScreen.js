@@ -15,7 +15,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
         <div class="w-full max-w-7xl">
           <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 ">
             <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
-            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Bab</h2>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
           
@@ -38,7 +38,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
                   <!-- Header: Badge & Status -->
                   <div class="flex justify-between items-start mb-4 relative z-10">
                     <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-widest uppercase ${isLocked ? 'bg-gray-200 text-gray-500' : 'bg-[#F06972] text-white'}">
-                      BAB ${chap.id}
+                      Topik ${chap.id}
                     </span>
                     ${isLocked ?
           getIcon('Lock', { size: 14, className: 'text-gray-400' }) :

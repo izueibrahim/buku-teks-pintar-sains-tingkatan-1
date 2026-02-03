@@ -16,7 +16,7 @@ window.TitleScreen = function ({ onStart }) {
           class="w-14 h-14 rounded-full bg-[#F16B72] border-4 border-black flex items-center justify-center text-black transition-all hover:scale-110 active:scale-95 shadow-xl"
           title="Pasang/Henti Audio"
         >
-          ${getIcon('VolumeX', { size: 30 })}
+          ${getIcon('Volume2', { size: 30 })}
         </button>
       </div>
 

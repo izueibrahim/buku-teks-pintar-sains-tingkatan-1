@@ -1,4 +1,4 @@
-window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
+window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle, activeSubChapterId }) {
   const ModernShell = window.ModernShell;
   const OBJECTIVES_LIST = window.OBJECTIVES_LIST;
   const getIcon = window.getIcon;
@@ -10,7 +10,7 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
     content.innerHTML = `
         <!-- Left: Intro / Header -->
         <div class="w-full md:w-[600px] bg-[#529FBE] p-12 flex flex-col justify-center border-b border-t border-black border-4">
-          <span class="text-xl font-bold text-white uppercase tracking-widest mb-4">Bab 1.2</span>
+          <span class="text-xl font-bold text-white uppercase tracking-widest mb-4">Topik 1.2</span>
           <h2 class="h2-section text-white mb-8 leading-none">
             Standard<br/>Pembelajaran
           </h2>
@@ -55,6 +55,7 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
     showSidebar: true,
     onSelectTopic,
     activeTopicId,
+    activeSubChapterId,
     onTitle,
     showHome: false
   });

@@ -1,15 +1,16 @@
-window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle }) {
+window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle, activeSubChapterId }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
   const menuCards = [
-    { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan'], desc: "Video animasi dan nota kandungan.", color: '#529FBE' },
-    { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Simulasi'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F' },
-    { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972' },
-    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Peta Minda'], desc: "Ringkasan padat dan glosari.", color: '#71B17B' }
+    { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan', 'Interaktif'], desc: "Video animasi dan nota kandungan.", color: '#529FBE', actionText: 'Mula Belajar' },
+    { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Latihan'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F', actionText: 'Mula Aktiviti' },
+    { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972', actionText: 'Cuba Quiz' },
+    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Peta Minda'], desc: "Ringkasan padat dan glosari.", color: '#71B17B', actionText: 'Lihat Rumusan' }
   ];
 
   const renderContent = () => {
+    // ... rest of renderContent logic ...
     const content = document.createElement('div');
     content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center";
     content.style.backgroundImage = "url('src/bg/bg3.png')";
@@ -63,7 +64,7 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
 
                 <!-- Action Footer -->
                 <div class="mt-8 pt-4 border-t border-gray-100 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
-                  Mula Belajar <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
+                  ${card.actionText} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
                 </div>
               </button>
             `).join('')}
@@ -85,8 +86,8 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
-    onSelectTopic,
     activeTopicId: null,
+    activeSubChapterId,
     onTitle,
     showHome: false
   });
