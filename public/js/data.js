@@ -33,11 +33,23 @@ window.LEVEL_3_TOPICS = [
     number: '1.2.1',
     title: 'Peraturan Makmal',
     desc: 'Kenal Pasti Peraturan Keselamatan di Makmal Sains',
-    transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh sebab pelbagai radas dan bahan digunakan di dalam makmal, aspek keselamatan amat penting.",
+    transcript: "Makmal sains ialah tempat murid menjalankan eksperimen dan penyiasatan saintifik. Oleh itu, setiap murid perlu mematuhi peraturan dan langkah keselamatan bagi mengelakkan kemalangan serta memastikan aktiviti makmal dijalankan dengan selamat dan teratur.",
     contentPages: [
-      { type: 'video', title: 'Pengenalan Peraturan', content: 'Video pengenalan tentang peraturan asas makmal.', videoSrc: './src/video/video2.mp4' },
-      { type: 'interactive', title: 'Situasi Bahaya', component: 'InteractiveImage121', content: 'Kenal pasti situasi bahaya dalam gambar ini.', audioSrc: './src/audio/audio1.wav' },
-      // { type: 'text', title: 'Senarai Peraturan', content: '1. Jangan makan/minum. 2. Pakai kasut bertutup. 3. Ikat rambut panjang.' },
+      {
+        type: 'video',
+        title: 'Pengenalan Peraturan Keselamatan',
+        content: 'Video pengenalan tentang peraturan asas makmal.',
+        videoSrc: './src/video/video2.mp4',
+        description: 'Penerangan awal tentang kepentingan keselamatan dan tanggungjawab murid di dalam makmal sains.'
+      },
+      {
+        type: 'interactive',
+        title: 'Situasi Keselamatan di Makmal',
+        component: 'InteractiveImage121',
+        content: 'Kenal pasti situasi bahaya dalam gambar ini.',
+        audioSrc: './src/audio/audio1.wav',
+        description: 'Aktiviti interaktif untuk mengenal pasti situasi selamat dan tidak selamat di dalam makmal sains.'
+      },
     ]
   },
   {
@@ -46,10 +58,22 @@ window.LEVEL_3_TOPICS = [
     number: '1.2.2',
     title: 'Peralatan Keselamatan',
     desc: 'Menyenaraikan peralatan keselamatan di dalam makmal sains',
-    transcript: "Setiap makmal sains dilengkapi dengan peralatan keselamatan untuk melindungi murid semasa menjalankan eksperimen.",
+    transcript: "Makmal sains dilengkapi dengan pelbagai peralatan keselamatan untuk melindungi murid semasa menjalankan eksperimen. Peralatan ini disediakan sebagai langkah pencegahan bagi mengurangkan risiko dan memastikan persekitaran makmal sentiasa selamat.",
     contentPages: [
-      { type: 'video', title: 'Peralatan Perlindungan', content: 'Video tentang PPE (Personal Protective Equipment).', videoSrc: './src/video/video3.mp4' },
-      { type: 'iframe', title: 'Peralatan Keselamatan di dalam Makmal Sains', iframeSrc: './articulate-content/Content-1.2.2/index.html', audioSrc: './src/audio/audio2.wav' }
+      {
+        type: 'video',
+        title: 'Peralatan Keselamatan di Makmal Sains',
+        content: 'Video tentang PPE (Personal Protective Equipment).',
+        videoSrc: './src/video/video3.mp4',
+        description: 'Pengenalan kepada peralatan keselamatan dan kepentingannya dalam melindungi murid sebelum dan semasa aktiviti makmal.'
+      },
+      {
+        type: 'iframe',
+        title: 'Peralatan Keselamatan di dalam Makmal Sains',
+        iframeSrc: './articulate-content/Content-1.2.2/index.html',
+        audioSrc: './src/audio/audio2.wav',
+        description: 'Makmal sains dilengkapi dengan peralatan keselamatan bagi memastikan aktiviti dijalankan dengan selamat.'
+      }
     ]
   },
   {
@@ -58,10 +82,22 @@ window.LEVEL_3_TOPICS = [
     number: '1.2.3',
     title: 'Fungsi Radas',
     desc: 'Mengenal pasti dan menyatakan fungsi radas',
-    transcript: "Di dalam makmal sains, terdapat pelbagai radas yang digunakan semasa eksperimen dijalankan.",
+    transcript: "Radas makmal ialah alat yang digunakan untuk membantu menjalankan eksperimen sains. Setiap radas mempunyai bentuk dan fungsi yang tersendiri, bergantung kepada tujuan penggunaannya semasa eksperimen dijalankan.",
     contentPages: [
-      { type: 'video', title: 'Jenis-jenis Radas', content: 'Video pengenalan radas kaca dan radas pemanas.', videoSrc: './src/video/video4.mp4' },
-      { type: 'iframe', title: 'Radas Makmal dan Fungsinya', iframeSrc: './articulate-content/Content-1.2.3/index.html', audioSrc: './src/audio/audio3.wav' }
+      {
+        type: 'video',
+        title: 'Pengenalan Radas Makmal',
+        content: 'Video pengenalan radas kaca dan radas pemanas.',
+        videoSrc: './src/video/video4.mp4',
+        description: 'Pemerhatian terhadap pelbagai radas makmal serta fungsi asas setiap radas dalam eksperimen sains.'
+      },
+      {
+        type: 'iframe',
+        title: 'Radas Makmal dan Fungsinya',
+        iframeSrc: './articulate-content/Content-1.2.3/index.html',
+        audioSrc: './src/audio/audio3.wav',
+        description: 'Pengenalan kepada radas makmal serta fungsi asas setiap radas dalam eksperimen sains.'
+      }
     ]
   },
   {
@@ -70,10 +106,22 @@ window.LEVEL_3_TOPICS = [
     number: '1.2.4',
     title: 'Lukisan Saintifik',
     desc: 'Melukis, melabel serta menamakan radas dan rajah saintifiknya',
-    transcript: "Dalam sains, lukisan digunakan untuk menyampaikan maklumat dengan jelas dan tepat.",
+    transcript: "Simbol amaran bahaya digunakan di dalam makmal sains untuk memberi maklumat tentang risiko yang mungkin wujud. Simbol ini membantu murid mengenal pasti jenis bahaya sesuatu bahan atau situasi sebelum sebarang tindakan dilakukan.",
     contentPages: [
-      { type: 'video', title: 'Teknik Melukis', content: 'Cara melukis radas dengan betul (2D).', videoSrc: './src/video/video5.mp4' },
-      { type: 'iframe', title: 'Lukisan Saintifik Radas', iframeSrc: './articulate-content/Content-1.2.4/index.html', audioSrc: './src/audio/audio4.wav' }
+      {
+        type: 'video',
+        title: 'Simbol Amaran Bahaya',
+        content: 'Cara melukis radas dengan betul (2D).',
+        videoSrc: './src/video/video5.mp4',
+        description: 'Pemerhatian terhadap simbol amaran yang terdapat pada bahan dan radas bagi membantu murid memahami risiko dan bertindak dengan lebih selamat di dalam makmal.'
+      },
+      {
+        type: 'iframe',
+        title: 'Simbol Amaran Bahaya',
+        iframeSrc: './articulate-content/Content-1.2.4/index.html',
+        audioSrc: './src/audio/audio4.wav',
+        description: 'Latihan interaktif untuk memantapkan kemahiran melukis dan melabel radas saintifik.'
+      }
     ]
   },
   {
@@ -84,8 +132,20 @@ window.LEVEL_3_TOPICS = [
     desc: 'Mengenal pasti simbol amaran bahaya di dalam makmal sains dan contohnya',
     transcript: "Di dalam makmal sains, simbol digunakan untuk memberi amaran tentang bahaya.",
     contentPages: [
-      { type: 'video', title: 'Simbol Bahaya', content: 'Kenali simbol bahan beracun, mudah terbakar, dll.', videoSrc: './src/video/video6.mp4' },
-      { type: 'iframe', title: 'Simbol Amaran Bahaya', iframeSrc: './articulate-content/Content-1.2.5/index.html', audioSrc: './src/audio/audio5.wav' }
+      {
+        type: 'video',
+        title: 'Simbol Bahaya',
+        content: 'Kenali simbol bahan beracun, mudah terbakar, dll.',
+        videoSrc: './src/video/video6.mp4',
+        description: 'Pengenalan kepada simbol-simbol amaran bahaya pada bahan kimia dan langkah berjaga-jaga.'
+      },
+      {
+        type: 'iframe',
+        title: 'Simbol Amaran Bahaya',
+        iframeSrc: './articulate-content/Content-1.2.5/index.html',
+        audioSrc: './src/audio/audio5.wav',
+        description: 'Uji pengetahuan anda mengenai maksud simbol amaran bahaya dan contoh bahan yang berkaitan.'
+      }
     ]
   }
 ];

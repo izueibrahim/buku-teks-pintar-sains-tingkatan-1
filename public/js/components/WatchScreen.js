@@ -109,18 +109,18 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                            <span class="text-[16px] font-black text-black uppercase tracking-widest leading-none mb-1">Nota & Info</span>
                      </div>
                   </div>
-                  <div class="p-8 overflow-y-auto custom-scrollbar flex-1">
-                    <p class="text-lg text-gray-700 leading-relaxed font-semibold mb-6">
+                  <div class="p-8overflow-y-auto custom-scrollbar flex-1">
+                    <p class="text-md text-black leading-relaxed mb-6">
                       ${activeSub.transcript}
                     </p>
                     <div class="mt-6 pt-6 border-t border-gray-100 bg-gray-50/50 -mx-8 -mb-8 p-8">
-                       <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-3">Ringkasan Halaman ${currentPageIndex + 1}:</span>
-                       <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
-                          <p class="text-sm text-gray-800 font-bold leading-snug">
+                       <span class="text-[10px] text-black uppercase tracking-widest block mb-3">Ringkasan Halaman ${currentPageIndex + 1}:</span>
+                       <div class="p-4 bg-white rounded-xl border border-black shadow-sm">
+                          <p class="text-md text-black font-bold leading-snug">
                             ${currentPage.title}
                           </p>
-                          <p class="text-xs text-gray-500 mt-2">
-                             ${currentPage.type === 'video' ? 'Kandungan visual animasi' : 'Nota dan rujukan teks'}
+                          <p class="text-md text-black mt-2">
+                            ${currentPage.description || currentPage.content}
                           </p>
                        </div>
                     </div>
