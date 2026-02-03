@@ -83,14 +83,22 @@ window.ContentRenderer = {
         // Render iframe for external content like Articulate
         if (page.iframeSrc) {
           container.innerHTML = `
-            <div class="w-full h-full min-h-[500px] relative">
+            <div class="w-full h-full aspect-video relative bg-gray-100">
               <iframe 
                 src="${page.iframeSrc}" 
-                class="w-full h-full border-0 absolute inset-0"
+                class="w-full h-full border-0 absolute inset-0 z-0"
                 allow="fullscreen"
                 allowfullscreen
                 title="${page.title || 'External Content'}"
               ></iframe>
+
+              ${page.instruction ? `
+              <div class="w-full absolute top-8 left-1/2 -translate-x-1/2 pointer-events-none z-10 flex justify-center">
+                <span class="bg-[#F6AE4F] text-black px-6 py-3 rounded-full text-xs font-black backdrop-blur-xl border border-black border-2 shadow-2xl tracking-[0.2em] uppercase whitespace-nowrap animate-in fade-in slide-in-from-top-4 duration-700">
+                  ${page.instruction}
+                </span>
+              </div>
+              ` : ''}
             </div>
           `;
         } else {
