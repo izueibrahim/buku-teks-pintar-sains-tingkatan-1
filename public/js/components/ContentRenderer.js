@@ -79,6 +79,25 @@ window.ContentRenderer = {
         }
         break;
 
+      case 'iframe':
+        // Render iframe for external content like Articulate
+        if (page.iframeSrc) {
+          container.innerHTML = `
+            <div class="w-full h-full min-h-[500px] relative">
+              <iframe 
+                src="${page.iframeSrc}" 
+                class="w-full h-full border-0 absolute inset-0"
+                allow="fullscreen"
+                allowfullscreen
+                title="${page.title || 'External Content'}"
+              ></iframe>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `<div class="p-8 text-center text-red-500">Sumber iframe tidak ditetapkan.</div>`;
+        }
+        break;
+
       default:
         container.innerHTML = `<div class="p-8 text-center text-gray-400 font-bold italic">Tiada kandungan untuk jenis ini.</div>`;
     }

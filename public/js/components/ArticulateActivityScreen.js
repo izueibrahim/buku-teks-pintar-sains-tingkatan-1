@@ -115,7 +115,7 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
 
   const renderActivity = () => {
     const content = document.createElement('div');
-    content.className = "flex-1 flex flex-col bg-white overflow-hidden";
+    content.className = "flex-1 bg-gray-50 flex flex-col relative overflow-hidden";
 
     const activityPath = getActivityPath();
     const details = getActivityDetails();
@@ -134,26 +134,33 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
       `;
     } else {
       content.innerHTML = `
-        <!-- Activity Header -->
-        <div class="px-6 py-4 flex items-center gap-4">
-          <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full bg-[#F06972] text-white text-sm font-bold border-2 border-black shadow-sm">
-            ${selectedTopic.number}
-          </span>
-          <h2 class="text-black text-xl md:text-2xl font-bold tracking-tight">
-            ${details.title}
-          </h2>
-        </div>
-        
-        <!-- Activity Content iframe -->
-        <div class="flex-1 relative bg-white">
-          <iframe 
-            id="activity-iframe"
-            src="${activityPath}" 
-            class="w-full h-full border-0"
-            allow="fullscreen"
-            allowfullscreen
-            title="Aktiviti ${selectedTopic.number}: ${details.title}"
-          ></iframe>
+        <div class="flex-1 overflow-y-auto custom-scrollbar">
+          <div class="max-w-[1600px] w-full mx-auto p-8 md:p-12">
+            
+            <!-- Header with Topic Badge and Title -->
+            <div class="mb-8 flex items-center gap-4">
+              <span class="inline-block px-4 py-2 bg-[#F06972] border-2 border-black rounded-full text-xs font-bold text-black uppercase tracking-widest shadow-sm">
+                ${selectedTopic.number}
+              </span>
+              <h2 class="h3-subsection text-black tracking-tight line-clamp-1">${details.title}</h2>
+            </div>
+
+            <!-- Main Content Area - Styled Container -->
+            <div class="w-full flex justify-center">
+              <div class="w-full max-w-[1050px] bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative min-h-[600px]">
+                <iframe 
+                  id="activity-iframe"
+                  src="${activityPath}" 
+                  class="w-full h-full border-0 absolute inset-0"
+                  style="min-height: 600px;"
+                  allow="fullscreen"
+                  allowfullscreen
+                  title="Aktiviti ${selectedTopic.number}: ${details.title}"
+                ></iframe>
+              </div>
+            </div>
+
+          </div>
         </div>
       `;
     }
