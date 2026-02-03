@@ -72,7 +72,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                   </button>
                 ` : ''}
                 <button id="btn-toggle-transcript" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Toggle Transcript">
-                  ${getIcon('FileText', { size: 18 })}
+                  ${getIcon('MediaView', { size: 18 })}
                 </button>
               </div>
             </div>
@@ -106,9 +106,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                            ${getIcon('FileText', { size: 18, className: 'text-white' })}
                         </div>
                         <div class="flex flex-col">
-                           <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Nota & Info</span>
-                           <span class="text-xs font-bold text-gray-900 uppercase tracking-widest leading-none">Transkrip Narasi</span>
-                        </div>
+                           <span class="text-[16px] font-black text-black uppercase tracking-widest leading-none mb-1">Nota & Info</span>
                      </div>
                   </div>
                   <div class="p-8 overflow-y-auto custom-scrollbar flex-1">

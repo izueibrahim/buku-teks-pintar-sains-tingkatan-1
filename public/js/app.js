@@ -151,6 +151,11 @@ class App {
     }
 
     handleTopicSelection(topic) {
+        // Redundant navigation guard: don't reload if already watching this topic
+        if (this.view === 'watch' && this.selectedTopic && this.selectedTopic.id === topic.id) {
+            return;
+        }
+
         this.watchCurrentPage = 0; // Reset pagination when topic changes
         this.saveState(); // Save on topic change
         if (this.view === 'topic_selection') {
@@ -203,9 +208,10 @@ class App {
                 });
                 break;
             case 'objectives':
+                this.selectedTopic = null; // Clear context to reset sidebar
                 screen = window.ObjectivesScreen({
                     ...commonProps,
-                    onNext: () => this.navigate('video_intro')
+                    onNext: () => this.navigate('menu')
                 });
                 break;
             case 'video_intro':
@@ -214,6 +220,7 @@ class App {
                 });
                 break;
             case 'menu':
+                this.selectedTopic = null; // Clear context to reset sidebar
                 screen = window.MenuScreen({
                     ...commonProps,
                     onNavigate: (module) => {

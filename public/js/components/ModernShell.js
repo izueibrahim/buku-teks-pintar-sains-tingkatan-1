@@ -36,7 +36,11 @@ window.ModernShell = function ({
 
   const toggleCollapse = () => {
     window.isSidebarCollapsed = !window.isSidebarCollapsed;
-    window.app.render(); // Re-render from app instance
+    const target = document.querySelector('#sidebar-target');
+    if (target) {
+      target.innerHTML = '';
+      target.appendChild(renderSidebar());
+    }
   };
 
   const toggleL1 = (id) => {
@@ -63,14 +67,14 @@ window.ModernShell = function ({
     sidebar.className = `relative flex flex-col border-black border-t border-r border-4 bg-white transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[70px]' : 'w-[320px]'} flex-shrink-0 h-full z-20 shadow-sm`;
 
     let innerHTML = `
-      <div class="p-4 bg-[#F6AE4F] border-4 border-r border-t border-l border-black flex items-center h-16 ${isCollapsed ? 'justify-center' : 'justify-between'}">
-         ${!isCollapsed ? `<h3 class="font-bold text-black text-xs tracking-widest uppercase whitespace-nowrap pl-2">Senarai Topik</h3>` : ''}
-         <button id="toggle-sidebar" class="p-2 hover:bg-[#F6AE4F]rounded-lg text-black transition-colors">
+      <div class="h-16 bg-[#F6AE4F] border-b-4 border-black flex items-center ${isCollapsed ? 'justify-center' : 'justify-between px-4'}">
+         ${!isCollapsed ? `<h3 class="font-black text-black text-[10px] tracking-[0.2em] uppercase whitespace-nowrap">Senarai Kandungan</h3>` : ''}
+         <button id="toggle-sidebar" class="p-2 transition-transform hover:scale-110 active:scale-95 text-black">
            ${isCollapsed ? getIcon('ChevronRight', { size: 24 }) : getIcon('ChevronLeft', { size: 24 })}
          </button>    
       </div>
       
-      <div class="flex-1 overflow-y-auto custom-scrollbar">
+      <div class="flex-1 overflow-y-auto custom-scrollbar bg-white">
     `;
 
     if (!isCollapsed) {
@@ -92,7 +96,7 @@ window.ModernShell = function ({
 
         innerHTML += `
           <div>
-            <button data-l1="${l1.id}" class="w-full text-left p-4 hover:bg-gray-50 flex justify-between items-center font-bold text-sm border-b border-gray-50 ${isL1Active ? 'text-[#F6AE4F]' : 'text-black'}">
+            <button data-l1="${l1.id}" class="w-full text-left p-5 hover:bg-gray-50 flex justify-between items-center font-black text-xs border-b-4 border-black tracking-widest uppercase ${isL1Active ? 'text-[#F6AE4F]' : 'text-black'}">
               ${l1.title}
               <div class="transition-transform ${isExp1 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 16 })}</div>
             </button>
@@ -104,15 +108,15 @@ window.ModernShell = function ({
 
           return `
                     <div key="${l2.id}">
-                      <button data-l2="${l2.id}" class="w-full text-left p-3 pl-8 hover:bg-[#F6AE4F] flex justify-between items-center text-xs font-semibold border-b border-black ${isL2Active ? 'text-[#F6AE4F]' : 'text-black'}">
+                      <button data-l2="${l2.id}" class="w-full text-left p-4 pl-8 hover:bg-gray-50 flex justify-between items-center text-[10px] font-black tracking-widest uppercase border-b-2 border-black/10 ${isL2Active ? 'text-[#F6AE4F]' : 'text-black'}">
                          <span>${l2.id} ${l2.title}</span>
                          <div class="transition-transform ${isExp2 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 14 })}</div>
                       </button>
                       ${isExp2 ? `
                         <div>
                           ${LEVEL_3_TOPICS.filter(l3 => l3.parentId === l2.id).map(l3 => `
-                            <button data-l3-id="${l3.id}" class="w-full text-left p-3 pl-12 text-xs font-medium border-l-4 transition-all
-                              ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-black border-transparent hover:bg-[#F6AE4F]'}
+                            <button data-l3-id="${l3.id}" class="w-full text-left p-4 pl-12 text-[10px] font-black uppercase tracking-widest transition-all border-l-4
+                              ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-black border-transparent hover:bg-gray-50'}
                             ">
                               Topik ${l3.number} ${l3.title}
                             </button>
@@ -132,39 +136,46 @@ window.ModernShell = function ({
       const hasContext = activeTopicId || activeSubChapterId;
 
       if (!hasContext) {
-        // If no specific topic OR chapter context is active (e.g. Choosing Chapter), show Level 1 Chapters
+        // If no context at all, show Level 1 Chapters
         LEVEL_1_CHAPTERS.forEach(l1 => {
-          const chapterNum = l1.id.split('.')[0]; // Extract "1" from "1.0"
+          const chapterNum = l1.id.split('.')[0];
           innerHTML += `
-             <div class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold text-black border-b border-gray-100" title="${l1.title}">
-               Topik ${chapterNum}
-             </div>
+             <button class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1 text-black font-black text-[10px] uppercase tracking-tighter" title="${l1.title}">
+               <span class="opacity-40 text-[8px]">Topik</span>
+               ${chapterNum}
+             </button>
            `;
         });
-      } else {
-        // If inside a topic OR a specific subchapter context, show relevant Level 3 Subtopics
-        let topicsToShow = LEVEL_3_TOPICS;
-
-        // Filter if activeSubChapterId is present (e.g. '1.2')
-        if (activeSubChapterId) {
-          topicsToShow = LEVEL_3_TOPICS.filter(l3 => l3.parentId === activeSubChapterId);
-        } else if (activeTopicId) {
-          // Fallback: if only activeTopicId known, find its siblings? 
-          // Better to rely on sidebar showing all or filtered. For now show all if no subchapter constraint.
-          // Actually, if activeTopicId is there, we usually know the parent.
-          const current = LEVEL_3_TOPICS.find(t => t.id === activeTopicId);
-          if (current) {
-            topicsToShow = LEVEL_3_TOPICS.filter(l3 => l3.parentId === current.parentId);
-          }
-        }
+      } else if (activeTopicId) {
+        // If INSIDE a specific topic, show relevant Level 3 Subtopics (siblings)
+        const current = LEVEL_3_TOPICS.find(t => t.id === activeTopicId);
+        const parentId = current ? current.parentId : activeSubChapterId;
+        const topicsToShow = LEVEL_3_TOPICS.filter(l3 => l3.parentId === parentId);
 
         topicsToShow.forEach(l3 => {
           innerHTML += `
-             <button data-l3-id="${l3.id}" class="w-full text-center p-4 hover:bg-[#F6AE4F] text-xs font-bold ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'}" title="${l3.title}">
-               Topik ${l3.number}
+             <button data-l3-id="${l3.id}" class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1
+               ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${l3.title}">
+               <span class="opacity-50 text-[8px]">Topik</span>
+               ${l3.number}
              </button>
           `;
         });
+      } else if (activeSubChapterId) {
+        // If at SubChapter level (Menu/Objectives/TopicSelection), show sibling SubChapters
+        const currentSub = LEVEL_2_SUBCHAPTERS.find(s => s.id === activeSubChapterId);
+        if (currentSub) {
+          const siblings = LEVEL_2_SUBCHAPTERS.filter(s => s.parentId === currentSub.parentId);
+          siblings.forEach(s => {
+            innerHTML += `
+               <button data-l2-id="${s.id}" class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1
+                 ${activeSubChapterId === s.id ? 'bg-[#71B17B] text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${s.title}">
+                 <span class="opacity-40 text-[8px]">Topik</span>
+                 ${s.id}
+               </button>
+            `;
+          });
+        }
       }
     }
 
@@ -185,6 +196,15 @@ window.ModernShell = function ({
       btn.addEventListener('click', () => {
         const topic = LEVEL_3_TOPICS.find(t => t.id === btn.dataset.l3Id);
         if (onSelectTopic) onSelectTopic(topic);
+      });
+    });
+    sidebar.querySelectorAll('[data-l2-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.l2Id;
+        // Broadcast a custom event or use window.app directly for convenience in this POC
+        if (id === '1.2' && window.app) {
+          window.app.navigate('objectives');
+        }
       });
     });
 
@@ -239,7 +259,7 @@ window.ModernShell = function ({
     homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-black  border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
     homeBtn.innerHTML = `
       ${getIcon('Home', { size: 24 })}
-      <span>Kembali ke Menu Utama</span>
+      <span>Menu Utama</span>
     `;
     homeBtn.addEventListener('click', onHome);
     container.querySelector('#nav-home-container').appendChild(homeBtn);
