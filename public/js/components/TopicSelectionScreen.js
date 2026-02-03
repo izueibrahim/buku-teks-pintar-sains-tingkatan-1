@@ -1,4 +1,4 @@
-window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle, activeSubChapterId }) {
+window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle, activeSubChapterId, nextModule }) {
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
   const getIcon = window.getIcon;
@@ -21,7 +21,9 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
     content.innerHTML = `
         <div class="w-full max-w-6xl">
           <div class="text-center mb-24 animate-in fade-in slide-in-from-bottom-4">
-            <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">Indeks Bab 1</span>
+            <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">
+              ${nextModule === 'activity' ? 'AKTIVITI TOPIK 1.2' : 'TONTON TOPIK 1.2'}
+            </span>
             <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik Pembelajaran</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
@@ -58,7 +60,7 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
 
                 <!-- Action Footer -->
                 <div class="mt-auto pt-4 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
-                  Mula Belajar <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
+                  ${nextModule === 'activity' ? 'Mula Aktiviti' : 'Mula Belajar'} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
                 </div>
               </button>
             `).join('')}

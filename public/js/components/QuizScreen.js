@@ -133,29 +133,30 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
     content.innerHTML = `
       <!-- Backdrop Blur for Premium Feel -->
-      <div class="absolute inset-0 bg-white/40 backdrop-blur-sm z-0"></div>
+      <div class="absolute inset-0 bg-white/40 z-0"></div>
 
       <div class="text-center max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700 relative z-10">
          <div class="w-32 h-32 bg-[#F6AE4F] border-4 border-black rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 shadow-2xl transform hover:rotate-3 transition-transform">
            ${getIcon('ClipboardCheck', { size: 64, className: 'text-white' })}
          </div>
          
-         <span class="text-sm font-black text-[#529FBE] uppercase tracking-[0.2em] mb-4 block">Penilaian Formatif</span>
+         <span class="text-sm font-black text-black uppercase tracking-[0.2em] mb-4 block">Penilaian</span>
          <h2 class="text-5xl md:text-6xl font-black text-black mb-8 leading-tight">Uji Kefahaman Anda</h2>
          <p class="text-2xl text-black/80 font-medium mb-16 leading-relaxed max-w-2xl mx-auto">
-           Jawab soalan-soalan berikut untuk menguji sejauh mana anda memahami topik ini. Pilih jawapan yang paling tepat.
+           Penilaian ini mengandungi <b>10 soalan</b>. Pilih jawapan yang paling tepat. Setiap soalan mempunyai masa <b>60 saat</b> dan maklum balas akan dipaparkan selepas setiap jawapan.
+
          </p>
          
          <div class="flex flex-col sm:flex-row gap-6 justify-center">
            <button 
              id="btn-back-to-list"
-             class="px-12 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+             class="px-12 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
-             ${getIcon('ChevronLeft', { size: 24 })} Kembali ke Senarai
+             ${getIcon('ChevronLeft', { size: 24 })} Kembali
            </button>
            <button 
              id="btn-start"
-             class="px-12 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-xl font-black hover:bg-[#F06972] flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+             class="px-12 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-xl font-black hover:bg-[#F06972] flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
              Mula Penilaian ${getIcon('ChevronRight', { size: 24 })}
            </button>
@@ -175,7 +176,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
     content.innerHTML = `
     <!-- Backdrop Blur -->
-    <div class="absolute inset-0 bg-white/40 backdrop-blur-sm z-0"></div>
+    <div class="absolute inset-0 bg-white/40 z-0"></div>
 
     <div class="text-center animate-in zoom-in duration-700 relative z-10">
          <div class="w-32 h-32 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 shadow-2xl border-4 border-black ${isPassed ? 'bg-black' : 'bg-[#F06972]'}">
@@ -187,21 +188,21 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
            ${isPassed ? "Anda telah menguasai topik ini dengan cemerlang." : "Anda perlu mendapatkan markah penuh untuk lulus."}
          </p>
          
-         <div class="bg-gray-50 rounded-[2.5rem] p-10 border-4 border-black mb-12 w-80 mx-auto shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+         <div class="bg-gray-50 rounded-[2.5rem] p-10 border-4 border-black mb-12 w-80 mx-auto">
            <span class="text-xs font-black text-black/30 uppercase tracking-[0.2em] block mb-4">Skor Anda</span>
            <span class="text-8xl font-black ${isPassed ? 'text-[#71B17B]' : 'text-[#F06972]'} leading-none">
-             ${window.quizScore}<span class="text-black/20 text-4xl">/${QUIZ_QUESTIONS.length}</span>
+             ${window.quizScore}<span class="text-black/20 text-2xl">/${QUIZ_QUESTIONS.length}</span>
            </span>
          </div>
 
          <div class="flex flex-col sm:flex-row gap-6 justify-center">
            ${!isPassed ? `
-             <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+             <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
                ${getIcon('RotateCcw', { size: 24 })} Ulang Semula
              </button>
            ` : ''}
            
-           <button id="btn-finish" class="px-10 py-5 rounded-full border-4 border-black ${isPassed ? 'bg-black text-white hover:bg-black/90' : 'bg-white text-black hover:bg-gray-50'} text-xl font-black flex items-center justify-center gap-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+           <button id="btn-finish" class="px-10 py-5 rounded-full border-4 border-black ${isPassed ? 'bg-black text-white hover:bg-black/90' : 'bg-white text-black hover:bg-gray-50'} text-xl font-black flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
              ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 24 })}
            </button>
          </div>
@@ -254,7 +255,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] border-4 border-black overflow-hidden min-h-[500px] flex flex-col md:flex-row">
+           <div class="bg-white rounded-[2.5rem] border-4 border-black overflow-hidden min-h-[400px] flex flex-col md:flex-row">
               <!-- Left Panel: Question -->
               <div class="w-full md:w-1/3 p-10 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-10 opacity-10">
@@ -324,14 +325,14 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                   ${window.quizShowFeedback ? `
                      <button 
                        id="btn-next"
-                       class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3"
+                       class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                      >
                        ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
                      </button>
                   ` : `
                      <button 
                        id="btn-check"
-                       class="w-full py-5 bg-black border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3 disabled:opacity-30 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none"
+                       class="w-full py-5 bg-black border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3 disabled:opacity-30 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none"
                        ${Object.keys(window.quizMatchingAnswers).length < question.rows.length ? 'disabled' : ''}
                      >
                        Semak Jawapan ${getIcon('CheckCircle', { size: 24 })}
@@ -384,14 +385,14 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              </div>
            </div>
 
-           <div class="bg-white rounded-[2.5rem] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] border-4 border-black overflow-hidden flex flex-col md:flex-row min-h-[450px]">
+           <div class="bg-white rounded-[2.5rem] border-4 border-black overflow-hidden flex flex-col md:flex-row min-h-[450px]">
              <!-- Left Panel: Question -->
              <div class="w-full md:w-1/2 p-12 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-10 opacity-10">
                     ${getIcon('HelpCircle', { size: 240 })}
                 </div>
                 <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.quizCurrentQ + 1}</span>
-                <h3 class="text-3xl md:text-4xl font-black leading-tight relative z-10">
+                <h3 class="text-3xl md:text-2xl font-black leading-tight relative z-10">
                   ${question.question}
                 </h3>
              </div>
@@ -400,7 +401,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              <div id="options-container" class="w-full md:w-1/2 p-12 flex flex-col justify-center bg-white">
                <div class="space-y-4">
                  ${question.options.map((opt, idx) => {
-      let stateStyle = "border-black border-4 hover:bg-gray-50 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]";
+      let stateStyle = "border-black border-4 hover:bg-gray-50";
       if (window.quizShowFeedback) {
         if (idx === question.correctIndex) stateStyle = "border-[#71B17B] bg-[#71B17B]/10 text-[#71B17B] shadow-sm";
         else if (idx === window.quizSelectedOption) stateStyle = "border-[#F06972] bg-[#F06972]/10 text-[#F06972] shadow-sm";
@@ -432,7 +433,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                    </div>
                     <button 
                       id="btn-next"
-                      class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3"
+                      class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                     >
                       ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
                     </button>

@@ -232,6 +232,7 @@ class App {
             case 'topic_selection':
                 screen = window.TopicSelectionScreen({
                     ...commonProps,
+                    nextModule: this.nextModule,
                     onSelectTopic: (topic) => this.handleTopicSelection(topic)
                 });
                 break;
