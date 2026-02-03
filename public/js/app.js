@@ -211,7 +211,7 @@ class App {
                 this.selectedTopic = null; // Clear context to reset sidebar
                 screen = window.ObjectivesScreen({
                     ...commonProps,
-                    onNext: () => this.navigate('menu')
+                    onNext: () => this.navigate('video_intro')
                 });
                 break;
             case 'video_intro':
