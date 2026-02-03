@@ -39,6 +39,20 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
       imageSrc: "./src/img/activiti5.png",
       correctAnswer: true, // YA
       explanation: "Betul! Lukisan ini memenuhi semua kriteria lukisan saintifik yang baik."
+    },
+    {
+      id: 6,
+      question: "Adakah lukisan ini menunjukkan piring penyejat yang digunakan untuk memanaskan dan menyejat bahan?",
+      imageSrc: "./src/img/activiti6.png",
+      correctAnswer: true, // YA
+      explanation: "Betul. Lukisan ini menunjukkan piring penyejat yang digunakan sebagai bekas untuk memanaskan dan menyejat bahan semasa eksperimen dijalankan."
+    },
+    {
+      id: 7,
+      question: "Adakah lukisan ini menunjukkan garisan lurus yang dilukis menggunakan pembaris?",
+      imageSrc: "./src/img/activiti7.png",
+      correctAnswer: false, // TIDAK
+      explanation: "Garisan dalam lukisan ini tidak lurus dan tidak dilukis menggunakan pembaris. Oleh itu, lukisan ini tidak memenuhi ciri lukisan saintifik."
     }
   ];
 
