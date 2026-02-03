@@ -73,7 +73,7 @@ window.LEVEL_3_TOPICS = [
         iframeSrc: './articulate-content/Content-1.2.2/index.html',
         audioSrc: './src/audio/audio2.wav',
         description: 'Makmal sains dilengkapi dengan peralatan keselamatan bagi memastikan aktiviti dijalankan dengan selamat.',
-        instruction: 'Klik pada butang untuk meneroka peralatan keselamatan'
+        // instruction: 'Klik pada butang untuk meneroka peralatan keselamatan'
       }
     ]
   },
@@ -98,7 +98,7 @@ window.LEVEL_3_TOPICS = [
         iframeSrc: './articulate-content/Content-1.2.3/index.html',
         audioSrc: './src/audio/audio3.wav',
         description: 'Pengenalan kepada radas makmal serta fungsi asas setiap radas dalam eksperimen sains.',
-        instruction: 'Gerakkan slider untuk melihat fungsi radas'
+        // instruction: 'Gerakkan slider untuk melihat fungsi radas'
       }
     ]
   },
@@ -123,7 +123,7 @@ window.LEVEL_3_TOPICS = [
         iframeSrc: './articulate-content/Content-1.2.4/index.html',
         audioSrc: './src/audio/audio4.wav',
         description: 'Latihan interaktif untuk memantapkan kemahiran melukis dan melabel radas saintifik.',
-        instruction: 'Ikuti langkah melukis radas pada skrin'
+        // instruction: 'Ikuti langkah melukis radas pada skrin'
       }
     ]
   },
@@ -148,7 +148,7 @@ window.LEVEL_3_TOPICS = [
         iframeSrc: './articulate-content/Content-1.2.5/index.html',
         audioSrc: './src/audio/audio5.wav',
         description: 'Uji pengetahuan anda mengenai maksud simbol amaran bahaya dan contoh bahan yang berkaitan.',
-        instruction: 'Klik pada simbol untuk mengetahui maklumat lanjut'
+        // instruction: 'Klik pada simbol untuk mengetahui maklumat lanjut'
       }
     ]
   }

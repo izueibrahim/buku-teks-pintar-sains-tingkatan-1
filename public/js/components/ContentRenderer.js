@@ -92,13 +92,6 @@ window.ContentRenderer = {
                 title="${page.title || 'External Content'}"
               ></iframe>
 
-              ${page.instruction ? `
-              <div class="w-full absolute top-8 left-1/2 -translate-x-1/2 pointer-events-none z-10 flex justify-center">
-                <span class="bg-[#F6AE4F] text-black px-6 py-3 rounded-full text-xs font-black backdrop-blur-xl border border-black border-2 shadow-2xl tracking-[0.2em] uppercase whitespace-nowrap animate-in fade-in slide-in-from-top-4 duration-700">
-                  ${page.instruction}
-                </span>
-              </div>
-              ` : ''}
             </div>
           `;
         } else {
