@@ -18,34 +18,8 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     });
   }
 
-  // Activity details mapping
-  const ACTIVITY_DETAILS = {
-    '1.2.1': {
-      title: 'Selamat atau Tidak Selamat?',
-      description: 'Seret setiap pernyataan ke kategori <b>Selamat</b> atau <b>Tidak Selamat</b> berdasarkan <b>peraturan keselamatan makmal</b>.',
-      backgroundImage: "bg-[url('src/bg/bg4.png')]"
-    },
-    '1.2.2': {
-      title: 'Peralatan Keselamatan di dalam Makmal Sains',
-      description: 'Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul bagi peralatan tersebut.',
-      backgroundImage: "bg-[url('src/bg/bg4.png')]"
-    },
-    '1.2.3': {
-      title: 'Radas Makmal dan Fungsinya',
-      description: 'Padankan setiap radas dengan fungsi yang betul.',
-      backgroundImage: "bg-[url('src/bg/bg4.png')]"
-    },
-    '1.2.4': {
-      title: 'Rajah Radas Saintifik: Betul atau Salah?',
-      description: 'Tentukan sama ada rajah radas saintifik yang ditunjukkan adalah betul atau salah.',
-      backgroundImage: "bg-[url('src/bg/bg4.png')]"
-    },
-    '1.2.5': {
-      title: 'Simbol amaran bahaya di dalam makmal',
-      description: 'Cari dan klik simbol amaran bahaya yang tersembunyi. Setiap simbol yang diklik akan memaparkan maklumatnya.',
-      backgroundImage: "bg-[url('src/bg/bg4.png')]"
-    }
-  };
+  // Activity details loaded from JSON data
+  const ACTIVITY_DETAILS = window.CourseData?.activityDetails || {};
 
   // Initialize state for this activity (keyed by topic number to persist across renders)
   const topicKey = selectedTopic?.number || 'default';

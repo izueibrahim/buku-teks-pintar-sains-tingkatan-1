@@ -2,6 +2,7 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
   const ModernShell = window.ModernShell;
   const OBJECTIVES_LIST = window.OBJECTIVES_LIST;
   const getIcon = window.getIcon;
+  const objData = window.CourseData?.objectives || {};
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -10,13 +11,13 @@ window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcr
     content.innerHTML = `
         <!-- Left: Intro / Header -->
         <div class="w-full md:w-[600px] bg-[#529FBE] p-12 flex flex-col justify-center border-b border-t border-black border-4">
-          <span class="text-xl font-bold text-white uppercase tracking-widest mb-4">Topik 1.2</span>
+          <span class="text-xl font-bold text-white uppercase tracking-widest mb-4">${objData.topicLabel || 'Topik 1.2'}</span>
           <h2 class="h2-section text-white mb-8 leading-none">
-            Standard<br/>Pembelajaran
+            ${(objData.screenTitle || 'Standard\nPembelajaran').replace('\n', '<br/>')}
           </h2>
           <div class="w-16 h-2 bg-[#F06972] border-black border-2 mb-8"></div>
           <p class="text-white text-xl leading-relaxed font-medium">
-            Objektif pembelajaran bagi bab ini merangkumi pengenalan radas, simbol amaran, dan langkah keselamatan.
+            ${objData.introText || 'Objektif pembelajaran bagi bab ini merangkumi pengenalan radas, simbol amaran, dan langkah keselamatan.'}
           </p>
         </div>
 

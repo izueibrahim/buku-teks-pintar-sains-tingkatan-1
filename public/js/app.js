@@ -360,6 +360,16 @@ window.AudioManager = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    window.app = new App();
     window.AudioManager.init(); // Initialize audio manager
+
+    // Load course data from JSON, then initialize app
+    if (window.CourseData) {
+        // Data already loaded (shouldn't happen, but safety check)
+        window.app = new App();
+    } else {
+        window.addEventListener('courseDataLoaded', () => {
+            window.app = new App();
+        }, { once: true });
+        window.loadCourseData(); // Trigger the fetch
+    }
 });

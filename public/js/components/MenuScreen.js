@@ -2,7 +2,7 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
-  const menuCards = [
+  const menuCards = window.CourseData?.menuCards || [
     { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan', 'Interaktif'], desc: "Video animasi dan nota kandungan.", color: '#529FBE', actionText: 'Mula Belajar' },
     { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Latihan'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F', actionText: 'Mula Aktiviti' },
     { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972', actionText: 'Cuba Quiz' },

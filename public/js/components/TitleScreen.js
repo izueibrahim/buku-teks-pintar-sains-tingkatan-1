@@ -1,8 +1,9 @@
 window.TitleScreen = function ({ onStart }) {
   const getIcon = window.getIcon;
+  const meta = window.CourseData?.meta || {};
   const container = document.createElement('div');
   container.className = "h-screen flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden";
-  container.style.backgroundImage = "url('src/bg/bg.png')";
+  container.style.backgroundImage = `url('${meta.titleBackground || 'src/bg/bg.png'}')`;
   container.style.backgroundSize = "cover";
   container.style.backgroundPosition = "center";
   container.style.backgroundRepeat = "no-repeat";
@@ -20,11 +21,11 @@ window.TitleScreen = function ({ onStart }) {
         </button>
       </div>
 
-      <audio id="title-audio" src="src/audio/audio.wav" autoplay loop></audio>
+      <audio id="title-audio" src="${meta.titleAudio || 'src/audio/audio.wav'}" autoplay loop></audio>
 
       <div class="z-10 text-center max-w-5xl px-6 flex flex-col items-center animate-in fade-in zoom-in duration-1000">
         <div class="mb-12 animate-in fade-in zoom-in duration-1000 delay-200">
-          <img src="src/bg/title.png" alt="Pengenalan Sains Dan Langkah Keselamatan" class="max-w-xl w-full h-auto drop-shadow-2xl" />
+          <img src="${meta.titleImage || 'src/bg/title.png'}" alt="${meta.titleImageAlt || ''}" class="max-w-xl w-full h-auto drop-shadow-2xl" />
         </div>
       
         <button id="start-btn"

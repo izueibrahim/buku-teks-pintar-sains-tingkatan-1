@@ -1,5 +1,6 @@
 window.VideoIntroScreen = function ({ onNext }) {
   const getIcon = window.getIcon;
+  const meta = window.CourseData?.meta || {};
   const container = document.createElement('div');
   container.className = "h-screen w-full bg-black flex flex-col items-center justify-center relative overflow-hidden";
 
@@ -12,7 +13,7 @@ window.VideoIntroScreen = function ({ onNext }) {
         autoplay
         playsinline
       >
-        <source src="./src/video/video1.mp4" type="video/mp4">
+        <source src="${meta.introVideoSrc || './src/video/video1.mp4'}" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>

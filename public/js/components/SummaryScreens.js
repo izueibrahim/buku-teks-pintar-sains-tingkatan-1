@@ -70,6 +70,8 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
 window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
+  const intipatiData = window.CourseData?.summary?.intipati || {};
+  const intipatiPoints = intipatiData.points || [];
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -78,23 +80,13 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
     content.innerHTML = `
         <div class="max-w-full mx-auto">
           <div class="mb-12">
-            <h2 class="h2-section text-gray-900 mb-4">Intipati</h2>
-            <p class="text-lg text-black font-medium leading-relaxed pb-6">Pengenalan kepada Sains dan Langkah Keselamatan</p>
+            <h2 class="h2-section text-gray-900 mb-4">${intipatiData.title || 'Intipati'}</h2>
+            <p class="text-lg text-black font-medium leading-relaxed pb-6">${intipatiData.subtitle || ''}</p>
             <div class="h-1 w-20 bg-black"></div>
           </div>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            ${[
-        'Sains mengkaji alam semula jadi melalui pemerhatian dan eksperimen.',
-        'Sains penting dalam kehidupan harian dan membantu menyelesaikan masalah.',
-        'Makmal sains ialah tempat menjalankan eksperimen menggunakan radas dan bahan kimia.',
-        'Peraturan dan langkah keselamatan mesti dipatuhi untuk mengelakkan kemalangan.',
-        'Peralatan keselamatan melindungi murid semasa eksperimen dijalankan.',
-        'Radas makmal mempunyai fungsi tertentu dan perlu digunakan dengan betul.',
-        'Lukisan dan rajah saintifik perlu dilukis mengikut peraturan.',
-        'Simbol amaran bahaya memberi amaran tentang risiko di dalam makmal.'
-
-      ].map((text, i) => `
+            ${intipatiPoints.map((text, i) => `
               <div class="card-info animate-in slide-in-from-bottom-4 flex gap-2 p-5 border-2 border-black rounded-2xl h-full shadow-sm" style="animation-delay: ${i * 100}ms">
                 <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">${i + 1}</div>
                 <p class="text-md text-black font-medium leading-relaxed">${text}</p>
@@ -124,15 +116,7 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
-  const glossary = [
-    { term: 'Bahan berbahaya', def: 'Bahan yang boleh mendatangkan kemudaratan kepada kesihatan atau keselamatan jika tidak dikendalikan dengan betul.' },
-    { term: 'Bikar', def: 'Radas makmal yang digunakan untuk mengandungi, mencampur dan memanaskan bahan kimia.' },
-    { term: 'Cermin mata keselamatan', def: ' Peralatan perlindungan mata yang digunakan untuk mengelakkan percikan bahan kimia atau serpihan daripada memasuki mata.' },
-    { term: 'Garisan label', def: 'Garisan lurus yang digunakan untuk melabel bahagian radas dalam lukisan atau rajah saintifik.' },
-    { term: 'Keselamatan makmal', def: 'Langkah-langkah yang diambil untuk mencegah kemalangan semasa menjalankan aktiviti di dalam makmal sains.' },
-    { term: 'Lukisan saintifik', def: 'Lukisan radas atau struktur yang dilukis secara dua dimensi mengikut peraturan tertentu.' }
-
-  ];
+  const glossary = window.CourseData?.summary?.glossary || [];
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -196,59 +180,10 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     startY: 0
   };
 
-  const level2Data = [
-    {
-      id: '1.1', text: 'Sains dalam Kehidupan Harian', y: 300, l3: [
-        { text: 'Peranan sains dalam kehidupan', yOffset: -80 },
-        { text: 'Contoh sains di rumah dan sekolah', yOffset: 0 },
-        { text: 'Kepentingan sains kepada manusia', yOffset: 80 }
-      ]
-    },
-    {
-      id: '1.2', text: 'Makmal Sains Anda', y: 550, l3: [
-        { text: 'Peraturan makmal', yOffset: -160 },
-        { text: 'Radas keselamatan', yOffset: -80 },
-        { text: 'Simbol bahaya', yOffset: 0 },
-        { text: 'Amalan selamat', yOffset: 80 },
-        { text: 'Situasi risiko', yOffset: 160 }
-      ]
-    },
-    {
-      id: '1.3', text: 'Kuantiti Fizik dan Unit', y: 800, l3: [
-        { text: 'Panjang', yOffset: -40 },
-        { text: 'Jisim', yOffset: 40 }
-      ]
-    },
-    {
-      id: '1.4', text: 'Alat Pengukur dan Ketepatan', y: 1050, l3: [
-        { text: 'Alat pengukur', yOffset: -160 },
-        { text: 'Ketepatan', yOffset: -80 },
-        { text: 'Kejituan', yOffset: 0 },
-        { text: 'Ralat pengukuran', yOffset: 80 }
-      ]
-    },
-    {
-      id: '1.5', text: 'Ketumpatan', y: 1300, l3: [
-        { text: 'Maksud ketumpatan', yOffset: -40 },
-        { text: 'Hubungan jisim dan isipadu', yOffset: 40 }
-      ]
-    },
-    {
-      id: '1.6', text: 'Penyiasatan Saintifik', y: 1550, l3: [
-        { text: 'Pemerhatian', yOffset: -160 },
-        { text: 'Hipotesis', yOffset: -80 },
-        { text: 'Eksperimen', yOffset: 0 },
-        { text: 'Kesimpulan', yOffset: 80 }
-      ]
-    },
-    {
-      id: '1.7', text: 'Sikap Saintifik dan Nilai Murni', y: 1800, l3: [
-        { text: 'Jujur', yOffset: -160 },
-        { text: 'Teliti', yOffset: -80 },
-        { text: 'Bertanggungjawab', yOffset: 0 },
-      ]
-    }
-  ];
+  const mindmapData = window.CourseData?.summary?.mindmap || {};
+  const level2Data = mindmapData.level2Data || [];
+  const rootTitle = mindmapData.rootTitle || 'Bab 1';
+  const rootSubtitle = mindmapData.rootSubtitle || 'Pengenalan Penyiasatan Saintifik';
 
   const renderSVG = () => {
     return `
@@ -270,8 +205,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
           <!-- CENTER NODE (Level 1) -->
           <g transform="translate(40, 1005)" filter="url(#shadow)" class="cursor-pointer group" id="root-node">
             <rect rx="16" ry="16" width="320" height="100" class="border-2 border-black fill-[#71B17B] group-hover:fill-[#71B17B] transition-colors"></rect>
-            <text x="160" y="40" text-anchor="middle" class="text-2xl font-bold fill-white uppercase tracking-wider">Bab 1</text>
-            <text x="160" y="75" text-anchor="middle" class="text-lg font-medium fill-white">Pengenalan Penyiasatan Saintifik</text>
+            <text x="160" y="40" text-anchor="middle" class="text-2xl font-bold fill-white uppercase tracking-wider">${rootTitle}</text>
+            <text x="160" y="75" text-anchor="middle" class="text-lg font-medium fill-white">${rootSubtitle}</text>
             <g class="expand-trigger" id="toggle-l2" style="cursor: pointer;">
               <circle r="14" cx="320" cy="50" class="fill-white stroke-black stroke-2 shadow-sm"></circle>
               <text x="320" y="50" text-anchor="middle" dominant-baseline="middle" class="text-base font-bold fill-black pointer-events-none">${state.l2Expanded ? '−' : '+'}</text>
