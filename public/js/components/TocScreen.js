@@ -15,7 +15,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
         <div class="w-full max-w-7xl">
           <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 ">
             <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
-            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik</h2>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Tajuk</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
           
