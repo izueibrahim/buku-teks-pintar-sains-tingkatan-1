@@ -1,6 +1,6 @@
 window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
-  const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS;
+  const QUIZ_QUESTIONS = DataService.quizQuestions;
   const getIcon = window.getIcon;
 
   // Global state persistence for this POC

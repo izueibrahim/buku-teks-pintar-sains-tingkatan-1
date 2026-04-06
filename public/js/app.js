@@ -362,14 +362,9 @@ window.AudioManager = {
 document.addEventListener('DOMContentLoaded', () => {
     window.AudioManager.init(); // Initialize audio manager
 
-    // Load course data from JSON, then initialize app
-    if (window.CourseData) {
-        // Data already loaded (shouldn't happen, but safety check)
+    // Load all data via DataService, then initialize app
+    window.addEventListener('dataServiceReady', () => {
         window.app = new App();
-    } else {
-        window.addEventListener('courseDataLoaded', () => {
-            window.app = new App();
-        }, { once: true });
-        window.loadCourseData(); // Trigger the fetch
-    }
+    }, { once: true });
+    DataService.init(); // Trigger parallel fetch of all split JSON files
 });

@@ -1,6 +1,6 @@
 window.TitleScreen = function ({ onStart }) {
   const getIcon = window.getIcon;
-  const meta = window.CourseData?.meta || {};
+  const meta = DataService.meta;
   const container = document.createElement('div');
   container.className = "h-screen flex flex-col items-center justify-center bg-gray-50 relative overflow-hidden";
   container.style.backgroundImage = `url('${meta.titleBackground || 'src/bg/bg.png'}')`;

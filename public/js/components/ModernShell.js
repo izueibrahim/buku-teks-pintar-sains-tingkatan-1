@@ -3,9 +3,9 @@ window.ModernShell = function ({
   showSidebar = true, onSelectTopic, activeTopicId, activeSubChapterId, onTitle
 }) {
   const getIcon = window.getIcon;
-  const LEVEL_1_CHAPTERS = window.LEVEL_1_CHAPTERS;
-  const LEVEL_2_SUBCHAPTERS = window.LEVEL_2_SUBCHAPTERS;
-  const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
+  const LEVEL_1_CHAPTERS = DataService.level1Chapters;
+  const LEVEL_2_SUBCHAPTERS = DataService.level2Subchapters;
+  const LEVEL_3_TOPICS = DataService.level3Topics;
 
   // Persist sidebar state globally or locally within the session
   if (window.isSidebarCollapsed === undefined) {

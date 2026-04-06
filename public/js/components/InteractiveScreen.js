@@ -1,6 +1,6 @@
 window.InteractiveScreen = function ({ onHome, onBack, canGoBack, selectedTopic, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
-  const ACTIVITY_DATA = window.ACTIVITY_DATA;
+  const ACTIVITY_DATA = DataService.activityData;
   const getIcon = window.getIcon;
 
   // Static step for this POC, but could be managed more dynamically

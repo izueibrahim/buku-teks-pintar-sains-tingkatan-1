@@ -2,12 +2,7 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
-  const menuCards = window.CourseData?.menuCards || [
-    { id: 'watch', title: 'Tonton & Pelajari', icon: 'Monitor', items: ['Kandungan', 'Interaktif'], desc: "Video animasi dan nota kandungan.", color: '#529FBE', actionText: 'Mula Belajar' },
-    { id: 'activity', title: 'Aktiviti', icon: 'Activity', items: ['Latihan'], desc: "Latihan simulasi interaktif.", color: '#F6AE4F', actionText: 'Mula Aktiviti' },
-    { id: 'quiz', title: 'Penilaian', icon: 'ClipboardCheck', items: ['Kuiz'], desc: "Uji kefahaman anda.", color: '#F06972', actionText: 'Cuba Quiz' },
-    { id: 'summary_selection', title: 'Rumusan', icon: 'FileText', items: ['Intipati', 'Glosari', 'Peta Minda'], desc: "Ringkasan padat dan glosari.", color: '#71B17B', actionText: 'Lihat Rumusan' }
-  ];
+  const menuCards = DataService.menuCards;
 
   const renderContent = () => {
     // ... rest of renderContent logic ...

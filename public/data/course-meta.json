@@ -1,0 +1,8 @@
+{
+    "courseTitle": "Buku Pintar - Sains Tingkatan 1",
+    "titleImage": "src/bg/title.png",
+    "titleImageAlt": "Pengenalan Sains Dan Langkah Keselamatan",
+    "titleBackground": "src/bg/bg.png",
+    "titleAudio": "src/audio/audio.wav",
+    "introVideoSrc": "./src/video/video1.mp4"
+}

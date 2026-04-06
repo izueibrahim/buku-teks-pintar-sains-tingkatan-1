@@ -1,8 +1,8 @@
 window.ObjectivesScreen = function ({ onNext, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle, activeSubChapterId }) {
   const ModernShell = window.ModernShell;
-  const OBJECTIVES_LIST = window.OBJECTIVES_LIST;
+  const OBJECTIVES_LIST = DataService.objectivesList;
   const getIcon = window.getIcon;
-  const objData = window.CourseData?.objectives || {};
+  const objData = DataService.objectives;
 
   const renderContent = () => {
     const content = document.createElement('div');

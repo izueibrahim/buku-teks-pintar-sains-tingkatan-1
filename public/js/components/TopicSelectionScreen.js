@@ -1,6 +1,6 @@
 window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBack, breadcrumbs, onTitle, activeSubChapterId, nextModule }) {
   const ModernShell = window.ModernShell;
-  const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
+  const LEVEL_3_TOPICS = DataService.level3Topics;
   const getIcon = window.getIcon;
 
   // ... (rest of renderContent)

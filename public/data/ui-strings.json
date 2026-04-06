@@ -1,0 +1,90 @@
+{
+    "common": {
+        "btn_back": "Kembali",
+        "btn_next": "Seterusnya",
+        "btn_home": "Utama",
+        "btn_start": "Mula"
+    },
+    "title": {
+        "btn_start": "Mula",
+        "audio_toggle_title": "Pasang/Henti Audio"
+    },
+    "toc": {
+        "breadcrumb": "Pilih Bab"
+    },
+    "objectives": {
+        "shell_title": "Standard Pembelajaran",
+        "btn_next": "Mula Video Intro"
+    },
+    "menu": {
+        "heading": "Kandungan Modul Pembelajaran",
+        "subheading": "Pilih Komponen Pembelajaran"
+    },
+    "topic_selection": {
+        "breadcrumb_watch": "Tonton",
+        "breadcrumb_activity": "Aktiviti"
+    },
+    "quiz": {
+        "shell_title": "Penilaian Formatif",
+        "shell_title_result": "Keputusan",
+        "intro_badge": "Penilaian",
+        "intro_heading": "Uji Kefahaman Anda",
+        "intro_description": "Penilaian ini mengandungi <b>10 soalan</b>. Pilih jawapan yang paling tepat. Setiap soalan mempunyai masa <b>60 saat</b> dan maklum balas akan dipaparkan selepas setiap jawapan.",
+        "btn_start": "Mula Penilaian",
+        "btn_back": "Kembali",
+        "btn_next": "Soalan Seterusnya",
+        "btn_results": "Lihat Keputusan",
+        "btn_check": "Semak Jawapan",
+        "btn_retry": "Ulang Semula",
+        "btn_finish_pass": "Selesai & Ke Menu",
+        "btn_finish_fail": "Kembali ke Menu",
+        "question_label": "Soalan",
+        "score_label": "Skor Anda",
+        "feedback_correct": "Jawapan anda betul!",
+        "feedback_wrong": "Jawapan kurang tepat.",
+        "result_pass_heading": "Tahniah!",
+        "result_pass_desc": "Anda telah menguasai topik ini dengan cemerlang.",
+        "result_fail_heading": "Cuba Lagi!",
+        "result_fail_desc": "Teruskan mencuba sehingga semua jawapan adalah betul.",
+        "matching_instruction": "Sila tanda <b>(✔)</b> pada fungsi yang betul bagi setiap radas.",
+        "matching_header": "Radas Makmal"
+    },
+    "activity": {
+        "shell_title": "Aktiviti",
+        "btn_start": "Mula Aktiviti",
+        "btn_back_to_list": "Kembali ke Senarai",
+        "not_found_heading": "Aktiviti Tidak Ditemui",
+        "not_found_desc": "Sila pilih topik untuk memulakan aktiviti."
+    },
+    "summary": {
+        "selection_title": "Rumusan",
+        "intipati_title": "Intipati",
+        "intipati_desc": "Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.",
+        "intipati_action": "Lihat Intipati",
+        "glosari_title": "Glosari",
+        "glosari_heading": "Glosari Istilah",
+        "glosari_desc": "Definisi dan istilah-istilah sains penting yang perlu anda ketahui dalam bab ini.",
+        "glosari_action": "Lihat Glosari",
+        "mindmap_title": "Peta Minda",
+        "mindmap_heading": "Peta Minda Interaktif",
+        "mindmap_desc": "Gambaran visual tentang bagaimana topik-topik dalam bab ini saling berkaitan.",
+        "mindmap_action": "Lihat Peta Minda",
+        "mindmap_instruction": "Klik pada ikon <span class='inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold'>+</span><span class='inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold'>-</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz."
+    },
+    "breadcrumbs": {
+        "chapter": "Bab 1.2",
+        "menu": "Menu",
+        "objectives": "Standard Pembelajaran",
+        "topic_selection": "Pilih Topik",
+        "watch": "Tonton",
+        "activity": "Aktiviti",
+        "quiz": "Penilaian",
+        "summary": "Rumusan",
+        "intipati": "Intipati",
+        "glosari": "Glosari",
+        "mindmap": "Peta Minda"
+    },
+    "shell": {
+        "menu_title": "Menu Utama"
+    }
+}

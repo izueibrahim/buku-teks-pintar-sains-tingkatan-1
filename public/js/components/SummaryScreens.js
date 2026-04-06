@@ -70,7 +70,7 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
 window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
-  const intipatiData = window.CourseData?.summary?.intipati || {};
+  const intipatiData = DataService.intipati;
   const intipatiPoints = intipatiData.points || [];
 
   const renderContent = () => {
@@ -116,7 +116,7 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
 
-  const glossary = window.CourseData?.summary?.glossary || [];
+  const glossary = DataService.glossary;
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -180,7 +180,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     startY: 0
   };
 
-  const mindmapData = window.CourseData?.summary?.mindmap || {};
+  const mindmapData = DataService.mindmap;
   const level2Data = mindmapData.level2Data || [];
   const rootTitle = mindmapData.rootTitle || 'Bab 1';
   const rootSubtitle = mindmapData.rootSubtitle || 'Pengenalan Penyiasatan Saintifik';

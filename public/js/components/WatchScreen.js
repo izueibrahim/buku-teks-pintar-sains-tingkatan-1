@@ -1,6 +1,6 @@
 window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTopicChange, breadcrumbs, activeTopicId, onSelectTopic, watchCurrentPage, onTitle }) {
   const ModernShell = window.ModernShell;
-  const LEVEL_3_TOPICS = window.LEVEL_3_TOPICS;
+  const LEVEL_3_TOPICS = DataService.level3Topics;
   const getIcon = window.getIcon;
 
   const activeSub = selectedTopic || LEVEL_3_TOPICS[0];

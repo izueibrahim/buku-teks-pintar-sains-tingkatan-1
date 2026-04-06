@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "question": "Antara berikut, yang manakah merupakan tindakan TIDAK selamat di dalam makmal sains?<br><br><span style='font-size: 0.9em;'>i. Memakai cermin mata keselamatan<br>ii. Berlari di dalam makmal<br>iii. Mengikut arahan guru</span>",
+        "options": [
+            "i sahaja",
+            "ii sahaja",
+            "i dan iii",
+            "ii dan iii"
+        ],
+        "correctIndex": 1,
+        "explanation": "Berlari di dalam makmal boleh menyebabkan kemalangan dan kecederaan."
+    },
+    {
+        "id": 2,
+        "question": "Mengapakah peraturan keselamatan makmal perlu dipatuhi?",
+        "options": [
+            " Supaya eksperimen siap dengan cepat",
+            "Untuk mengelakkan hukuman",
+            "Untuk mencegah kemalangan dan kecederaan",
+            "Untuk menarik perhatian guru"
+        ],
+        "correctIndex": 2
+    },
+    {
+        "id": 3,
+        "question": "Yang manakah merupakan peralatan perlindungan diri?<br><br><span style='font-size: 0.9em;'>i.Cermin mata keselamatan<br>ii.Kot makmal<br>iii. Termometer </span>",
+        "options": [
+            " i dan ii sahaja",
+            "ii dan iii sahaja",
+            "i dan iii sahaja",
+            "i, ii dan iii"
+        ],
+        "correctIndex": 0
+    },
+    {
+        "id": 4,
+        "question": "Apakah peralatan yang digunakan untuk membilas mata jika terkena bahan kimia?",
+        "options": [
+            "Alat pemadam api",
+            "Peti pertolongan cemas",
+            "Stesen basuhan mata",
+            "Kebuk wasap"
+        ],
+        "correctIndex": 2
+    },
+    {
+        "id": 5,
+        "question": "Apakah fungsi silinder penyukat?",
+        "options": [
+            "Mengukur jisim",
+            "Mengukur suhu",
+            "Mengukur isipadu cecair",
+            "Memanaskan bahan"
+        ],
+        "correctIndex": 2
+    },
+    {
+        "id": 6,
+        "type": "matching",
+        "question": "Pilih fungsi yang betul bagi setiap radas makmal berikut.",
+        "rows": [
+            "Silinder penyukat",
+            "Penunu Bunsen",
+            "Bikar"
+        ],
+        "columns": [
+            "Mengukur isipadu cecair",
+            "Memanaskan bahan",
+            "Menyimpan bahan"
+        ],
+        "correctMapping": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+        }
+    },
+    {
+        "id": 7,
+        "question": "Yang manakah merupakan ciri lukisan saintifik yang betul?",
+        "options": [
+            "Lukisan berbayang",
+            "Garisan label melengkung",
+            "Garisan jelas dan berterusan",
+            "Lukisan berbentuk 3D"
+        ],
+        "correctIndex": 2
+    },
+    {
+        "id": 8,
+        "question": "Pernyataan manakah yang BETUL tentang pelabelan rajah saintifik?<br><br><span style='font-size: 0.9em;'>i.Garis label mestilah lurus<br>ii. Garis label tidak boleh bersilang<br> iii.Label ditulis dengan kemas </span>",
+        "options": [
+            "i dan iii sahaja",
+            "ii dan iii sahaja",
+            " i dan ii sahaja",
+            "i, ii dan iii"
+        ],
+        "correctIndex": 3
+    },
+    {
+        "id": 9,
+        "question": "Simbol manakah menunjukkan bahan mudah terbakar?",
+        "options": [
+            "Simbol tengkorak",
+            "Simbol api",
+            "Simbol radioaktif",
+            "Simbol biohazard"
+        ],
+        "correctIndex": 1
+    },
+    {
+        "id": 10,
+        "question": "Antara berikut, yang manakah merupakan simbol amaran bahaya di dalam makmal?<br><br><span style='font-size: 0.9em;'>i.Bahan bertoksik<br> ii.Bahan radioaktif<br> iii.Bahan kitar semula </span>",
+        "options": [
+            "i dan ii sahaja",
+            "ii dan iii sahaja",
+            "i dan iii sahaja",
+            "i, ii dan iii"
+        ],
+        "correctIndex": 0
+    }
+]

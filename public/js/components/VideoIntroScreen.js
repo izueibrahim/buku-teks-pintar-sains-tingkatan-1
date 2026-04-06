@@ -1,6 +1,6 @@
 window.VideoIntroScreen = function ({ onNext }) {
   const getIcon = window.getIcon;
-  const meta = window.CourseData?.meta || {};
+  const meta = DataService.meta;
   const container = document.createElement('div');
   container.className = "h-screen w-full bg-black flex flex-col items-center justify-center relative overflow-hidden";
 

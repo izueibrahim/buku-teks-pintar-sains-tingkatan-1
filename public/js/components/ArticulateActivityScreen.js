@@ -19,7 +19,7 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
   }
 
   // Activity details loaded from JSON data
-  const ACTIVITY_DETAILS = window.CourseData?.activityDetails || {};
+  const ACTIVITY_DETAILS = DataService.activityDetails;
 
   // Initialize state for this activity (keyed by topic number to persist across renders)
   const topicKey = selectedTopic?.number || 'default';

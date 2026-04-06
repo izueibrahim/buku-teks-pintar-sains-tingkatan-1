@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "question": "Seorang murid menjalankan eksperimen untuk mengukur isipadu cecair.",
+        "correct": true,
+        "feedback": "Betul. Makmal sains digunakan untuk menjalankan eksperimen."
+    },
+    {
+        "id": 2,
+        "question": "Seorang murid makan dan minum semasa berada di makmal sains.",
+        "correct": false,
+        "feedback": "Tidak. Makan dan minum tidak dibenarkan di dalam makmal sains."
+    }
+]

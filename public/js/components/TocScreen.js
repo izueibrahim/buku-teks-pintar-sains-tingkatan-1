@@ -1,6 +1,6 @@
 window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
-  const CHAPTERS = window.CHAPTERS;
+  const CHAPTERS = DataService.chapters;
   const getIcon = window.getIcon;
 
   const renderContent = () => {
