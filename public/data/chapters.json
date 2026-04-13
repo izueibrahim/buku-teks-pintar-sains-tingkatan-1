@@ -56,21 +56,15 @@
         }
     ],
     "level1Chapters": [
-        {
-            "id": "1.0",
-            "title": "Bab 1: Pengenalan kepada Penyiasatan Saintifik",
-            "active": true
-        },
-        {
-            "id": "2.0",
-            "title": "Bab 2: Sel Sebagai Unit Asas Hidupan",
-            "active": false
-        },
-        {
-            "id": "3.0",
-            "title": "Bab 3: Koordinasi dan Gerak Balas",
-            "active": false
-        }
+        { "id": "1.0", "title": "Bab 1: Pengenalan kepada Penyiasatan Saintifik", "active": true },
+        { "id": "2.0", "title": "Bab 2: Sel sebagai Unit Asas Hidupan", "active": false },
+        { "id": "3.0", "title": "Bab 3: Koordinasi dan Gerak Balas", "active": false },
+        { "id": "4.0", "title": "Bab 4: Pembiakan", "active": false },
+        { "id": "5.0", "title": "Bab 5: Jirim", "active": false },
+        { "id": "6.0", "title": "Bab 6: Jadual Berkala", "active": false },
+        { "id": "7.0", "title": "Bab 7: Udara", "active": false },
+        { "id": "8.0", "title": "Bab 8: Cahaya dan Optik", "active": false },
+        { "id": "9.0", "title": "Bab 9: Bumi", "active": false }
     ],
     "level2Subchapters": [
         {

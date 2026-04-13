@@ -116,9 +116,9 @@ class App {
         if (this.view === 'toc') {
             crumbs = [{ label: 'Pilih Bab', view: 'toc' }];
         } else if (this.view === 'menu') {
-            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Menu', view: 'menu' }];
+            crumbs = [{ label: 'Bab 2', view: 'toc' }, { label: 'Menu', view: 'menu' }];
         } else if (this.view === 'objectives') {
-            crumbs = [{ label: 'Bab 1.2', view: 'toc' }, { label: 'Standard Pembelajaran', view: 'objectives' }];
+            crumbs = [{ label: 'Bab 2', view: 'toc' }, { label: 'Standard Pembelajaran', view: 'objectives' }];
         } else if (this.view === 'topic_selection') {
             crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Pilih Topik', view: 'topic_selection' }];
         } else if (this.view === 'watch') {

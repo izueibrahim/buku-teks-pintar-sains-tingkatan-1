@@ -22,7 +22,7 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
         <div class="w-full max-w-6xl">
           <div class="text-center mb-24 animate-in fade-in slide-in-from-bottom-4">
             <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">
-              ${nextModule === 'activity' ? 'AKTIVITI TOPIK 1.2' : 'TONTON TOPIK 1.2'}
+              ${nextModule === 'activity' ? 'AKTIVITI BAB 2' : 'TONTON BAB 2'}
             </span>
             <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik Pembelajaran</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>

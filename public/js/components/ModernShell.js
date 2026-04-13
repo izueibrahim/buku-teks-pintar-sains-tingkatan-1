@@ -170,7 +170,7 @@ window.ModernShell = function ({
             innerHTML += `
                <button data-l2-id="${s.id}" class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1
                  ${activeSubChapterId === s.id ? 'bg-[#71B17B] text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${s.title}">
-                 <span class="opacity-40 text-[8px]">Topik</span>
+                 <span class="opacity-40 text-[8px]">Bab</span>
                  ${s.id}
                </button>
             `;
