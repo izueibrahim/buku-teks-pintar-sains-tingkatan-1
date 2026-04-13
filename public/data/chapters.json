@@ -1,45 +1,57 @@
 {
     "chapters": [
         {
-            "id": "1.1",
-            "title": "Pengenalan Sains",
-            "number": "1.1",
+            "id": "1",
+            "title": "Pengenalan kepada Penyiasatan Saintifik",
+            "number": "1",
             "locked": true
         },
         {
-            "id": "1.2",
-            "title": "Makmal Sains dan Langkah Keselamatan",
-            "number": "1.2",
+            "id": "2",
+            "title": "Sel sebagai Unit Asas Hidupan",
+            "number": "2",
             "locked": false
         },
         {
-            "id": "1.3",
-            "title": "Kuantiti Fizik & Unit",
-            "number": "1.3",
+            "id": "3",
+            "title": "Koordinasi dan Gerak Balas",
+            "number": "3",
             "locked": true
         },
         {
-            "id": "1.4",
-            "title": "Alat Pengukur",
-            "number": "1.4",
+            "id": "4",
+            "title": "Pembiakan",
+            "number": "4",
             "locked": true
         },
         {
-            "id": "1.5",
-            "title": "Ketumpatan",
-            "number": "1.5",
+            "id": "5",
+            "title": "Jirim",
+            "number": "5",
             "locked": true
         },
         {
-            "id": "1.6",
-            "title": "Langkah Penyiasatan",
-            "number": "1.6",
+            "id": "6",
+            "title": "Jadual Berkala",
+            "number": "6",
             "locked": true
         },
         {
-            "id": "1.7",
-            "title": "Sikap Saintifik",
-            "number": "1.7",
+            "id": "7",
+            "title": "Udara",
+            "number": "7",
+            "locked": true
+        },
+        {
+            "id": "8",
+            "title": "Cahaya dan Optik",
+            "number": "8",
+            "locked": true
+        },
+        {
+            "id": "9",
+            "title": "Bumi",
+            "number": "9",
             "locked": true
         }
     ],

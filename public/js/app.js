@@ -203,7 +203,7 @@ class App {
                     ...commonProps,
                     activeSubChapterId: null, // Ensure sidebar shows Chapter list, not SubTopics
                     onSelectChapter: (id) => {
-                        if (id === '1.2') this.navigate('objectives');
+                        if (id === '2') this.navigate('objectives');
                     }
                 });
                 break;
