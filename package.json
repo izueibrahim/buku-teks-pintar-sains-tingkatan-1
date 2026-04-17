@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "npx -y serve public"
+  },
   "dependencies": {
     "@heroicons/vue": "^2.2.0"
   }

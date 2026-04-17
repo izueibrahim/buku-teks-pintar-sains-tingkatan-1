@@ -15,16 +15,20 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
     content.style.backgroundRepeat = "no-repeat";
 
 
-    const THEME_COLOR = '#71B17B';
-    const THEME_COLOR_2 = '#F16B72';
+    const t = (key) => window.LanguageService.t(key);
+    const getLocalizedTopicTitle = (topic) => {
+      const key = `chapters.s${topic.id.replace(/\./g, '_')}`;
+      const trans = t(key);
+      return trans !== key ? trans : topic.title;
+    };
 
     content.innerHTML = `
         <div class="w-full max-w-6xl">
           <div class="text-center mb-24 animate-in fade-in slide-in-from-bottom-4">
             <span class="text-xs font-bold text-black uppercase tracking-widest mb-4 block">
-              ${nextModule === 'activity' ? 'AKTIVITI BAB 2' : 'TONTON BAB 2'}
+              ${nextModule === 'activity' ? t('topic_selection.breadcrumb_activity') : t('topic_selection.breadcrumb_watch')} BAB 2
             </span>
-            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Topik Pembelajaran</h2>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">${t('topic_selection.heading')}</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
 
@@ -43,7 +47,7 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
                 <!-- Header: Badge & Status -->
                 <div class="flex justify-between items-start mb-6 relative z-10">
                   <span class="px-2.5 py-1 rounded-md text-[10px] font-black tracking-widest uppercase text-white" style="background-color: ${THEME_COLOR_2}">
-                    TOPIK ${topic.number}
+                    ${t('toc.badge_topik')} ${topic.number}
                   </span>
                   <div class="flex items-center gap-1.5">
                     <span class="relative flex h-2 w-2">
@@ -55,12 +59,12 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
 
                 <!-- Title -->
                 <h3 class="text-xl font-black leading-tight relative z-10 pr-4 text-gray-900 group-hover:text-black transition-colors">
-                  ${topic.title}
+                  ${getLocalizedTopicTitle(topic)}
                 </h3>
 
                 <!-- Action Footer -->
                 <div class="mt-auto pt-4 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
-                  ${nextModule === 'activity' ? 'Mula Aktiviti' : 'Mula Belajar'} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
+                  ${nextModule === 'activity' ? t('menu.action_activity') : t('menu.action_watch')} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
                 </div>
               </button>
             `).join('')}
@@ -81,7 +85,7 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Pilih Topik",
+    title: t('topic_selection.heading'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     activeTopicId: null, // Force cleanup of active state

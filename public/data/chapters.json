@@ -4,7 +4,7 @@
             "id": "1",
             "title": "Pengenalan kepada Penyiasatan Saintifik",
             "number": "1",
-            "locked": true
+            "locked": false
         },
         {
             "id": "2",
@@ -16,43 +16,43 @@
             "id": "3",
             "title": "Koordinasi dan Gerak Balas",
             "number": "3",
-            "locked": true
+            "locked": false
         },
         {
             "id": "4",
             "title": "Pembiakan",
             "number": "4",
-            "locked": true
+            "locked": false
         },
         {
             "id": "5",
             "title": "Jirim",
             "number": "5",
-            "locked": true
+            "locked": false
         },
         {
             "id": "6",
             "title": "Jadual Berkala",
             "number": "6",
-            "locked": true
+            "locked": false
         },
         {
             "id": "7",
             "title": "Udara",
             "number": "7",
-            "locked": true
+            "locked": false
         },
         {
             "id": "8",
             "title": "Cahaya dan Optik",
             "number": "8",
-            "locked": true
+            "locked": false
         },
         {
             "id": "9",
             "title": "Bumi",
             "number": "9",
-            "locked": true
+            "locked": false
         }
     ],
     "level1Chapters": [

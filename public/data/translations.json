@@ -1,0 +1,761 @@
+{
+    "ms": {
+        "common": {
+            "btn_back": "Kembali",
+            "btn_next": "Seterusnya",
+            "btn_home": "Menu Utama",
+            "btn_start": "Mula",
+            "btn_power": "Keluar",
+            "btn_skip": "Langkau Video (Skip)",
+            "select_chapter": "Pilih Bab",
+            "loading": "Memuatkan..."
+        },
+        "shell": {
+            "sidebar_title": "Senarai Kandungan",
+            "course_title": "Pengenalan Sains Dan Langkah Keselamatan",
+            "power_title": "Keluar ke Mula",
+            "home_title": "Kembali ke Menu Utama",
+            "back_title": "Kembali"
+        },
+        "title": {
+            "btn_start": "Mula Belajar",
+            "audio_toggle": "Pasang/Henti Audio"
+        },
+        "toc": {
+            "heading": "Kandungan Buku Pintar",
+            "subheading": "Pilih Bab",
+            "badge_bab": "Bab"
+        },
+        "menu": {
+            "heading": "Kandungan Modul Pembelajaran",
+            "subheading": "Pilih Komponen Pembelajaran",
+            "card_watch": "Tonton & Pelajari",
+            "card_watch_desc": "Video animasi dan nota kandungan.",
+            "card_activity": "Aktiviti",
+            "card_activity_desc": "Latihan simulasi interaktif.",
+            "card_quiz": "Penilaian",
+            "card_quiz_desc": "Uji kefahaman anda.",
+            "card_summary": "Rumusan",
+            "card_summary_desc": "Ringkasan padat dan glosari.",
+            "action_watch": "Mula Belajar",
+            "action_activity": "Mula Aktiviti",
+            "action_quiz": "Cuba Quiz",
+            "action_summary": "Lihat Rumusan",
+            "item_content": "Kandungan",
+            "item_interactive": "Interaktif",
+            "item_practice": "Latihan",
+            "item_quiz": "Kuiz",
+            "item_summary": "Intipati",
+            "item_glossary": "Glosari",
+            "item_mindmap": "Peta Minda"
+        },
+        "objectives": {
+            "heading": "Standard Pembelajaran",
+            "badge": "Bab 2",
+            "intro": "Objektif pembelajaran bagi topik ini merangkumi pengenalan radas, simbol amaran, dan langkah keselamatan.",
+            "list": [
+                "Mengenal pasti dan menyatakan fungsi radas yang digunakan di dalam makmal sains.",
+                "Mengenal pasti simbol amaran bahaya serta contoh bahan berbahaya di dalam makmal.",
+                "Melukis dan melabel radas yang biasa digunakan di dalam makmal serta mengelaskan radas berdasarkan kegunaannya.",
+                "Menjustifikasikan peraturan dan langkah keselamatan di dalam makmal sains."
+            ],
+            "btn_next": "Mula Video Intro"
+        },
+        "topic_selection": {
+            "heading": "Pilih Topik",
+            "subheading": "Sila pilih topik di bawah untuk memulakan.",
+            "breadcrumb_watch": "Tonton",
+            "breadcrumb_activity": "Aktiviti"
+        },
+        "quiz": {
+            "shell_title": "Penilaian Formatif",
+            "shell_title_result": "Keputusan",
+            "breadcrumb": "Penilaian",
+            "intro_badge": "Penilaian",
+            "intro_heading": "Uji Kefahaman Anda",
+            "intro_description": "Penilaian ini mengandungi <b>10 soalan</b>. Pilih jawapan yang paling tepat. Setiap soalan mempunyai masa <b>60 saat</b> dan maklum balas akan dipaparkan selepas setiap jawapan.",
+            "btn_start": "Mula Penilaian",
+            "btn_back": "Kembali",
+            "btn_next": "Soalan Seterusnya",
+            "btn_results": "Lihat Keputusan",
+            "btn_check": "Semak Jawapan",
+            "btn_retry": "Ulang Semula",
+            "btn_finish_pass": "Selesai & Ke Menu",
+            "btn_finish_fail": "Kembali ke Menu",
+            "question_label": "Soalan",
+            "score_label": "Skor Anda",
+            "feedback_correct": "Jawapan anda betul!",
+            "feedback_wrong": "Jawapan kurang tepat.",
+            "result_pass_heading": "Tahniah!",
+            "result_pass_desc": "Anda telah menguasai topik ini dengan cemerlang.",
+            "result_fail_heading": "Cuba Lagi!",
+            "result_fail_desc": "Teruskan mencuba sehingga semua jawapan adalah betul.",
+            "matching_instruction": "Sila tanda <b>(✔)</b> pada fungsi yang betul bagi setiap radas.",
+            "matching_header": "Radas Makmal",
+            "questions": [
+                {
+                    "id": 1,
+                    "question": "Antara berikut, yang manakah merupakan tindakan TIDAK selamat di dalam makmal sains?<br><br><span style='font-size: 0.9em;'>i. Memakai cermin mata keselamatan<br>ii. Berlari di dalam makmal<br>iii. Mengikut arahan guru</span>",
+                    "options": ["i sahaja", "ii sahaja", "i dan iii", "ii dan iii"],
+                    "explanation": "Berlari di dalam makmal boleh menyebabkan kemalangan dan kecederaan."
+                },
+                {
+                    "id": 2,
+                    "question": "Mengapakah peraturan keselamatan makmal perlu dipatuhi?",
+                    "options": ["Supaya eksperimen siap dengan cepat", "Untuk mengelakkan hukuman", "Untuk mencegah kemalangan dan kecederaan", "Untuk menarik perhatian guru"]
+                },
+                {
+                    "id": 3,
+                    "question": "Yang manakah merupakan peralatan perlindungan diri?<br><br><span style='font-size: 0.9em;'>i.Cermin mata keselamatan<br>ii.Kot makmal<br>iii. Termometer </span>",
+                    "options": ["i dan ii sahaja", "ii dan iii sahaja", "i dan iii sahaja", "i, ii dan iii"]
+                },
+                {
+                    "id": 4,
+                    "question": "Apakah peralatan yang digunakan untuk membilas mata jika terkena bahan kimia?",
+                    "options": ["Alat pemadam api", "Peti pertolongan cemas", "Stesen basuhan mata", "Kebuk wasap"]
+                },
+                {
+                    "id": 5,
+                    "question": "Apakah fungsi silinder penyukat?",
+                    "options": ["Mengukur jisim", "Mengukur suhu", "Mengukur isipadu cecair", "Memanaskan bahan"]
+                },
+                {
+                    "id": 6,
+                    "type": "matching",
+                    "question": "Pilih fungsi yang betul bagi setiap radas makmal berikut.",
+                    "rows": ["Silinder penyukat", "Penunu Bunsen", "Bikar"],
+                    "columns": ["Mengukur isipadu cecair", "Memanaskan bahan", "Menyimpan bahan"]
+                },
+                {
+                    "id": 7,
+                    "question": "Yang manakah merupakan ciri lukisan saintifik yang betul?",
+                    "options": ["Lukisan berbayang", "Garisan label melengkung", "Garisan jelas dan berterusan", "Lukisan berbentuk 3D"]
+                },
+                {
+                    "id": 8,
+                    "question": "Pernyataan manakah yang BETUL tentang pelabelan rajah saintifik?<br><br><span style='font-size: 0.9em;'>i.Garis label mestilah lurus<br>ii. Garis label tidak boleh bersilang<br> iii.Label ditulis dengan kemas </span>",
+                    "options": ["i dan iii sahaja", "ii dan iii sahaja", "i dan ii sahaja", "i, ii dan iii"]
+                },
+                {
+                    "id": 9,
+                    "question": "Simbol manakah menunjukkan bahan mudah terbakar?",
+                    "options": ["Simbol tengkorak", "Simbol api", "Simbol radioaktif", "Simbol biohazard"]
+                },
+                {
+                    "id": 10,
+                    "question": "Antara berikut, yang manakah merupakan simbol amaran bahaya di dalam makmal?<br><br><span style='font-size: 0.9em;'>i.Bahan bertoksik<br> ii.Bahan radioaktif<br> iii.Bahan kitar semula </span>",
+                    "options": ["i dan ii sahaja", "ii dan iii sahaja", "i dan iii sahaja", "i, ii dan iii"]
+                }
+            ]
+        },
+        "activity": {
+            "question": "Soalan",
+            "selection_heading": "Pilih Jenis Aktiviti",
+            "selection_subheading": "Anda ingin bermain atau melakukan simulasi?",
+            "card_game": "Permainan",
+            "card_game_desc": "Lab Challenge: Cabaran Makmal",
+            "card_game_action": "Mula Bermain",
+            "card_interactive": "Interaktif",
+            "card_interactive_desc": "Simulasi: Bolehkah Ini Dilakukan?",
+            "card_interactive_action": "Mula Simulasi",
+            "shell_title_selection": "Pilihan Aktiviti",
+            "game_btn_allow": "MASUK",
+            "game_btn_block": "HALANG",
+            "game_score_label": "Skor",
+            "game_gate_label": "PINTU",
+            "game_win_heading": "Tahniah!",
+            "game_win_desc": "Anda telah melengkapkan cabaran makmal.",
+            "game_wrong_alert": "Salah! Pintu makmal tertutup.",
+            "game_shell_title": "Permainan: Lab Challenge",
+            "game_activity_label": "Aktiviti",
+            "interactive_yes": "YA",
+            "interactive_no": "TIDAK",
+            "interactive_correct": "BETUL",
+            "interactive_wrong": "SALAH",
+            "interactive_situation_label": "Situasi",
+            "interactive_finish_alert": "Aktiviti Tamat!",
+            "interactive_shell_title": "Aktiviti: Bolehkah Ini Dilakukan?",
+            "interactive_placeholder_img": "GAMBAR",
+            "a124": {
+                "badge": "Aktiviti 1.2.4",
+                "intro_heading": "Rajah Radas Saintifik: Betul atau Salah?",
+                "intro_desc": "Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah berdasarkan ciri-ciri lukisan saintifik yang baik.",
+                "q1": "Adakah lukisan saintifik bikar ini dilukis dalam bentuk dua dimensi dan dilabel dengan betul?",
+                "q1_exp": "Betul! Lukisan saintifik mestilah dalam bentuk 2D, dengan label yang lurus dan tidak bersilang.",
+                "q2": "Adakah lukisan saintifik silinder penyukat ini betul?",
+                "q2_exp": "Salah. Lukisan saintifik mestilah dalam bentuk 2 dimensi, bukan 3D dengan bayang.",
+                "q3": "Adakah lukisan saintifik ini dilabel dengan betul?",
+                "q3_exp": "Salah. Garisan label mesti lurus, tidak bersilang, dan tiada anak panah.",
+                "q4": "Adakah lukisan saintifik tabung uji ini dilukis dengan kadar banding yang betul?",
+                "q4_exp": "Salah. Saiz dan bentuk radas mesti berkadar dan seimbang.",
+                "q5": "Adakah lukisan saintifik kasa dawai ini dilukis dengan betul?",
+                "q5_exp": "Betul! Lukisan ini memenuhi semua kriteria lukisan saintifik yang baik.",
+                "q6": "Adakah lukisan ini menunjukkan piring penyejat yang digunakan untuk memanaskan dan menyejat bahan?",
+                "q6_exp": "Betul. Lukisan ini menunjukkan piring penyejat yang digunakan sebagai bekas untuk memanaskan dan menyejat bahan semasa eksperimen dijalankan.",
+                "q7": "Adakah lukisan ini menunjukkan garisan lurus yang dilukis menggunakan pembaris?",
+                "q7_exp": "Garisan dalam lukisan ini tidak lurus dan tidak dilukis menggunakan pembaris. Oleh itu, lukisan ini tidak memenuhi ciri lukisan saintifik.",
+                "ans_correct": "Betul",
+                "ans_wrong": "Salah",
+                "explanation_label": "Penerangan",
+                "result_fail_desc": "Anda perlu mendapatkan markah penuh untuk lulus."
+            },
+            "a121": {
+                "helper": "Klik pada ikon untuk mengetahui lebih lanjut",
+                "btn_understand": "Faham",
+                "markers": {
+                    "m1": {
+                        "title": "Memakai Cermin Mata Keselamatan",
+                        "desc": "Perbuatan ini melindungi mata daripada percikan bahan kimia."
+                    },
+                    "m2": {
+                        "title": "Jauhkan Bahan Mudah Terbakar",
+                        "desc": "Perbuatan ini mengurangkan risiko kebakaran di dalam makmal."
+                    },
+                    "m3": {
+                        "title": "Menghalakan Hujung Tabung Uji Ke Arah Rakan",
+                        "desc": "Perbuatan ini boleh menyebabkan kecederaan kepada orang lain."
+                    },
+                    "m4": {
+                        "title": "Menghidu Bahan Kimia Secara Terus",
+                        "desc": "Perbuatan ini boleh membahayakan kesihatan."
+                    },
+                    "m5": {
+                        "title": "Makan atau Minum di Dalam Makmal",
+                        "desc": "Perbuatan ini boleh menyebabkan pencemaran dan keracunan."
+                    },
+                    "m6": {
+                        "title": "Meletakkan Bahan Mudah Terbakar Berdekatan Dengan Api",
+                        "desc": "Perbuatan ini boleh menyebabkan kebakaran atau letupan."
+                    }
+                }
+            },
+            "articulate": {
+                "not_found": "Aktiviti Tidak Ditemui",
+                "select_topic": "Sila pilih topik untuk memulakan aktiviti.",
+                "details": {
+                    "1.2.1": {
+                        "title": "Selamat atau Tidak Selamat?",
+                        "description": "Seret setiap pernyataan ke kategori <b>Selamat</b> atau <b>Tidak Selamat</b> berdasarkan <b>peraturan keselamatan makmal</b>."
+                    },
+                    "1.2.2": {
+                        "title": "Peralatan Keselamatan di dalam Makmal Sains",
+                        "description": "Putar untuk memilih peralatan keselamatan, kemudian pilih fungsi yang betul bagi peralatan tersebut."
+                    },
+                    "1.2.3": {
+                        "title": "Radas Makmal dan Fungsinya",
+                        "description": "Padankan setiap radas dengan fungsi yang betul."
+                    },
+                    "1.2.4": {
+                        "title": "Rajah Radas Saintifik: Betul atau Salah?",
+                        "description": "Tentukan sama ada rajah radas saintifik yang ditunjukkan adalah betul atau salah."
+                    },
+                    "1.2.5": {
+                        "title": "Simbol amaran bahaya di dalam makmal",
+                        "description": "Cari dan klik simbol amaran bahaya yang tersembunyi. Setiap simbol yang diklik akan memaparkan maklumatnya."
+                    }
+                }
+            }
+        },
+        "watch": {
+            "page": "Halaman",
+            "btn_next_overlay": "Seterusnya",
+            "transcript_title": "Nota & Info",
+            "summary_label": "Ringkasan Halaman",
+            "completion_heading": "Tahniah!",
+            "completion_desc": "Anda telah selesai mempelajari topik ini.",
+            "btn_modal_next": "Topik Seterusnya",
+            "btn_modal_back": "Kembali ke Senarai",
+            "shell_title": "Tonton dan Pelajari"
+        },
+        "summary": {
+            "selection_title": "Rumusan",
+            "intipati_title": "Intipati",
+            "glosari_title": "Glosari",
+            "mindmap_title": "Peta Minda",
+            "mindmap_heading": "Peta Minda Interaktif",
+            "mindmap_instruction": "Klik pada ikon <span class=\"inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold\">+</span><span class=\"inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold\">-</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.",
+            "mindmap_instruction_en": "Zoom In/Out: Click (+/-). Drag: Click and move. Expand: Click (+) nodes.",
+            "glosari_heading": "Glosari Istilah",
+            "intipati": {
+                "subtitle": "Pengenalan kepada Sains dan Langkah Keselamatan",
+                "points": [
+                    "Sains mengkaji alam semula jadi melalui pemerhatian dan eksperimen.",
+                    "Sains penting dalam kehidupan harian dan membantu menyelesaikan masalah.",
+                    "Makmal sains ialah tempat menjalankan eksperimen menggunakan radas dan bahan kimia.",
+                    "Peraturan dan langkah keselamatan mesti dipatuhi untuk mengelakkan kemalangan.",
+                    "Peralatan keselamatan melindungi murid semasa eksperimen dijalankan.",
+                    "Radas makmal mempunyai fungsi tertentu dan perlu digunakan dengan betul.",
+                    "Lukisan dan rajah saintifik perlu dilukis mengikut peraturan.",
+                    "Simbol amaran bahaya memberi amaran tentang risiko di dalam makmal."
+                ]
+            },
+            "glossary": [
+                {
+                    "term": "Bahan berbahaya",
+                    "def": "Bahan yang boleh mendatangkan kemudaratan kepada kesihatan atau keselamatan jika tidak dikendalikan dengan betul."
+                },
+                {
+                    "term": "Bikar",
+                    "def": "Radas makmal yang digunakan untuk mengandungi, mencampur dan memanaskan bahan kimia."
+                },
+                {
+                    "term": "Cermin mata keselamatan",
+                    "def": " Peralatan perlindungan mata yang digunakan untuk mengelakkan percikan bahan kimia atau serpihan daripada memasuki mata."
+                },
+                {
+                    "term": "Garisan label",
+                    "def": "Garisan lurus yang digunakan untuk melabel bahagian radas dalam lukisan atau rajah saintifik."
+                },
+                {
+                    "term": "Keselamatan makmal",
+                    "def": "Langkah-langkah yang diambil untuk mencegah kemalangan semasa menjalankan aktiviti di dalam makmal sains."
+                },
+                {
+                    "term": "Lukisan saintifik",
+                    "def": "Lukisan radas atau struktur yang dilukis secara dua dimensi mengikut peraturan tertentu."
+                }
+            ],
+            "mindmap": {
+                "rootTitle": "Bab 1",
+                "rootSubtitle": "Pengenalan Penyiasatan Saintifik",
+                "l2": {
+                    "1.1": "Sains dalam Kehidupan Harian",
+                    "1.2": "Makmal Sains Anda",
+                    "1.3": "Kuantiti Fizik dan Unit",
+                    "1.4": "Alat Pengukur dan Ketepatan",
+                    "1.5": "Ketumpatan",
+                    "1.6": "Penyiasatan Saintifik",
+                    "1.7": "Sikap Saintifik dan Nilai Murni"
+                },
+                "l3": {
+                    "p1_1": "Peranan sains dalam kehidupan",
+                    "p1_2": "Contoh sains di rumah dan sekolah",
+                    "p1_3": "Kepentingan sains kepada manusia",
+                    "p2_1": "Peraturan makmal",
+                    "p2_2": "Radas keselamatan",
+                    "p2_3": "Simbol bahaya",
+                    "p2_4": "Amalan selamat",
+                    "p2_5": "Situasi risiko",
+                    "p3_1": "Panjang",
+                    "p3_2": "Jisim",
+                    "p4_1": "Alat pengukur",
+                    "p4_2": "Ketepatan",
+                    "p4_3": "Kejituan",
+                    "p4_4": "Ralat pengukuran",
+                    "p5_1": "Maksud ketumpatan",
+                    "p5_2": "Hubungan jisim dan isipadu",
+                    "p6_1": "Pemerhatian",
+                    "p6_2": "Hipotesis",
+                    "p6_3": "Eksperimen",
+                    "p6_4": "Kesimpulan",
+                    "p7_1": "Jujur",
+                    "p7_2": "Teliti",
+                    "p7_3": "Bertanggungjawab"
+                }
+            }
+        },
+        "chapters": {
+            "badge_bab": "Bab",
+            "badge_topik": "Topik",
+            "c1": "Pengenalan kepada Penyiasatan Saintifik",
+            "c2": "Sel sebagai Unit Asas Hidupan",
+            "c3": "Koordinasi dan Gerak Balas",
+            "c4": "Pembiakan",
+            "c5": "Jirim",
+            "c6": "Jadual Berkala",
+            "c7": "Udara",
+            "c8": "Cahaya dan Optik",
+            "c9": "Bumi",
+            "s1_1": "Sains adalah Sebahagian daripada Kehidupan Harian",
+            "s1_2": "Makmal Sains Anda",
+            "s1_2_1": "Peraturan Makmal",
+            "s1_2_2": "Peralatan Keselamatan",
+            "s1_2_3": "Fungsi Radas",
+            "s1_2_4": "Lukisan Saintifik",
+            "s1_2_5": "Simbol Amaran"
+        }
+    },
+    "en": {
+        "common": {
+            "btn_back": "Back",
+            "btn_next": "Next",
+            "btn_home": "Main Menu",
+            "btn_start": "Start",
+            "btn_power": "Quit",
+            "btn_skip": "Skip Video",
+            "select_chapter": "Select Chapter",
+            "loading": "Loading..."
+        },
+        "shell": {
+            "sidebar_title": "Table of Contents",
+            "course_title": "Introduction to Science and Lab Safety",
+            "power_title": "Exit to Start",
+            "home_title": "Back to Main Menu",
+            "back_title": "Back"
+        },
+        "title": {
+            "btn_start": "Start Learning",
+            "audio_toggle": "Play/Stop Audio"
+        },
+        "toc": {
+            "heading": "Buku Pintar Contents",
+            "subheading": "Select Chapter",
+            "badge_bab": "Chapter",
+            "badge_topik": "Topic"
+        },
+        "menu": {
+            "heading": "Learning Module Contents",
+            "subheading": "Select Learning Component",
+            "card_watch": "Watch & Learn",
+            "card_watch_desc": "Animated videos and content notes.",
+            "card_activity": "Activity",
+            "card_activity_desc": "Interactive simulation exercises.",
+            "card_quiz": "Assessment",
+            "card_quiz_desc": "Test your understanding.",
+            "card_summary": "Summary",
+            "card_summary_desc": "Concise summary and glossary.",
+            "item_content": "Content",
+            "item_interactive": "Interactive",
+            "item_practice": "Practice",
+            "item_quiz": "Quiz",
+            "item_summary": "Summary",
+            "item_glossary": "Glossary",
+            "item_mindmap": "Mind Map",
+            "action_watch": "Start Learning",
+            "action_activity": "Start Activity",
+            "action_quiz": "Try Quiz",
+            "action_summary": "View Summary",
+            "item_content": "Content",
+            "item_interactive": "Interactive",
+            "item_practice": "Practice",
+            "item_quiz": "Quiz",
+            "item_summary": "Summary",
+            "item_glossary": "Glossary",
+            "item_mindmap": "Mind Map"
+        },
+        "objectives": {
+            "heading": "Learning Standards",
+            "badge": "Chapter 2",
+            "intro": "The learning objectives for this topic include the introduction of apparatus, warning symbols, and safety measures.",
+            "list": [
+                "Identify and state the functions of apparatus used in the science laboratory.",
+                "Identify danger warning symbols and examples of hazardous materials in the laboratory.",
+                "Draw and label apparatus commonly used in the laboratory and classify apparatus based on their uses.",
+                "Justify rules and safety measures in the science laboratory."
+            ],
+            "btn_next": "Start Intro Video"
+        },
+        "topic_selection": {
+            "heading": "Select Topic",
+            "subheading": "Please select a topic below to begin.",
+            "breadcrumb_watch": "Watch",
+            "breadcrumb_activity": "Activity"
+        },
+        "quiz": {
+            "shell_title": "Formative Assessment",
+            "shell_title_result": "Results",
+            "breadcrumb": "Assessment",
+            "intro_badge": "Assessment",
+            "intro_heading": "Test Your Understanding",
+            "intro_description": "This assessment contains <b>10 questions</b>. Choose the most accurate answer. Each question has a <b>60-second</b> time limit and feedback will be shown after each answer.",
+            "btn_start": "Start Assessment",
+            "btn_back": "Back",
+            "btn_next": "Next Question",
+            "btn_results": "View Results",
+            "btn_check": "Check Answer",
+            "btn_retry": "Retry",
+            "btn_finish_pass": "Finish & Go to Menu",
+            "btn_finish_fail": "Back to Menu",
+            "question_label": "Question",
+            "score_label": "Your Score",
+            "feedback_correct": "Your answer is correct!",
+            "feedback_wrong": "Your answer is incorrect.",
+            "result_pass_heading": "Congratulations!",
+            "result_pass_desc": "You have mastered this topic excellently.",
+            "result_fail_heading": "Try Again!",
+            "result_fail_desc": "Keep trying until all answers are correct.",
+            "matching_instruction": "Please mark <b>(✔)</b> for the correct function of each apparatus.",
+            "matching_header": "Laboratory Apparatus",
+            "questions": [
+                {
+                    "id": 1,
+                    "question": "Which of the following is an UNSAFE action in the science lab?<br><br><span style='font-size: 0.9em;'>i. Wearing safety goggles<br>ii. Running in the lab<br>iii. Following teacher's instructions</span>",
+                    "options": ["i only", "ii only", "i and iii", "ii and iii"],
+                    "explanation": "Running in the lab can cause accidents and injuries."
+                },
+                {
+                    "id": 2,
+                    "question": "Why must laboratory safety rules be followed?",
+                    "options": ["To finish experiments quickly", "To avoid punishment", "To prevent accidents and injuries", "To attract teacher's attention"]
+                },
+                {
+                    "id": 3,
+                    "question": "Which of these are personal protective equipment?<br><br><span style='font-size: 0.9em;'>i. Safety goggles<br>ii. Lab coat<br>iii. Thermometer</span>",
+                    "options": ["i and ii only", "ii and iii only", "i and iii only", "i, ii and iii"]
+                },
+                {
+                    "id": 4,
+                    "question": "What equipment is used to rinse eyes if splashed with chemicals?",
+                    "options": ["Fire extinguisher", "First aid kit", "Eye wash station", "Fume hood"]
+                },
+                {
+                    "id": 5,
+                    "question": "What is the function of a measuring cylinder?",
+                    "options": ["Measuring mass", "Measuring temperature", "Measuring volume of liquid", "Heating materials"]
+                },
+                {
+                    "id": 6,
+                    "type": "matching",
+                    "question": "Choose the correct function for each of the following laboratory apparatus.",
+                    "rows": ["Measuring cylinder", "Bunsen burner", "Beaker"],
+                    "columns": ["Measuring liquid volume", "Heating materials", "Storing materials"]
+                },
+                {
+                    "id": 7,
+                    "question": "Which is a characteristic of a correct scientific drawing?",
+                    "options": ["Shaded drawing", "Curved label lines", "Clear and continuous lines", "3D shaped drawing"]
+                },
+                {
+                    "id": 8,
+                    "question": "Which statement is CORRECT about labeling scientific diagrams?<br><br><span style='font-size: 0.9em;'>i. Label lines must be straight<br>ii. Label lines must not cross<br>iii. Labels are written neatly</span>",
+                    "options": ["i and iii only", "ii and iii only", "i and ii only", "i, ii and iii"]
+                },
+                {
+                    "id": 9,
+                    "question": "Which symbol shows flammable materials?",
+                    "options": ["Skull symbol", "Flame symbol", "Radioactive symbol", "Biohazard symbol"]
+                },
+                {
+                    "id": 10,
+                    "question": "Which of the following are danger warning symbols in the lab?<br><br><span style='font-size: 0.9em;'>i. Toxic materials<br>ii. Radioactive materials<br>iii. Recyclable materials</span>",
+                    "options": ["i and ii only", "ii and iii only", "i and iii only", "i, ii and iii"]
+                }
+            ]
+        },
+        "activity": {
+            "question": "Question",
+            "selection_heading": "Choose Activity Type",
+            "selection_subheading": "Do you want to play a game or do a simulation?",
+            "card_game": "Game",
+            "card_game_desc": "Lab Challenge",
+            "card_game_action": "Start Playing",
+            "card_interactive": "Interactive",
+            "card_interactive_desc": "Simulation: Can This Be Done?",
+            "card_interactive_action": "Start Simulation",
+            "shell_title_selection": "Activity Selection",
+            "game_btn_allow": "ALLOW",
+            "game_btn_block": "BLOCK",
+            "game_score_label": "Score",
+            "game_gate_label": "GATE",
+            "game_win_heading": "Congratulations!",
+            "game_win_desc": "You have completed the lab challenge.",
+            "game_wrong_alert": "Wrong! The lab door is closed.",
+            "game_shell_title": "Game: Lab Challenge",
+            "game_activity_label": "Activity",
+            "interactive_yes": "YES",
+            "interactive_no": "NO",
+            "interactive_correct": "CORRECT",
+            "interactive_wrong": "WRONG",
+            "interactive_situation_label": "Situation",
+            "interactive_finish_alert": "Activity Finished!",
+            "interactive_shell_title": "Activity: Can This Be Done?",
+            "interactive_placeholder_img": "IMAGE",
+            "a124": {
+                "badge": "Activity 1.2.4",
+                "intro_heading": "Scientific Apparatus Diagrams: Correct or Wrong?",
+                "intro_desc": "Determine whether the shown scientific drawings are correct or incorrect based on the characteristics of good scientific drawings.",
+                "q1": "Is this scientific drawing of a beaker drawn in two dimensions and labeled correctly?",
+                "q1_exp": "Correct! Scientific drawings must be in 2D, with straight and non-crossing labels.",
+                "q2": "Is this scientific drawing of a measuring cylinder correct?",
+                "q2_exp": "Incorrect. Scientific drawings must be in 2 dimensions, not 3D with shading.",
+                "q3": "Is this scientific drawing labeled correctly?",
+                "q3_exp": "Incorrect. Label lines must be straight, non-crossing, and without arrows.",
+                "q4": "Is this scientific drawing of a test tube drawn with the correct proportions?",
+                "q4_exp": "Incorrect. The size and shape of the apparatus must be proportional and balanced.",
+                "q5": "Is this scientific drawing of a wire gauze drawn correctly?",
+                "q5_exp": "Correct! This drawing meets all the criteria of a good scientific drawing.",
+                "q6": "Does this drawing show an evaporating dish used for heating and evaporating materials?",
+                "q6_exp": "Correct. This drawing shows an evaporating dish used as a container for heating and evaporating materials during experiments.",
+                "q7": "Does this drawing show straight lines drawn using a ruler?",
+                "q7_exp": "The lines in this drawing are not straight and were not drawn using a ruler. Therefore, this drawing does not meet the characteristics of a scientific drawing.",
+                "ans_correct": "Correct",
+                "ans_wrong": "Wrong",
+                "explanation_label": "Explanation",
+                "result_fail_desc": "You need to get a full score to pass."
+            },
+            "a121": {
+                "helper": "Click on icons to learn more",
+                "btn_understand": "Got it",
+                "markers": {
+                    "m1": {
+                        "title": "Wearing Safety Goggles",
+                        "desc": "This action protects the eyes from chemical splashes."
+                    },
+                    "m2": {
+                        "title": "Keep Flammable Materials Away",
+                        "desc": "This action reduces the risk of fire in the laboratory."
+                    },
+                    "m3": {
+                        "title": "Pointing the Test Tube End Toward Others",
+                        "desc": "This action can cause injury to others."
+                    },
+                    "m4": {
+                        "title": "Inhaling Chemicals Directly",
+                        "desc": "This action can be harmful to health."
+                    },
+                    "m5": {
+                        "title": "Eating or Drinking in the Lab",
+                        "desc": "This action can cause contamination and poisoning."
+                    },
+                    "m6": {
+                        "title": "Placing Flammable Materials Near Open Flames",
+                        "desc": "This action can cause fire or explosions."
+                    }
+                }
+            },
+            "articulate": {
+                "not_found": "Activity Not Found",
+                "select_topic": "Please select a topic to start the activity.",
+                "details": {
+                    "1.2.1": {
+                        "title": "Safe or Unsafe?",
+                        "description": "Drag each statement to the <b>Safe</b> or <b>Unsafe</b> category based on <b>lab safety rules</b>."
+                    },
+                    "1.2.2": {
+                        "title": "Safety Equipment in the Science Lab",
+                        "description": "Rotate to select safety equipment, then choose the correct function for that equipment."
+                    },
+                    "1.2.3": {
+                        "title": "Laboratory Apparatus and Functions",
+                        "description": "Match each apparatus with its correct function."
+                    },
+                    "1.2.4": {
+                        "title": "Scientific Apparatus Diagrams: Correct or Wrong?",
+                        "description": "Determine whether the shown scientific apparatus diagram is correct or incorrect."
+                    },
+                    "1.2.5": {
+                        "title": "Danger Warning Symbols in the Lab",
+                        "description": "Find and click on the hidden danger warning symbols. Each clicked symbol will display its information."
+                    }
+                }
+            }
+        },
+        "watch": {
+            "page": "Page",
+            "btn_next_overlay": "Next",
+            "transcript_title": "Notes & Info",
+            "summary_label": "Page Summary",
+            "completion_heading": "Congratulations!",
+            "completion_desc": "You have finished learning this topic.",
+            "btn_modal_next": "Next Topic",
+            "btn_modal_back": "Back to List",
+            "shell_title": "Watch and Learn"
+        },
+        "summary": {
+            "selection_title": "Summary",
+            "intipati_title": "Core Content",
+            "glosari_title": "Glossary",
+            "mindmap_title": "Mind Map",
+            "mindmap_heading": "Interactive Mind Map",
+            "mindmap_instruction": "Zoom In/Out: Click (+/-). Drag: Click and move. Expand: Click (+) nodes.",
+            "glosari_heading": "Glossary of Terms",
+            "intipati": {
+                "subtitle": "Introduction to Science and Lab Safety",
+                "points": [
+                    "Science studies nature through observation and experiments.",
+                    "Science is important in daily life and helps solve problems.",
+                    "The science lab is where experiments are conducted using apparatus and chemicals.",
+                    "Rules and safety measures must be followed to prevent accidents.",
+                    "Safety equipment protects students during experiments.",
+                    "Laboratory apparatus has specific functions and must be used correctly.",
+                    "Scientific drawings and diagrams must be drawn according to rules.",
+                    "Danger warning symbols warn about risks in the laboratory."
+                ]
+            },
+            "glossary": [
+                {
+                    "term": "Hazardous materials",
+                    "def": "Materials that can cause harm to health or safety if not handled correctly."
+                },
+                {
+                    "term": "Beaker",
+                    "def": "Laboratory apparatus used to contain, mix, and heat chemicals."
+                },
+                {
+                    "term": "Safety goggles",
+                    "def": "Eye protection equipment used to prevent chemical splashes or debris from entering the eyes."
+                },
+                {
+                    "term": "Label line",
+                    "def": "Straight lines used to label parts of apparatus in scientific drawings or diagrams."
+                },
+                {
+                    "term": "Laboratory safety",
+                    "def": "Steps taken to prevent accidents while conducting activities in the science lab."
+                },
+                {
+                    "term": "Scientific drawing",
+                    "def": "Drawings of apparatus or structures drawn in two dimensions according to specific rules."
+                }
+            ],
+            "mindmap": {
+                "rootTitle": "Chapter 1",
+                "rootSubtitle": "Introduction to Scientific Investigation",
+                "l2": {
+                    "1.1": "Science in Daily Life",
+                    "1.2": "Your Science Laboratory",
+                    "1.3": "Physical Quantities and Units",
+                    "1.4": "Measuring Instruments and Accuracy",
+                    "1.5": "Density",
+                    "1.6": "Scientific Investigation",
+                    "1.7": "Scientific Attitudes and Noble Values"
+                },
+                "l3": {
+                    "p1_1": "Role of science in life",
+                    "p1_2": "Examples of science at home and school",
+                    "p1_3": "Importance of science to humans",
+                    "p2_1": "Lab rules",
+                    "p2_2": "Safety apparatus",
+                    "p2_3": "Danger symbols",
+                    "p2_4": "Safe practices",
+                    "p2_5": "Risk situations",
+                    "p3_1": "Length",
+                    "p3_2": "Mass",
+                    "p4_1": "Measuring instruments",
+                    "p4_2": "Accuracy",
+                    "p4_3": "Precision",
+                    "p4_4": "Measurement errors",
+                    "p5_1": "Meaning of density",
+                    "p5_2": "Relationship between mass and volume",
+                    "p6_1": "Observation",
+                    "p6_2": "Hypothesis",
+                    "p6_3": "Experiment",
+                    "p6_4": "Conclusion",
+                    "p7_1": "Honest",
+                    "p7_2": "Meticulous",
+                    "p7_3": "Responsible"
+                }
+            }
+        },
+        "chapters": {
+            "badge_bab": "Chapter",
+            "badge_topik": "Topic",
+            "c1": "Introduction to Scientific Investigation",
+            "c2": "Cell as the Basic Unit of Life",
+            "c3": "Coordination and Response",
+            "c4": "Reproduction",
+            "c5": "Matter",
+            "c6": "Periodic Table",
+            "c7": "Air",
+            "c8": "Light and Optics",
+            "c9": "Earth",
+            "s1_1": "Science is Part of Daily Life",
+            "s1_2": "Your Science Laboratory",
+            "s1_2_1": "Laboratory Rules",
+            "s1_2_2": "Safety Equipment",
+            "s1_2_3": "Functions of Apparatus",
+            "s1_2_4": "Scientific Drawings",
+            "s1_2_5": "Warning Symbols"
+        }
+    }
+}

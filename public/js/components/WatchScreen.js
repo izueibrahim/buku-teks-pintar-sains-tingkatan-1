@@ -2,6 +2,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = DataService.level3Topics;
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
 
   const activeSub = selectedTopic || LEVEL_3_TOPICS[0];
   const contentPages = activeSub.contentPages || [{ type: 'video', title: 'Video Preview', content: 'Video preview content' }];
@@ -62,16 +63,16 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
 
                 <!-- Media & View Controls -->
                 ${currentPage.type === 'video' ? `
-                  <button id="btn-play-pause" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Play/Pause">
+                  <button id="btn-play-pause" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="${t('title.audio_toggle')}">
                     ${getIcon('Play', { size: 18 })}
                   </button>
                 ` : ''}
                 ${currentPage.audioSrc ? `
-                  <button id="btn-audio-control" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Play/Stop Audio">
+                  <button id="btn-audio-control" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="${t('title.audio_toggle')}">
                     ${getIcon('Volume2', { size: 18 })}
                   </button>
                 ` : ''}
-                <button id="btn-toggle-transcript" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="Toggle Transcript">
+                <button id="btn-toggle-transcript" class="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center hover:bg-gray-100 transition-all active:scale-95" title="${t('watch.transcript_title')}">
                   ${getIcon('MediaView', { size: 18 })}
                 </button>
               </div>
@@ -89,7 +90,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                 <!-- Next Page Overlay (Hidden by default) -->
                 <div id="next-overlay" class="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm rounded-[2.5rem] hidden animate-in fade-in duration-500">
                   <button id="btn-next-overlay" class="group flex items-center gap-4 px-10 py-5 bg-[#F06972] border-4 border-black rounded-full shadow-[0_0_50px_rgba(240,105,114,0.4)] hover:scale-110 active:scale-95 transition-all">
-                    <span class="text-2xl font-black text-black uppercase tracking-widest">Seterusnya</span>
+                    <span class="text-2xl font-black text-black uppercase tracking-widest">${t('watch.btn_next_overlay')}</span>
                     <div class="w-10 h-10 rounded-full flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
                       ${getIcon('ChevronRight', { size: 24 })}
                     </div>
@@ -106,7 +107,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                            ${getIcon('FileText', { size: 18, className: 'text-white' })}
                         </div>
                         <div class="flex flex-col">
-                           <span class="text-[16px] font-black text-black uppercase tracking-widest leading-none mb-1">Nota & Info</span>
+                           <span class="text-[16px] font-black text-black uppercase tracking-widest leading-none mb-1">${t('watch.transcript_title')}</span>
                      </div>
                   </div>
                   <div class="p-8overflow-y-auto custom-scrollbar flex-1">
@@ -114,7 +115,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
                       ${activeSub.transcript}
                     </p>
                     <div class="mt-6 pt-6 border-t border-gray-100 bg-gray-50/50 -mx-8 -mb-8 p-8">
-                       <span class="text-[10px] text-black uppercase tracking-widest block mb-3">Ringkasan Halaman ${currentPageIndex + 1}:</span>
+                       <span class="text-[10px] text-black uppercase tracking-widest block mb-3">${t('watch.summary_label')} ${t('watch.page')} ${currentPageIndex + 1}:</span>
                        <div class="p-4 bg-white rounded-xl border border-black shadow-sm">
                           <p class="text-md text-black font-bold leading-snug">
                             ${currentPage.title}
@@ -138,16 +139,16 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
           <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             ${getIcon('Check', { size: 40, className: 'text-green-600' })}
           </div>
-          <h3 class="text-2xl font-black text-gray-900 mb-2">Tahniah!</h3>
-          <p class="text-gray-500 font-medium mb-8">Anda telah selesai mempelajari topik ini.</p>
+          <h3 class="text-2xl font-black text-gray-900 mb-2">${t('watch.completion_heading')}</h3>
+          <p class="text-gray-500 font-medium mb-8">${t('watch.completion_desc')}</p>
 
           <div class="flex flex-col gap-3">
             <button id="btn-modal-next-topic" class="w-full py-4 bg-[#F06972] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
-              Topik Seterusnya
+              ${t('watch.btn_modal_next')}
               ${getIcon('ChevronRight', { size: 20 })}
             </button>
             <button id="btn-modal-back" class="w-full py-4 bg-[#F6AE4F] border-2 border-black rounded-xl text-black font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
-              ${getIcon('ChevronLeft', { size: 20 })} Kembali ke Senarai
+              ${getIcon('ChevronLeft', { size: 20 })} ${t('watch.btn_modal_back')}
             </button>
           </div>
         </div>
@@ -316,7 +317,7 @@ window.WatchScreen = function ({ selectedTopic, onHome, onBack, canGoBack, onTop
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Tonton dan Pelajari",
+    title: t('watch.shell_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic: onSelectTopic || onTopicChange,

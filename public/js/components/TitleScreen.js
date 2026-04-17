@@ -15,7 +15,7 @@ window.TitleScreen = function ({ onStart }) {
       <div class="absolute top-6 right-8 z-50">
         <button id="btn-audio-toggle" 
           class="w-14 h-14 rounded-full bg-[#F16B72] border-4 border-black flex items-center justify-center text-black transition-all hover:scale-110 active:scale-95 shadow-xl"
-          title="Pasang/Henti Audio"
+          title="${window.LanguageService.t('title.audio_toggle')}"
         >
           ${getIcon('Volume2', { size: 30 })}
         </button>
@@ -32,7 +32,7 @@ window.TitleScreen = function ({ onStart }) {
           class="group relative inline-flex items-center justify-center px-10 py-4 bg-[#F16B72] text-center text-black text-lg border border-black border-4 font-bold tracking-wide rounded-full overflow-hidden transition-all hover:scale-105 shadow-xl hover:shadow-2xl">
 
           <span class="relative z-10 flex items-center gap-3">
-            Mula ${getIcon('ChevronRight', { size: 32 })}
+            ${window.LanguageService.t('common.btn_start')} ${getIcon('ChevronRight', { size: 32 })}
           </span>
         </button>
       </div>

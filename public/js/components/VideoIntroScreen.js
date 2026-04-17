@@ -23,7 +23,7 @@ window.VideoIntroScreen = function ({ onNext }) {
       id="btn-skip"
       class="absolute bottom-8 right-8 px-6 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white text-sm font-bold transition-all z-20"
     >
-      Langkau Video (Skip)
+      ${window.LanguageService.t('common.btn_skip')}
     </button>
   `;
 

@@ -1,47 +1,49 @@
 window.InteractiveImage121 = function (props = {}) {
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
+
   const markers = [
     {
       id: 1,
       x: 21, y: 30,
       type: 'safe',
-      title: 'Memakai Cermin Mata Keselamatan',
-      desc: 'Perbuatan ini melindungi mata daripada percikan bahan kimia.'
+      title: t('activity.a121.markers.m1.title'),
+      desc: t('activity.a121.markers.m1.desc')
     },
     {
       id: 2,
       x: 30, y: 55,
       type: 'safe',
-      title: 'Jauhkan Bahan Mudah Terbakar',
-      desc: 'Perbuatan ini mengurangkan risiko kebakaran di dalam makmal.'
+      title: t('activity.a121.markers.m2.title'),
+      desc: t('activity.a121.markers.m2.desc')
     },
     {
       id: 3,
       x: 30, y: 35,
       type: 'unsafe',
-      title: 'Mengahalakan Hujung Tabung Uji Ke Arah Rakan',
-      desc: 'Perbuatan ini boleh menyebabkan kecederaan kepada orang lain.'
+      title: t('activity.a121.markers.m3.title'),
+      desc: t('activity.a121.markers.m3.desc')
     },
     {
       id: 4,
       x: 80, y: 30,
       type: 'unsafe',
-      title: 'Menghidu Bahan Kimia Secara Terus',
-      desc: 'Perbuatan ini boleh membahayakan kesihatan.'
+      title: t('activity.a121.markers.m4.title'),
+      desc: t('activity.a121.markers.m4.desc')
     },
     {
       id: 5,
       x: 63, y: 55,
       type: 'unsafe',
-      title: 'Makan atau Minum di Dalam Makmal',
-      desc: 'Perbuatan ini boleh menyebabkan pencemaran dan keracunan.'
+      title: t('activity.a121.markers.m5.title'),
+      desc: t('activity.a121.markers.m5.desc')
     },
     {
       id: 6,
       x: 59, y: 23,
       type: 'unsafe',
-      title: 'Meletakan Bahan Mudah Terbakar Berdekatan Dengan Api',
-      desc: 'Perbuatan ini boleh menyebabkan kebakaran atau letupan.'
+      title: t('activity.a121.markers.m6.title'),
+      desc: t('activity.a121.markers.m6.desc')
     }
   ];
 
@@ -89,7 +91,7 @@ window.InteractiveImage121 = function (props = {}) {
           </p>
           
           <button id="faham-marker-btn" class="w-full py-5 bg-[#F06972] border-2 border-black text-white rounded-2xl font-black text-sm hover:bg-[#F06972] transition-all hover:scale-[1.02] active:scale-95 shadow-lg uppercase tracking-widest">
-            Faham
+            ${t('activity.a121.btn_understand')}
           </button>
         </div>
       </div>
@@ -98,7 +100,7 @@ window.InteractiveImage121 = function (props = {}) {
     <!-- Helper text -->
     <div class="w-full absolute top-8 left-1/4 pointer-events-none transition-opacity ${activeMarker ? 'opacity-0' : 'opacity-100'}">
       <span class="bg-[#F6AE4F] text-black px-6 py-3 rounded-full text-xs font-black backdrop-blur-xl border border-black border-2 shadow-2xl -translate-x-1/2 -translate-y-1/2 tracking-[0.2em] uppercase">
-        Klik pada ikon untuk mengetahui lebih lanjut
+        ${t('activity.a121.helper')}
       </span>
     </div>
   `;

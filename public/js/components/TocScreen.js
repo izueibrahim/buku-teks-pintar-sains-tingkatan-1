@@ -34,23 +34,32 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
     const hasPrev = currentPage > 0;
     const hasNext = currentPage < totalPages - 1;
 
-    // Build dot indicators
-    const dotsHtml = Array.from({ length: totalPages }, (_, i) => `
-      <button data-dot="${i}" class="toc-dot w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentPage ? 'bg-[#F06972] w-6' : 'bg-gray-300 hover:bg-gray-400'}"></button>
+    // Build number indicators
+    const numbersHtml = Array.from({ length: totalPages }, (_, i) => `
+      <button data-page="${i}" class="toc-page-num w-10 h-10 flex items-center justify-center rounded-full text-sm font-bold transition-all duration-300 ${i === currentPage ? 'bg-[#F06972] text-white shadow-lg scale-110' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}">
+        ${i + 1}
+      </button>
     `).join('');
+
+    const t = (key) => window.LanguageService.t(key);
+    const getChapterTitle = (chap) => {
+      const key = `chapters.c${chap.id}`;
+      const trans = t(key);
+      return trans !== key ? trans : chap.title;
+    };
 
     content.innerHTML = `
       <div class="w-full max-w-7xl">
         <div class="text-center mb-10 animate-in fade-in slide-in-from-bottom-4">
-          <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">Kandungan Buku Pintar</span>
-          <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Bab</h2>
+          <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">${t('toc.heading')}</span>
+          <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">${t('toc.subheading')}</h2>
           <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
         </div>
 
         <!-- Slider wrapper -->
         <div class="relative">
           <!-- Prev Arrow -->
-          <button id="toc-prev" class="absolute -left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white border-2 border-black shadow-md hover:bg-black hover:text-white transition-all ${hasPrev ? '' : 'opacity-30 cursor-not-allowed'}">
+          <button id="toc-prev" class="absolute -left-16 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white border-2 border-black shadow-md hover:bg-black hover:text-white transition-all ${hasPrev ? '' : 'opacity-30 cursor-not-allowed'}">
             ${getIcon('ChevronLeft', { size: 22 })}
           </button>
 
@@ -74,7 +83,7 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
                   <!-- Header: Badge & Status -->
                   <div class="flex justify-between items-start mb-4 relative z-10">
                     <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-widest uppercase ${isLocked ? 'bg-gray-200 text-gray-500' : 'bg-[#F06972] text-white'}">
-                      Bab ${chapterNum}
+                      ${t('toc.badge_bab')} ${chapterNum}
                     </span>
                     ${isLocked ?
           getIcon('Lock', { size: 14, className: 'text-gray-400' }) :
@@ -89,13 +98,13 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
 
                   <!-- Title -->
                   <h3 class="text-lg font-bold leading-tight relative z-10 pr-4 ${isLocked ? 'text-gray-400' : 'text-black'}">
-                    ${chap.title}
+                    ${getChapterTitle(chap)}
                   </h3>
 
                   <!-- Action Indicator (Active only) -->
                   ${!isLocked ? `
                     <div class="mt-auto pt-4 flex items-center gap-2 text-[10px] font-bold text-black transition-colors relative z-10 uppercase">
-                      AKSES KANDUNGAN <span class="rotate-180 transition-transform inline-block">${getIcon('ArrowLeft', { size: 12 })}</span>
+                      ${t('common.loading')} <span class="rotate-180 transition-transform inline-block">${getIcon('ArrowLeft', { size: 12 })}</span>
                     </div>
                   ` : ''}
                 </button>
@@ -104,14 +113,14 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
           </div>
 
           <!-- Next Arrow -->
-          <button id="toc-next" class="absolute -right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white border-2 border-black shadow-md hover:bg-black hover:text-white transition-all ${hasNext ? '' : 'opacity-30 cursor-not-allowed'}">
+          <button id="toc-next" class="absolute -right-16 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white border-2 border-black shadow-md hover:bg-black hover:text-white transition-all ${hasNext ? '' : 'opacity-30 cursor-not-allowed'}">
             ${getIcon('ChevronRight', { size: 22 })}
           </button>
         </div>
 
-        <!-- Dot Pagination -->
-        <div class="flex justify-center items-center gap-2 mt-8">
-          ${dotsHtml}
+        <!-- Number Pagination -->
+        <div class="flex justify-center items-center gap-4 mt-8">
+          ${numbersHtml}
         </div>
       </div>
     `;
@@ -140,10 +149,10 @@ window.TocScreen = function ({ onSelectChapter, onHome, onBack, canGoBack, bread
       });
     }
 
-    // Dot listeners
-    content.querySelectorAll('.toc-dot').forEach(dot => {
-      dot.addEventListener('click', () => {
-        const page = parseInt(dot.getAttribute('data-dot'), 10);
+    // Number pagination listeners
+    content.querySelectorAll('.toc-page-num').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = parseInt(btn.getAttribute('data-page'), 10);
         goToPage(page);
       });
     });

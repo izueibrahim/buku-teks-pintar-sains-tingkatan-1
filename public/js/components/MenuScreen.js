@@ -5,9 +5,9 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
   const menuCards = DataService.menuCards;
 
   const renderContent = () => {
-    // ... rest of renderContent logic ...
+    const t = (key) => window.LanguageService.t(key);
     const content = document.createElement('div');
-    content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center";
+    content.className = "flex-1 p-8 md:p-12 bg-white flex flex-col items-center justify-center overflow-y-auto";
     content.style.backgroundImage = "url('src/bg/bg3.png')";
     content.style.backgroundSize = "cover";
     content.style.backgroundPosition = "center";
@@ -16,8 +16,8 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
     content.innerHTML = `
         <div class="max-w-[1400px] mx-auto">
           <div class="text-center mb-16 animate-in fade-in slide-in-from-bottom-4">
-            <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">Kandungan Modul Pembelajaran</span>
-            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">Pilih Komponen Pembelajaran</h2>
+            <span class="text-xs font-bold text-2xl text-black uppercase tracking-widest mb-4 block">${t('menu.heading')}</span>
+            <h2 class="text-4xl md:text-5xl font-black text-[#F6AE4F] mb-6">${t('menu.subheading')}</h2>
             <div class="h-1 w-20 bg-[#F06972] mx-auto"></div>
           </div>
           
@@ -38,7 +38,13 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
                   <div class="flex flex-col gap-1.5">
                     ${card.items.map((item) => `
                       <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-black tracking-widest uppercase text-white" style="background-color: ${card.color}">
-                        ${item}
+                        ${item === 'Kandungan' ? t('menu.item_content') : 
+                          item === 'Interaktif' ? t('menu.item_interactive') : 
+                          item === 'Latihan' ? t('menu.item_practice') : 
+                          item === 'Kuiz' ? t('menu.item_quiz') : 
+                          item === 'Intipati' ? t('menu.item_summary') :
+                          item === 'Glosari' ? t('menu.item_glossary') :
+                          item === 'Peta Minda' ? t('menu.item_mindmap') : item}
                       </span>
                     `).join('')}
                   </div>
@@ -50,16 +56,16 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
                 <!-- Content -->
                 <div class="relative z-10 mt-auto">
                   <h3 class="text-2xl font-black mb-3 leading-tight text-gray-900 group-hover:text-black transition-colors">
-                    ${card.title}
+                    ${t(`menu.card_${card.id}`)}
                   </h3>
                   <p class="text-gray-500 text-xs font-medium leading-relaxed max-w-[200px]">
-                    ${card.desc}
+                    ${t(`menu.card_${card.id}_desc`)}
                   </p>
                 </div>
 
                 <!-- Action Footer -->
                 <div class="mt-8 pt-4 border-t border-gray-100 flex items-center gap-2 text-[10px] font-black transition-all relative z-10 uppercase group-hover:gap-4 text-gray-900">
-                  ${card.actionText} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
+                  ${t(`menu.action_${card.id}`)} <span class="rotate-180 transition-transform inline-block group-hover:-translate-x-1">${getIcon('ChevronLeft', { size: 20 })}</span>
                 </div>
               </button>
             `).join('')}
@@ -77,7 +83,7 @@ window.MenuScreen = function ({ selectedTopic, onNavigate, onHome, onBack, canGo
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Menu Utama",
+    title: window.LanguageService.t('common.btn_home'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,

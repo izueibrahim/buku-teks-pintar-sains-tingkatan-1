@@ -59,6 +59,7 @@ const DataService = {
     async init() {
         try {
             await Promise.all([
+                this.load('translations'),
                 this.load('course-meta'),
                 this.load('chapters'),
                 this.load('ui-strings'),
@@ -71,6 +72,12 @@ const DataService = {
                 this.load('summary/glossary'),
                 this.load('summary/mindmap')
             ]);
+
+            // Initialize LanguageService after translations are loaded
+            if (window.LanguageService) {
+                await window.LanguageService.init();
+            }
+
             console.log('DataService: all data loaded successfully');
         } catch (err) {
             console.error('DataService: init failed —', err);

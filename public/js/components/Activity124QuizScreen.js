@@ -2,57 +2,58 @@
 window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, selectedTopic, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
 
   // Quiz questions for Activity 1.2.4
   const ACTIVITY_124_QUESTIONS = [
     {
       id: 1,
-      question: "Adakah lukisan saintifik bikar ini dilukis dalam bentuk dua dimensi dan dilabel dengan betul?",
+      question: t('activity.a124.q1'),
       imageSrc: "./src/img/activiti1.png",
       correctAnswer: true, // YA
-      explanation: "Betul! Lukisan saintifik mestilah dalam bentuk 2D, dengan label yang lurus dan tidak bersilang."
+      explanation: t('activity.a124.q1_exp')
     },
     {
       id: 2,
-      question: "Adakah lukisan saintifik silinder penyukat ini betul?",
+      question: t('activity.a124.q2'),
       imageSrc: "./src/img/activiti2.png",
       correctAnswer: false, // TIDAK
-      explanation: "Salah. Lukisan saintifik mestilah dalam bentuk 2 dimensi, bukan 3D dengan bayang."
+      explanation: t('activity.a124.q2_exp')
     },
     {
       id: 3,
-      question: "Adakah lukisan saintifik ini dilabel dengan betul?",
+      question: t('activity.a124.q3'),
       imageSrc: "./src/img/activiti3.png",
       correctAnswer: false, // TIDAK
-      explanation: "Salah. Garisan label mesti lurus, tidak bersilang, dan tiada anak panah."
+      explanation: t('activity.a124.q3_exp')
     },
     {
       id: 4,
-      question: "Adakah lukisan saintifik tabung uji ini dilukis dengan kadar banding yang betul?",
+      question: t('activity.a124.q4'),
       imageSrc: "./src/img/activiti4.png",
       correctAnswer: false, // TIDAK
-      explanation: "Salah. Saiz dan bentuk radas mesti berkadar dan seimbang."
+      explanation: t('activity.a124.q4_exp')
     },
     {
       id: 5,
-      question: "Adakah lukisan saintifik kasa dawai ini dilukis dengan betul?",
+      question: t('activity.a124.q5'),
       imageSrc: "./src/img/activiti5.png",
       correctAnswer: true, // YA
-      explanation: "Betul! Lukisan ini memenuhi semua kriteria lukisan saintifik yang baik."
+      explanation: t('activity.a124.q5_exp')
     },
     {
       id: 6,
-      question: "Adakah lukisan ini menunjukkan piring penyejat yang digunakan untuk memanaskan dan menyejat bahan?",
+      question: t('activity.a124.q6'),
       imageSrc: "./src/img/activiti6.png",
       correctAnswer: true, // YA
-      explanation: "Betul. Lukisan ini menunjukkan piring penyejat yang digunakan sebagai bekas untuk memanaskan dan menyejat bahan semasa eksperimen dijalankan."
+      explanation: t('activity.a124.q6_exp')
     },
     {
       id: 7,
-      question: "Adakah lukisan ini menunjukkan garisan lurus yang dilukis menggunakan pembaris?",
+      question: t('activity.a124.q7'),
       imageSrc: "./src/img/activiti7.png",
       correctAnswer: false, // TIDAK
-      explanation: "Garisan dalam lukisan ini tidak lurus dan tidak dilukis menggunakan pembaris. Oleh itu, lukisan ini tidak memenuhi ciri lukisan saintifik."
+      explanation: t('activity.a124.q7_exp')
     }
   ];
 
@@ -151,10 +152,10 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
           ${getIcon('ClipboardCheck', { size: 64, className: 'text-white' })}
         </div>
         
-        <span class="text-sm font-black text-black/40 uppercase tracking-[0.2em] mb-4 block">Aktiviti 1.2.4</span>
-        <h2 class="text-xl md:text-6xl font-black text-black mb-8 leading-tight">Rajah Radas Saintifik: Betul atau Salah?</h2>
+        <span class="text-sm font-black text-black/40 uppercase tracking-[0.2em] mb-4 block">${t('activity.a124.badge')}</span>
+        <h2 class="text-xl md:text-6xl font-black text-black mb-8 leading-tight">${t('activity.a124.intro_heading')}</h2>
         <p class="text-2xl text-black/60 font-medium mb-16 leading-relaxed max-w-2xl mx-auto">
-          Tentukan sama ada lukisan saintifik yang ditunjukkan adalah betul atau salah berdasarkan ciri-ciri lukisan saintifik yang baik.
+          ${t('activity.a124.intro_desc')}
         </p>
         
         <div class="flex flex-col sm:flex-row gap-6 justify-center">
@@ -162,13 +163,13 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
             id="btn-back-to-list"
             class="px-12 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
           >
-            ${getIcon('ChevronLeft', { size: 24 })} Kembali ke Senarai
+            ${getIcon('ChevronLeft', { size: 24 })} ${t('common.btn_back')}
           </button>
           <button 
             id="btn-start"
             class="px-12 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-xl font-black hover:bg-[#F06972] flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
           >
-            Mula Aktiviti ${getIcon('ChevronRight', { size: 24 })}
+            ${t('common.btn_start')} ${getIcon('ChevronRight', { size: 24 })}
           </button>
         </div>
       </div>
@@ -193,13 +194,13 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
           ${isPassed ? getIcon('Award', { size: 64, className: 'text-white' }) : getIcon('XCircle', { size: 64, className: 'text-white' })}
         </div>
         
-        <h2 class="text-xl md:text-5xl font-black text-black mb-6">${isPassed ? "Tahniah!" : "Cuba Lagi!"}</h2>
+        <h2 class="text-xl md:text-5xl font-black text-black mb-6">${isPassed ? t('quiz.result_pass_heading') : t('quiz.result_fail_heading')}</h2>
         <p class="text-xl text-black/60 font-medium mb-12">
-          ${isPassed ? "Anda telah menguasai topik lukisan saintifik dengan cemerlang." : "Anda perlu mendapatkan markah penuh untuk lulus."}
+          ${isPassed ? t('quiz.result_pass_desc') : t('activity.a124.result_fail_desc')}
         </p>
         
         <div class="bg-gray-50 rounded-[2.5rem] p-10 border-4 border-black mb-12 w-80 mx-auto">
-          <span class="text-sm font-black text-black/30 uppercase tracking-[0.2em] block mb-4">Skor Anda</span>
+          <span class="text-sm font-black text-black/30 uppercase tracking-[0.2em] block mb-4">${t('quiz.score_label')}</span>
           <span class="text-5xl font-black ${isPassed ? 'text-[#71B17B]' : 'text-[#F06972]'} leading-none">
             ${window.activity124Score}<span class="text-black/20 text-4xl">/${ACTIVITY_124_QUESTIONS.length}</span>
           </span>
@@ -208,12 +209,12 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
         <div class="flex flex-col sm:flex-row gap-6 justify-center">
           ${!isPassed ? `
             <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-xl font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-              ${getIcon('RotateCcw', { size: 24 })} Ulang Semula
+              ${getIcon('RotateCcw', { size: 24 })} ${t('quiz.btn_retry')}
             </button>
           ` : ''}
           
           <button id="btn-finish" class="px-10 py-5 rounded-full border-4 border-black ${isPassed ? 'bg-black text-white hover:bg-black/90' : 'bg-[#F06972] text-black hover:bg-gray-50'} text-xl font-black flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-            ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 24 })}
+            ${isPassed ? t('quiz.btn_finish_pass') : t('quiz.btn_finish_fail')} ${getIcon('ChevronRight', { size: 24 })}
           </button>
         </div>
       </div>
@@ -260,15 +261,14 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
           <div class="w-full md:w-1/2 p-12 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
             <div class="absolute top-0 right-0 p-10 opacity-10">
             </div>
-            <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.activity124CurrentQ + 1}</span>
+            <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">${t('quiz.question_label')} ${window.activity124CurrentQ + 1}</span>
             <h3 class="text-xl md:text-xl font-black leading-tight relative z-10 mb-8">
               ${question.question}
             </h3>
             <div class="mt-4 p-6 bg-white/5 rounded-2xl border-2 border-white/10 relative z-10">
               <span class="text-xs font-black text-white/40 uppercase tracking-[0.2em] block mb-3">
               ${question.imageSrc
-        ? `<p class="text-gray-200 text-lg font-medium italic mb-3"></p>
-           <div class="bg-white rounded-xl p-4 mt-3">
+        ? `<div class="bg-white rounded-xl p-4 mt-3">
              <img src="${question.imageSrc}" alt="Lukisan Saintifik" class="w-full h-auto max-h-64 object-contain mx-auto" />
            </div>`
         : `<p class="text-gray-200 text-lg font-medium italic">${question.visual}</p>`
@@ -296,7 +296,7 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
                   <div class="w-10 h-10 rounded-xl border-2 border-current flex items-center justify-center">
                     ${getIcon('Check', { size: 24 })}
                   </div>
-                  <span class="text-lg tracking-tighter">Betul</span>
+                  <span class="text-lg tracking-tighter">${t('activity.a124.ans_correct')}</span>
                 </div>
               </button>
 
@@ -317,9 +317,8 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
                   <div class="w-10 h-10 rounded-xl border-2 border-current flex items-center justify-center">
                     ${getIcon('X', { size: 24 })}
                   </div>
-                  <span class="text-lg tracking-tighter">Salah</span>
+                  <span class="text-lg tracking-tighter">${t('activity.a124.ans_wrong')}</span>
                 </div>
-                ${window.activity124ShowFeedback && question.correctAnswer === false ? getIcon('Award', { size: 24, className: 'text-[#71B17B]' }) : ''}
               </button>
             </div>
 
@@ -327,16 +326,16 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
               <div class="mt-10 animate-in slide-in-from-bottom-4 fade-in">
                 <div class="p-6 rounded-2xl mb-6 text-md font-bold flex items-center gap-3 ${isCorrect ? 'text-[#71B17B] bg-[#71B17B]/10' : 'text-[#F06972] bg-[#F06972]/10'}">
                   ${getIcon('Info', { size: 20 })}
-                  ${isCorrect ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
+                  ${isCorrect ? t('quiz.feedback_correct') : t('quiz.feedback_wrong')}
                 </div>
                 <div class="p-6 rounded-2xl bg-gray-50 border-2 border-black/5 text-black/80 text-sm mb-8 leading-relaxed font-medium">
-                  <strong>Penerangan:</strong> ${question.explanation}
+                  <strong>${t('activity.a124.explanation_label')}:</strong> ${question.explanation}
                 </div>
                 <button 
                   id="btn-next"
                   class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-lg hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                 >
-                  ${window.activity124CurrentQ < ACTIVITY_124_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
+                  ${window.activity124CurrentQ < ACTIVITY_124_QUESTIONS.length - 1 ? t('quiz.btn_next') : t('quiz.btn_results')} ${getIcon('ChevronRight', { size: 24 })}
                 </button>
               </div>
             ` : ''}
@@ -344,6 +343,46 @@ window.Activity124QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTo
         </div>
       </div>
     `;
+
+    // Event listeners for answer buttons
+    content.querySelectorAll('button[data-answer]').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(btn.dataset.answer === 'true'));
+    });
+
+    if (content.querySelector('#btn-next')) {
+      content.querySelector('#btn-next').addEventListener('click', nextQuestion);
+    }
+
+    return content;
+  };
+
+  let currentView;
+  if (window.activity124State === 'intro') {
+    currentView = renderIntro();
+  } else if (window.activity124State === 'finished') {
+    currentView = renderResult();
+  } else {
+    currentView = renderQuestion();
+  }
+
+  // Start timer if playing
+  if (window.activity124State === 'playing' && !window.activity124ShowFeedback) {
+    setTimeout(startTimer, 0);
+  }
+
+  return ModernShell({
+    children: currentView,
+    onHome, onBack,
+    canGoBack: window.activity124State === 'intro' ? false : canGoBack,
+    showHome: window.activity124State === 'intro' ? false : true,
+    title: t('menu.card_activity'),
+    breadcrumbs: breadcrumbs,
+    showSidebar: true,
+    onSelectTopic,
+    activeTopicId: selectedTopic?.id,
+    onTitle
+  });
+};
 
     // Event listeners for answer buttons
     content.querySelectorAll('button[data-answer]').forEach(btn => {

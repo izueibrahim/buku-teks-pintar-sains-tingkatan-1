@@ -110,41 +110,42 @@ class App {
 
     getBreadcrumbs() {
         if (this.view === 'title') return [];
+        const t = (key) => window.LanguageService.t(key);
 
         let crumbs = [];
 
         if (this.view === 'toc') {
-            crumbs = [{ label: 'Pilih Bab', view: 'toc' }];
+            crumbs = [{ label: t('toc.subheading'), view: 'toc' }];
         } else if (this.view === 'menu') {
-            crumbs = [{ label: 'Bab 2', view: 'toc' }, { label: 'Menu', view: 'menu' }];
+            crumbs = [{ label: `${t('toc.badge_bab')} 2`, view: 'toc' }, { label: t('common.btn_home'), view: 'menu' }];
         } else if (this.view === 'objectives') {
-            crumbs = [{ label: 'Bab 2', view: 'toc' }, { label: 'Standard Pembelajaran', view: 'objectives' }];
+            crumbs = [{ label: `${t('toc.badge_bab')} 2`, view: 'toc' }, { label: t('objectives.heading'), view: 'objectives' }];
         } else if (this.view === 'topic_selection') {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Pilih Topik', view: 'topic_selection' }];
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('topic_selection.heading'), view: 'topic_selection' }];
         } else if (this.view === 'watch') {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Tonton', view: 'topic_selection' }];
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('topic_selection.breadcrumb_watch'), view: 'topic_selection' }];
             if (this.selectedTopic) {
                 crumbs.push({ label: this.selectedTopic.number, view: 'watch' });
-                crumbs.push({ label: `Halaman ${this.watchCurrentPage + 1}`, view: 'watch' });
+                crumbs.push({ label: `${t('watch.page')} ${this.watchCurrentPage + 1}`, view: 'watch' });
             }
         } else if (this.view === 'activity') {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Aktiviti', view: 'topic_selection' }];
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('topic_selection.breadcrumb_activity'), view: 'topic_selection' }];
             const stepNum = (window.currentActivityStep || 0) + 1;
-            crumbs.push({ label: `Soalan ${stepNum}`, view: 'activity' });
+            crumbs.push({ label: `${t('activity.question')} ${stepNum}`, view: 'activity' });
         } else if (this.view === 'articulate_activity') {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Aktiviti', view: 'topic_selection' }];
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('topic_selection.breadcrumb_activity'), view: 'topic_selection' }];
             if (this.selectedTopic) {
                 crumbs.push({ label: this.selectedTopic.number, view: 'articulate_activity' });
             }
         } else if (this.view === 'quiz') {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Penilaian', view: 'quiz' }];
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('quiz.breadcrumb'), view: 'quiz' }];
             const qNum = (window.quizCurrentQ || 0) + 1;
-            crumbs.push({ label: `Soalan ${qNum}`, view: 'quiz' });
+            crumbs.push({ label: `${t('quiz.question')} ${qNum}`, view: 'quiz' });
         } else if (this.view === 'summary_selection' || this.view.startsWith('summary_')) {
-            crumbs = [{ label: 'Menu', view: 'menu' }, { label: 'Rumusan', view: 'summary_selection' }];
-            if (this.view === 'summary_intipati') crumbs.push({ label: 'Intipati', view: 'summary_intipati' });
-            if (this.view === 'summary_glosari') crumbs.push({ label: 'Glosari', view: 'summary_glosari' });
-            if (this.view === 'summary_mindmap' || this.view === 'summary_petaminda') crumbs.push({ label: 'Peta Minda', view: 'summary_mindmap' });
+            crumbs = [{ label: t('common.btn_home'), view: 'menu' }, { label: t('summary.selection_title'), view: 'summary_selection' }];
+            if (this.view === 'summary_intipati') crumbs.push({ label: t('summary.intipati_title'), view: 'summary_intipati' });
+            if (this.view === 'summary_glosari') crumbs.push({ label: t('summary.glosari_title'), view: 'summary_glosari' });
+            if (this.view === 'summary_mindmap' || this.view === 'summary_petaminda') crumbs.push({ label: t('summary.mindmap_title'), view: 'summary_mindmap' });
         }
 
         return crumbs;
@@ -203,7 +204,7 @@ class App {
                     ...commonProps,
                     activeSubChapterId: null, // Ensure sidebar shows Chapter list, not SubTopics
                     onSelectChapter: (id) => {
-                        if (id === '2') this.navigate('objectives');
+                        this.navigate('objectives');
                     }
                 });
                 break;

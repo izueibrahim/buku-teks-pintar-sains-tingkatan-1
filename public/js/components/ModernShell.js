@@ -6,6 +6,21 @@ window.ModernShell = function ({
   const LEVEL_1_CHAPTERS = DataService.level1Chapters;
   const LEVEL_2_SUBCHAPTERS = DataService.level2Subchapters;
   const LEVEL_3_TOPICS = DataService.level3Topics;
+  const t = (key) => window.LanguageService.t(key);
+
+  // Localized helpers
+  const getChapterTitle = (l1) => {
+    const key = `chapters.c${l1.id.split('.')[0]}`;
+    return t(key);
+  };
+  const getSubTitle = (l2) => {
+    const key = `chapters.s${l2.id.replace('.', '_')}`;
+    return t(key);
+  };
+  const getTopicTitle = (l3) => {
+    const key = `chapters.s${l3.id.replace(/\./g, '_')}`;
+    return t(key);
+  };
 
   // Persist sidebar state globally or locally within the session
   if (window.isSidebarCollapsed === undefined) {
@@ -68,7 +83,7 @@ window.ModernShell = function ({
 
     let innerHTML = `
       <div class="h-16 bg-[#F6AE4F] border-b-4 border-black flex items-center ${isCollapsed ? 'justify-center' : 'justify-between px-4'}">
-         ${!isCollapsed ? `<h3 class="font-black text-black text-[10px] tracking-[0.2em] uppercase whitespace-nowrap">Senarai Kandungan</h3>` : ''}
+         ${!isCollapsed ? `<h3 class="font-black text-black text-[10px] tracking-[0.2em] uppercase whitespace-nowrap">${t('shell.sidebar_title')}</h3>` : ''}
          <button id="toggle-sidebar" class="p-2 transition-transform hover:scale-110 active:scale-95 text-black">
            ${isCollapsed ? getIcon('ChevronRight', { size: 24 }) : getIcon('ChevronLeft', { size: 24 })}
          </button>    
@@ -97,7 +112,7 @@ window.ModernShell = function ({
         innerHTML += `
           <div>
             <button data-l1="${l1.id}" class="w-full text-left p-5 hover:bg-gray-50 flex justify-between items-center font-black text-xs border-b-4 border-black tracking-widest uppercase ${isL1Active ? 'text-[#F6AE4F]' : 'text-black'}">
-              ${l1.title}
+              ${getChapterTitle(l1)}
               <div class="transition-transform ${isExp1 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 16 })}</div>
             </button>
             ${isExp1 ? `
@@ -109,7 +124,7 @@ window.ModernShell = function ({
           return `
                     <div key="${l2.id}">
                       <button data-l2="${l2.id}" class="w-full text-left p-4 pl-8 hover:bg-gray-50 flex justify-between items-center text-[10px] font-black tracking-widest uppercase border-b-2 border-black/10 ${isL2Active ? 'text-[#F6AE4F]' : 'text-black'}">
-                         <span>${l2.id} ${l2.title}</span>
+                         <span>${l2.id} ${getSubTitle(l2)}</span>
                          <div class="transition-transform ${isExp2 ? 'rotate-180' : ''}">${getIcon('ChevronDown', { size: 14 })}</div>
                       </button>
                       ${isExp2 ? `
@@ -118,7 +133,7 @@ window.ModernShell = function ({
                             <button data-l3-id="${l3.id}" class="w-full text-left p-4 pl-12 text-[10px] font-black uppercase tracking-widest transition-all border-l-4
                               ${activeTopicId === l3.id ? 'bg-black text-white border-black' : 'text-black border-transparent hover:bg-gray-50'}
                             ">
-                              Topik ${l3.number} ${l3.title}
+                              Topik ${l3.number} ${getTopicTitle(l3)}
                             </button>
                           `).join('')}
                         </div>
@@ -140,8 +155,8 @@ window.ModernShell = function ({
         LEVEL_1_CHAPTERS.forEach(l1 => {
           const chapterNum = l1.id.split('.')[0];
           innerHTML += `
-             <button class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1 text-black font-black text-[10px] uppercase tracking-tighter" title="${l1.title}">
-               <span class="opacity-40 text-[8px]">Topik</span>
+             <button class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1 text-black font-black text-[10px] uppercase tracking-tighter" title="${getChapterTitle(l1)}">
+               <span class="opacity-40 text-[8px]">${t('toc.badge_bab')}</span>
                ${chapterNum}
              </button>
            `;
@@ -155,8 +170,8 @@ window.ModernShell = function ({
         topicsToShow.forEach(l3 => {
           innerHTML += `
              <button data-l3-id="${l3.id}" class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1
-               ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${l3.title}">
-               <span class="opacity-50 text-[8px]">Topik</span>
+               ${activeTopicId === l3.id ? 'bg-black text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${getTopicTitle(l3)}">
+               <span class="opacity-50 text-[8px]">${t('toc.badge_topik')}</span>
                ${l3.number}
              </button>
           `;
@@ -169,8 +184,8 @@ window.ModernShell = function ({
           siblings.forEach(s => {
             innerHTML += `
                <button data-l2-id="${s.id}" class="w-full text-center py-6 hover:bg-gray-50 border-b-4 border-black transition-all flex flex-col items-center justify-center gap-1
-                 ${activeSubChapterId === s.id ? 'bg-[#71B17B] text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${s.title}">
-                 <span class="opacity-40 text-[8px]">Bab</span>
+                 ${activeSubChapterId === s.id ? 'bg-[#71B17B] text-white' : 'text-black'} font-black text-[10px] uppercase tracking-tighter" title="${getSubTitle(s)}">
+                 <span class="opacity-40 text-[8px]">${t('toc.badge_bab')}</span>
                  ${s.id}
                </button>
             `;
@@ -220,12 +235,14 @@ window.ModernShell = function ({
       <div class="flex items-center gap-6">
         <div id="nav-back-container"></div>
         <div class="flex flex-col">
-          <span class="text-xs font-bold tracking-widest text-black uppercase mb-1">Pengenalan Sains Dan Langkah Keselamatan </span>
+          <span class="text-xs font-bold tracking-widest text-black uppercase mb-1">${t('shell.course_title')}</span>
           <h1 class="text-xl font-black tracking-tight text-black">${title || ''}</h1>
         </div>
       </div>
       
       <div class="flex items-center gap-3">
+        <div id="search-container"></div>
+        <div id="lang-toggle-container"></div>
         <div id="nav-home-container"></div>
         <div id="nav-title-container"></div>
       </div>
@@ -259,7 +276,7 @@ window.ModernShell = function ({
     homeBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-black  border-2 hover:border-black hover:bg-black hover:text-white transition-all text-sm font-bold";
     homeBtn.innerHTML = `
       ${getIcon('Home', { size: 24 })}
-      <span>Menu Utama</span>
+      <span>${t('common.btn_home')}</span>
     `;
     homeBtn.addEventListener('click', onHome);
     container.querySelector('#nav-home-container').appendChild(homeBtn);
@@ -269,12 +286,31 @@ window.ModernShell = function ({
   if (onTitle) {
     const titleBtn = document.createElement('button');
     titleBtn.className = "group flex items-center gap-2 px-5 py-2.5 rounded-full border-[#F06972] border-2 hover:border-[#F06972] hover:bg-[#F06972]/50 hover:text-white transition-all text-sm font-bold text-[#F06972]";
-    titleBtn.title = "Keluar ke Mula";
+    titleBtn.title = t('shell.power_title');
     titleBtn.innerHTML = `
       ${getIcon('LogOut', { size: 24 })}
     `;
     titleBtn.addEventListener('click', onTitle);
     container.querySelector('#nav-title-container').appendChild(titleBtn);
+  }
+
+  // Inject Language Toggle
+  const currentLang = window.LanguageService.getLanguage();
+  const langBtn = document.createElement('button');
+  langBtn.className = "flex items-center h-[48px] overflow-hidden rounded-full border-2 border-black font-black text-xs transition-all hover:scale-105 active:scale-95";
+  langBtn.innerHTML = `
+    <div class="px-4 h-full flex items-center justify-center ${currentLang === 'ms' ? 'bg-black text-white' : 'bg-white text-black'}">BM</div>
+    <div class="px-4 h-full flex items-center justify-center ${currentLang === 'en' ? 'bg-black text-white' : 'bg-white text-black'}">EN</div>
+  `;
+  langBtn.addEventListener('click', () => {
+    window.LanguageService.setLanguage(currentLang === 'ms' ? 'en' : 'ms');
+  });
+  container.querySelector('#lang-toggle-container').appendChild(langBtn);
+
+  // Inject Search Toggle
+  if (window.GlobalSearch) {
+    const searchEl = window.GlobalSearch();
+    container.querySelector('#search-container').appendChild(searchEl);
   }
 
   // Inject Breadcrumbs
@@ -284,7 +320,7 @@ window.ModernShell = function ({
 
     const homeCrumb = document.createElement('span');
     homeCrumb.className = "flex items-center gap-1 hover:text-black cursor-pointer transition-colors";
-    homeCrumb.textContent = "Mula";
+    homeCrumb.textContent = t('common.btn_start');
     homeCrumb.addEventListener('click', onTitle);
     bcContainer.appendChild(homeCrumb);
 

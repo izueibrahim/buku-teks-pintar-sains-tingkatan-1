@@ -2,6 +2,7 @@
 window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -14,10 +15,10 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('FileText', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-black mb-4 text-left">Intipati</h3>
-            <p class="text-black font-medium mb-10 flex-1 text-left">Ringkasan padat dan poin utama pembelajaran untuk rujukan cepat anda.</p>
+            <h3 class="h3-subsection text-black mb-4 text-left">${t('summary.intipati_title')}</h3>
+            <p class="text-black font-medium mb-10 flex-1 text-left">${t('menu.card_summary_desc')}</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Intipati <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
+               ${t('menu.action_summary')} <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
 
@@ -26,10 +27,10 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('BookOpen', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-black mb-4">Glosari</h3>
-            <p class="text-black font-medium mb-10 flex-1">Definisi dan istilah-istilah sains penting yang perlu anda ketahui dalam bab ini.</p>
+            <h3 class="h3-subsection text-black mb-4">${t('summary.glosari_title')}</h3>
+            <p class="text-black font-medium mb-10 flex-1">${t('menu.card_summary_desc')}</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Glosari <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
+               ${t('menu.action_summary')} <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
 
@@ -38,10 +39,10 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
             <div class="w-16 h-16 rounded-2xl bg-[#71B17B] flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
               ${getIcon('Lightbulb', { size: 32 })}
             </div>
-            <h3 class="h3-subsection text-black mb-4">Peta Minda</h3>
-            <p class="text-black font-medium mb-10 flex-1">Gambaran visual tentang bagaimana topik-topik dalam bab ini saling berkaitan.</p>
+            <h3 class="h3-subsection text-black mb-4">${t('summary.mindmap_title')}</h3>
+            <p class="text-black font-medium mb-10 flex-1">${t('menu.card_summary_desc')}</p>
             <div class="flex items-center gap-2 text-black font-bold group-hover:gap-4 transition-all">
-               Lihat Peta Minda <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
+               ${t('menu.action_summary')} <span class="rotate-180">${getIcon('ChevronLeft', { size: 16 })}</span>
             </div>
           </button>
         </div>
@@ -57,7 +58,7 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Rumusan",
+    title: t('summary.selection_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
@@ -69,9 +70,14 @@ window.SummarySelectionScreen = function ({ onNavigate, onHome, onBack, canGoBac
 // 2. Intipati Screen
 window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
-  const getIcon = window.getIcon;
-  const intipatiData = DataService.intipati;
-  const intipatiPoints = intipatiData.points || [];
+  const t = (key) => window.LanguageService.t(key);
+  
+  // Fetch from translations if available, else fallback to DataService
+  const tSubtitle = t('summary.intipati.subtitle');
+  const tPoints = t('summary.intipati.points');
+  
+  const subtitle = (tSubtitle && !tSubtitle.includes('summary.intipati')) ? tSubtitle : (DataService.intipati.subtitle || '');
+  const points = (Array.isArray(tPoints)) ? tPoints : (DataService.intipati.points || []);
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -80,13 +86,13 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
     content.innerHTML = `
         <div class="max-w-full mx-auto">
           <div class="mb-12">
-            <h2 class="h2-section text-gray-900 mb-4">${intipatiData.title || 'Intipati'}</h2>
-            <p class="text-lg text-black font-medium leading-relaxed pb-6">${intipatiData.subtitle || ''}</p>
+            <h2 class="h2-section text-gray-900 mb-4">${t('summary.intipati_title')}</h2>
+            <p class="text-lg text-black font-medium leading-relaxed pb-6">${subtitle}</p>
             <div class="h-1 w-20 bg-black"></div>
           </div>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            ${intipatiPoints.map((text, i) => `
+            ${points.map((text, i) => `
               <div class="card-info animate-in slide-in-from-bottom-4 flex gap-2 p-5 border-2 border-black rounded-2xl h-full shadow-sm" style="animation-delay: ${i * 100}ms">
                 <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">${i + 1}</div>
                 <p class="text-md text-black font-medium leading-relaxed">${text}</p>
@@ -102,7 +108,7 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Intipati",
+    title: t('summary.intipati_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
@@ -114,9 +120,10 @@ window.SummaryIntipatiScreen = function ({ onHome, onBack, canGoBack, breadcrumb
 // 3. Glosari Screen
 window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
-  const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
 
-  const glossary = DataService.glossary;
+  const tGlossary = t('summary.glossary');
+  const glossary = (Array.isArray(tGlossary)) ? tGlossary : DataService.glossary;
 
   const renderContent = () => {
     const content = document.createElement('div');
@@ -125,7 +132,7 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     content.innerHTML = `
         <div class="max-w-full mx-auto">
           <div class="mb-12">
-            <h2 class="h2-section text-gray-900 mb-4">Glosari Istilah</h2>
+            <h2 class="h2-section text-gray-900 mb-4">${t('summary.glosari_title')}</h2>
             <div class="h-1 w-20 bg-black"></div>
           </div>
           
@@ -146,7 +153,7 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Glosari",
+    title: t('summary.glosari_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
@@ -158,6 +165,7 @@ window.SummaryGlosariScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
 // 4. Mindmap Screen
 window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs, onSelectTopic, activeTopicId, onTitle }) {
   const ModernShell = window.ModernShell;
+  const t = (key) => window.LanguageService.t(key);
 
   // Local State
   const state = {
@@ -181,9 +189,27 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   };
 
   const mindmapData = DataService.mindmap;
-  const level2Data = mindmapData.level2Data || [];
-  const rootTitle = mindmapData.rootTitle || 'Bab 1';
-  const rootSubtitle = mindmapData.rootSubtitle || 'Pengenalan Penyiasatan Saintifik';
+  
+  // Translated titles
+  const rootTitle = t('summary.mindmap.rootTitle') || mindmapData.rootTitle || 'Bab 1';
+  const rootSubtitle = t('summary.mindmap.rootSubtitle') || mindmapData.rootSubtitle || 'Pengenalan Penyiasatan Saintifik';
+
+  const level2Data = (mindmapData.level2Data || []).map(node => {
+     const tText = t(`summary.mindmap.l2.${node.id}`);
+     return {
+       ...node,
+       text: (tText && !tText.includes('summary.mindmap.l2')) ? tText : node.text,
+       l3: node.l3.map((l3Node, index) => {
+         // Using a constructed key like p1_1 (p[node.id]_[index+1])
+         const pKey = `p${node.id.replace('.', '_')}_${index + 1}`;
+         const tL3Text = t(`summary.mindmap.l3.${pKey}`);
+         return {
+           ...l3Node,
+           text: (tL3Text && !tL3Text.includes('summary.mindmap.l3')) ? tL3Text : l3Node.text
+         };
+       })
+     };
+  });
 
   const renderSVG = () => {
     return `
@@ -257,8 +283,8 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
     container.innerHTML = `
         <div class="max-w-7xl w-full h-full flex flex-col">
           <div class="mb-8">
-            <h2 class="h2-section text-black mb-4">Peta Minda Interaktif</h2>
-            <p class="text-black font-bold">Klik pada ikon <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold">+</span><span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-black text-lg font-bold">-</span> untuk mengembangkan topik. Klik dan seret untuk gerak, gunakan butang zoom untuk melaras saiz.</p>
+            <h2 class="h2-section text-black mb-4">${t('summary.mindmap_title')}</h2>
+            <p class="text-black font-bold">${t(window.LanguageService.currentLanguage === 'en' ? 'summary.mindmap_instruction_en' : 'summary.mindmap_instruction')}</p>
           </div>
 
           <div class="flex-1 bg-white rounded-3xl border border-black shadow-sm relative flex items-center justify-center overflow-hidden bg-dot-pattern min-h-[400px]" id="svg-container">
@@ -266,13 +292,13 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
             
             <!-- Floating Controls -->
             <div class="absolute bottom-6 right-6 flex flex-col gap-3">
-              <button id="zoom-in" class="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors">
+              <button id="zoom-in" class="w-12 h-12 rounded-full bg-white shadow-lg border-2 border-black flex items-center justify-center hover:bg-gray-50 transition-colors">
                 ${window.getIcon('Plus', { size: 24 })}
               </button>
-              <button id="zoom-out" class="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors">
+              <button id="zoom-out" class="w-12 h-12 rounded-full bg-white shadow-lg border-2 border-black flex items-center justify-center hover:bg-gray-50 transition-colors">
                 ${window.getIcon('Minus', { size: 24 })}
               </button>
-              <button id="reset-view" class="w-12 h-12 rounded-full bg-[#F06972] text-white shadow-lg flex items-center justify-center hover:bg-[#F06972]/80 transition-colors">
+              <button id="reset-view" class="w-12 h-12 rounded-full bg-[#F06972] border-2 border-black text-white shadow-lg flex items-center justify-center hover:bg-[#F06972]/80 transition-colors">
                 ${window.getIcon('RefreshCw', { size: 20 })}
               </button>
             </div>
@@ -391,7 +417,7 @@ window.SummaryMindmapScreen = function ({ onHome, onBack, canGoBack, breadcrumbs
   return ModernShell({
     children: renderContent(),
     onHome, onBack, canGoBack,
-    title: "Peta Minda",
+    title: t('summary.mindmap_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,

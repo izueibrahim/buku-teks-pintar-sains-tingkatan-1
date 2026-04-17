@@ -1,7 +1,22 @@
 window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadcrumbs, onTitle }) {
   const ModernShell = window.ModernShell;
-  const QUIZ_QUESTIONS = DataService.quizQuestions;
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
+
+  // Fetch questions from translations
+  const tQuestions = t('quiz.questions');
+  const DATA_QUESTIONS = DataService.quizQuestions; // Reference for logical mapping/indices
+  
+  // Merge translations with logical data (correctIndex, correctMapping)
+  const QUIZ_QUESTIONS = (Array.isArray(tQuestions)) ? tQuestions.map((q, idx) => {
+    const original = DATA_QUESTIONS[idx] || {};
+    return {
+      ...q,
+      type: original.type,
+      correctIndex: original.correctIndex,
+      correctMapping: original.correctMapping
+    };
+  }) : DATA_QUESTIONS;
 
   // Global state persistence for this POC
   if (window.quizGameState === undefined) window.quizGameState = 'intro'; // 'intro', 'playing', 'finished'
@@ -12,7 +27,6 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
   if (window.quizMatchingAnswers === undefined) window.quizMatchingAnswers = {};
 
   // Timer State (New)
-  // We use a global variable for the timer ID to clear it properly on re-renders
   if (window.quizTimeLeft === undefined) window.quizTimeLeft = 60;
 
   // Clear any existing timer when re-rendering to prevent duplicates
@@ -140,11 +154,10 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
            ${getIcon('ClipboardCheck', { size: 64, className: 'text-white' })}
          </div>
          
-         <span class="text-sm font-black text-black uppercase tracking-[0.2em] mb-4 block">Penilaian</span>
-         <h2 class="text-5xl md:text-6xl font-black text-black mb-8 leading-tight">Uji Kefahaman Anda</h2>
+         <span class="text-sm font-black text-black uppercase tracking-[0.2em] mb-4 block">${t('quiz.intro_badge')}</span>
+         <h2 class="text-5xl md:text-6xl font-black text-black mb-8 leading-tight">${t('quiz.intro_heading')}</h2>
          <p class="text-2xl text-black/80 font-medium mb-16 leading-relaxed max-w-2xl mx-auto">
-           Penilaian ini mengandungi <b>10 soalan</b>. Pilih jawapan yang paling tepat. Setiap soalan mempunyai masa <b>60 saat</b> dan maklum balas akan dipaparkan selepas setiap jawapan.
-
+           ${t('quiz.intro_description')}
          </p>
          
          <div class="flex flex-col sm:flex-row gap-6 justify-center">
@@ -152,13 +165,13 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
              id="btn-back-to-list"
              class="px-12 py-5 rounded-full border-4 border-black bg-white text-black text-md font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
-             ${getIcon('ChevronLeft', { size: 24 })} Kembali
+             ${getIcon('ChevronLeft', { size: 24 })} ${t('quiz.btn_back')}
            </button>
            <button 
              id="btn-start"
              class="px-12 py-5 rounded-full bg-[#F06972] border-4 border-black text-white text-md font-black hover:bg-[#F06972] flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
            >
-             Mula Penilaian ${getIcon('ChevronRight', { size: 24 })}
+             ${t('quiz.btn_start')} ${getIcon('ChevronRight', { size: 24 })}
            </button>
          </div>
       </div>
@@ -183,13 +196,13 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
            ${isPassed ? getIcon('Award', { size: 64, className: 'text-white' }) : getIcon('XCircle', { size: 64, className: 'text-white' })}
          </div>
          
-         <h2 class="text-5xl md:text-6xl font-black text-black mb-6">${isPassed ? "Tahniah!" : "Cuba Lagi!"}</h2>
+         <h2 class="text-5xl md:text-6xl font-black text-black mb-6">${isPassed ? t('quiz.result_pass_heading') : t('quiz.result_fail_heading')}</h2>
          <p class="text-2xl text-black/60 font-medium mb-12">
-           ${isPassed ? "Anda telah menguasai topik ini dengan cemerlang." : "Teruskan mencuba sehingga semua jawapan adalah betul."}
+           ${isPassed ? t('quiz.result_pass_desc') : t('quiz.result_fail_desc')}
          </p>
          
          <div class="bg-gray-50 rounded-[2.5rem] p-10 border-4 border-black mb-12 w-80 mx-auto">
-           <span class="text-xs font-black text-black/30 uppercase tracking-[0.2em] block mb-4">Skor Anda</span>
+           <span class="text-xs font-black text-black/30 uppercase tracking-[0.2em] block mb-4">${t('quiz.score_label')}</span>
            <span class="text-8xl font-black ${isPassed ? 'text-[#71B17B]' : 'text-[#F06972]'} leading-none">
              ${window.quizScore}<span class="text-black/20 text-2xl">/${QUIZ_QUESTIONS.length}</span>
            </span>
@@ -197,11 +210,11 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
          <div class="flex flex-col sm:flex-row gap-6 justify-center">
              <button id="btn-retry" class="px-10 py-5 rounded-full border-4 border-black bg-white text-black text-md font-black hover:bg-gray-50 flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-               ${getIcon('RotateCcw', { size: 24 })} Ulang Semula
+               ${getIcon('RotateCcw', { size: 24 })} ${t('quiz.btn_retry')}
              </button>
            
            <button id="btn-finish" class="px-10 py-5 rounded-full border-4 bg-[#F06972]   border-black ${isPassed ? 'bg-[#71B17B] text-white hover:bg-black/90' : 'bg-white text-black hover:bg-gray-50'} text-md font-black flex items-center justify-center gap-4 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-             ${isPassed ? "Selesai & Ke Menu" : "Kembali ke Menu"} ${getIcon('ChevronRight', { size: 24 })}
+             ${isPassed ? t('quiz.btn_finish_pass') : t('quiz.btn_finish_fail')} ${getIcon('ChevronRight', { size: 24 })}
            </button>
          </div>
       </div>
@@ -223,13 +236,12 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     let feedbackContent = '';
     if (window.quizShowFeedback) {
       const bannerStyle = isCorrect ? "text-[#71B17B] bg-[#71B17B]/10" : "text-[#F06972] bg-[#F06972]/10";
-      const icon = isCorrect ? getIcon('Check', { size: 20 }) : getIcon('X', { size: 20 });
 
       feedbackContent = `
         <div class="mt-4 animate-in slide-in-from-bottom-4 fade-in">
           <div class="p-6 rounded-2xl mb-4 text-md font-bold flex items-center gap-3 ${bannerStyle}">
             ${getIcon('Info', { size: 20 })}
-            ${isCorrect ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
+            ${isCorrect ? t('quiz.feedback_correct') : t('quiz.feedback_wrong')}
           </div>
         </div>
       `;
@@ -255,21 +267,21 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
            <div class="bg-white rounded-[2.5rem] border-4 border-black overflow-hidden min-h-[400px] flex flex-col md:flex-row">
               <!-- Left Panel: Question -->
-              <div class="w-full md:w-1/3 p-10 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
+              <div class="w-full md:w-1/2 p-10 bg-[#71B17B] border-r-4 border-black text-white flex flex-col justify-center relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-10 opacity-10">
                     ${getIcon('HelpCircle', { size: 200 })}
                 </div>
-                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.quizCurrentQ + 1}</span>
+                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">${t('quiz.question_label')} ${window.quizCurrentQ + 1}</span>
                 <h3 class="text-3xl font-black leading-tight relative z-10">${question.question}</h3>
               </div>
 
               <!-- Right Panel: Matching Grid -->
-              <div class="w-full md:w-2/3 p-10 pt-8 flex flex-col relative bg-white">
+              <div class="w-full md:w-1/2 p-10 pt-8 flex flex-col relative bg-white">
                 <div class="overflow-x-auto flex-1">
                   <table class="w-full border-collapse">
                     <thead>
                       <tr>
-                        <th class="p-4 text-left font-black text-black uppercase tracking-wider w-1/3 border-b-2 border-black/10">Radas Makmal</th>
+                        <th class="p-4 text-left font-black text-black uppercase tracking-wider w-1/3 border-b-2 border-black/10">${t('quiz.matching_header')}</th>
                         ${question.columns.map(col => `
                           <th class="p-4 text-center font-black text-black uppercase tracking-wider align-top text-xs border-b-2 border-black/10">
                             ${col}
@@ -313,7 +325,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
 
                 <div class="mt-6 flex items-center gap-3 text-xs font-bold text-black/40">
                     <div class="w-4 h-4 rounded-full border-2 border-black/20"></div>
-                    <span>Sila tanda <b>(✔)</b> pada fungsi yang betul bagi setiap radas.</span>
+                    <span>${t('quiz.matching_instruction')}</span>
                 </div>
 
                 <!-- Action Section -->
@@ -325,7 +337,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                        id="btn-next"
                        class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-md hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                      >
-                       ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
+                       ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? t('quiz.btn_next') : t('quiz.btn_results')} ${getIcon('ChevronRight', { size: 24 })}
                      </button>
                   ` : `
                      <button 
@@ -333,7 +345,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                        class="w-full py-5 bg-black border-4 border-black text-white rounded-2xl font-black text-md hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3 disabled:opacity-30 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none"
                        ${Object.keys(window.quizMatchingAnswers).length < question.rows.length ? 'disabled' : ''}
                      >
-                       Semak Jawapan ${getIcon('CheckCircle', { size: 24 })}
+                       ${t('quiz.btn_check')} ${getIcon('CheckCircle', { size: 24 })}
                      </button>
                   `}
                 </div>
@@ -389,7 +401,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                 <div class="absolute top-0 right-0 p-10 opacity-10">
                     ${getIcon('HelpCircle', { size: 240 })}
                 </div>
-                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">Soalan ${window.quizCurrentQ + 1}</span>
+                <span class="text-xs font-black text-black/50 uppercase tracking-[0.2em] mb-4 relative z-10">${t('quiz.question_label')} ${window.quizCurrentQ + 1}</span>
                 <h3 class="text-3xl md:text-2xl font-black leading-tight relative z-10">
                   ${question.question}
                 </h3>
@@ -427,13 +439,13 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
                  <div class="mt-8 animate-in slide-in-from-bottom-4 fade-in">
                    <div class="p-6 rounded-2xl mb-6 text-md font-bold flex items-center gap-3 ${window.quizSelectedOption === question.correctIndex ? 'text-[#71B17B] bg-[#71B17B]/10' : 'text-[#F06972] bg-[#F06972]/10'}">
                      ${getIcon('Info', { size: 20 })}
-                     ${window.quizSelectedOption === question.correctIndex ? "Jawapan anda betul!" : "Jawapan kurang tepat."}
+                     ${window.quizSelectedOption === question.correctIndex ? t('quiz.feedback_correct') : t('quiz.feedback_wrong')}
                    </div>
                     <button 
                       id="btn-next"
                       class="w-full py-5 bg-[#F06972] border-4 border-black text-white rounded-2xl font-black text-xl hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
                     >
-                      ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? 'Soalan Seterusnya' : 'Lihat Keputusan'} ${getIcon('ChevronRight', { size: 24 })}
+                      ${window.quizCurrentQ < QUIZ_QUESTIONS.length - 1 ? t('quiz.btn_next') : t('quiz.btn_results')} ${getIcon('ChevronRight', { size: 24 })}
                     </button>
                  </div>
                ` : ''}
@@ -473,7 +485,7 @@ window.QuizScreen = function ({ onHome, onBack, canGoBack, onSelectTopic, breadc
     onHome, onBack,
     canGoBack: window.quizGameState === 'intro' ? false : canGoBack,
     showHome: window.quizGameState === 'intro' ? false : true,
-    title: window.quizGameState === 'finished' ? "Keputusan" : "Penilaian Formatif",
+    title: window.quizGameState === 'finished' ? t('quiz.shell_title_result') : t('quiz.shell_title'),
     breadcrumbs: breadcrumbs,
     showSidebar: true,
     onSelectTopic,
