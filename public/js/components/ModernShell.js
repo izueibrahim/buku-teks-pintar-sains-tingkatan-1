@@ -316,29 +316,28 @@ window.ModernShell = function ({
   // Inject Breadcrumbs
   if (breadcrumbs.length > 0) {
     const bcContainer = container.querySelector('#breadcrumbs-container');
-    bcContainer.className = "px-8 py-3 bg-[#71B17B] border-2 border-black flex items-center gap-2 text-xs font-medium text-white overflow-x-auto";
+    bcContainer.className = "px-8 py-3 bg-[#71B17B] border-t-2 border-b-2 border-black flex items-center gap-2 text-xs font-bold text-white overflow-x-auto selection:bg-white selection:text-black";
 
     const homeCrumb = document.createElement('span');
-    homeCrumb.className = "flex items-center gap-1 hover:text-black cursor-pointer transition-colors";
+    homeCrumb.className = "flex items-center gap-1 hover:text-black/70 cursor-pointer transition-colors whitespace-nowrap";
     homeCrumb.textContent = t('common.btn_start');
     homeCrumb.addEventListener('click', onTitle);
     bcContainer.appendChild(homeCrumb);
 
     breadcrumbs.forEach((crumb, index) => {
       const sep = document.createElement('div');
-      sep.className = "flex items-center gap-2";
-      sep.innerHTML = `<div class="text-gray-400">${getIcon('ChevronRight', { size: 12 })}</div>`;
+      sep.className = "flex items-center px-1";
+      sep.innerHTML = `<div class="text-white/80">${getIcon('ChevronRight', { size: 14 })}</div>`;
       bcContainer.appendChild(sep);
 
       const span = document.createElement('span');
       // Current page is last index, other pages are clickable
       const isLast = index === breadcrumbs.length - 1;
-      span.className = `whitespace-nowrap ${isLast ? 'text-black font-bold' : 'hover:text-black cursor-pointer transition-colors'}`;
+      span.className = `whitespace-nowrap ${isLast ? 'text-white' : 'hover:text-black/70 cursor-pointer transition-colors opacity-90'}`;
       span.textContent = crumb.label;
 
       if (!isLast && crumb.view) {
         span.addEventListener('click', () => {
-          // Access app instance from window to navigate
           if (window.app) window.app.navigate(crumb.view);
         });
       }

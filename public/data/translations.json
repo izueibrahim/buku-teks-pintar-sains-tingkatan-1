@@ -24,7 +24,8 @@
         "toc": {
             "heading": "Kandungan Buku Pintar",
             "subheading": "Pilih Bab",
-            "badge_bab": "Bab"
+            "badge_bab": "Bab",
+            "badge_topik": "Topik"
         },
         "menu": {
             "heading": "Kandungan Modul Pembelajaran",
@@ -64,7 +65,7 @@
         "topic_selection": {
             "heading": "Pilih Topik",
             "subheading": "Sila pilih topik di bawah untuk memulakan.",
-            "breadcrumb_watch": "Tonton",
+            "breadcrumb_watch": "Tonton & Pelajari",
             "breadcrumb_activity": "Aktiviti"
         },
         "quiz": {
@@ -448,7 +449,7 @@
         "topic_selection": {
             "heading": "Select Topic",
             "subheading": "Please select a topic below to begin.",
-            "breadcrumb_watch": "Watch",
+            "breadcrumb_watch": "Watch & Learn",
             "breadcrumb_activity": "Activity"
         },
         "quiz": {

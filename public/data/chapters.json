@@ -56,15 +56,51 @@
         }
     ],
     "level1Chapters": [
-        { "id": "1.0", "title": "Bab 1: Pengenalan kepada Penyiasatan Saintifik", "active": true },
-        { "id": "2.0", "title": "Bab 2: Sel sebagai Unit Asas Hidupan", "active": false },
-        { "id": "3.0", "title": "Bab 3: Koordinasi dan Gerak Balas", "active": false },
-        { "id": "4.0", "title": "Bab 4: Pembiakan", "active": false },
-        { "id": "5.0", "title": "Bab 5: Jirim", "active": false },
-        { "id": "6.0", "title": "Bab 6: Jadual Berkala", "active": false },
-        { "id": "7.0", "title": "Bab 7: Udara", "active": false },
-        { "id": "8.0", "title": "Bab 8: Cahaya dan Optik", "active": false },
-        { "id": "9.0", "title": "Bab 9: Bumi", "active": false }
+        {
+            "id": "1.0",
+            "title": "Bab 1: Pengenalan kepada Penyiasatan Saintifik",
+            "active": true
+        },
+        {
+            "id": "2.0",
+            "title": "Bab 2: Sel sebagai Unit Asas Hidupan",
+            "active": false
+        },
+        {
+            "id": "3.0",
+            "title": "Bab 3: Koordinasi dan Gerak Balas",
+            "active": false
+        },
+        {
+            "id": "4.0",
+            "title": "Bab 4: Pembiakan",
+            "active": false
+        },
+        {
+            "id": "5.0",
+            "title": "Bab 5: Jirim",
+            "active": false
+        },
+        {
+            "id": "6.0",
+            "title": "Bab 6: Jadual Berkala",
+            "active": false
+        },
+        {
+            "id": "7.0",
+            "title": "Bab 7: Udara",
+            "active": false
+        },
+        {
+            "id": "8.0",
+            "title": "Bab 8: Cahaya dan Optik",
+            "active": false
+        },
+        {
+            "id": "9.0",
+            "title": "Bab 9: Bumi",
+            "active": false
+        }
     ],
     "level2Subchapters": [
         {
@@ -220,30 +256,6 @@
                     "type": "iframe",
                     "title": "Simbol Amaran Bahaya",
                     "iframeSrc": "./articulate-content/Content-1.2.5/index.html",
-                    "audioSrc": "./src/audio/audio5.wav",
-                    "description": "Uji pengetahuan anda mengenai maksud simbol amaran bahaya dan contoh bahan yang berkaitan."
-                }
-            ]
-        },
-        {
-            "id": "1.2.6",
-            "parentId": "1.2",
-            "number": "1.2.6",
-            "title": "Teka Radas - Test",
-            "desc": "Mengenal pasti simbol amaran bahaya di dalam makmal sains dan contohnya",
-            "transcript": "Di dalam makmal sains, simbol digunakan untuk memberi amaran tentang bahaya.",
-            "contentPages": [
-                {
-                    "type": "video",
-                    "title": "Simbol Bahaya Test",
-                    "content": "Kenali simbol bahan beracun, mudah terbakar, dll.",
-                    "videoSrc": "./src/video/video6.mp4",
-                    "description": "Pengenalan kepada simbol-simbol amaran bahaya pada bahan kimia dan langkah berjaga-jaga."
-                },
-                {
-                    "type": "iframe",
-                    "title": "Simbol Amaran Bahaya Test",
-                    "iframeSrc": "./articulate-content/Content-1.2.6/index.html",
                     "audioSrc": "./src/audio/audio5.wav",
                     "description": "Uji pengetahuan anda mengenai maksud simbol amaran bahaya dan contoh bahan yang berkaitan."
                 }
