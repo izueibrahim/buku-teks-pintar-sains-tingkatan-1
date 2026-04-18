@@ -2,6 +2,7 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
   const ModernShell = window.ModernShell;
   const LEVEL_3_TOPICS = DataService.level3Topics;
   const getIcon = window.getIcon;
+  const t = (key) => window.LanguageService.t(key);
 
   // ... (rest of renderContent)
 
@@ -14,13 +15,14 @@ window.TopicSelectionScreen = function ({ onSelectTopic, onHome, onBack, canGoBa
     content.style.backgroundPosition = "center";
     content.style.backgroundRepeat = "no-repeat";
 
-
-    const t = (key) => window.LanguageService.t(key);
     const getLocalizedTopicTitle = (topic) => {
       const key = `chapters.s${topic.id.replace(/\./g, '_')}`;
       const trans = t(key);
       return trans !== key ? trans : topic.title;
     };
+
+    const THEME_COLOR = nextModule === 'activity' ? '#F6AE4F' : '#529FBE';
+    const THEME_COLOR_2 = nextModule === 'activity' ? '#f49a2a' : '#3f8cae';
 
     content.innerHTML = `
         <div class="w-full max-w-6xl">

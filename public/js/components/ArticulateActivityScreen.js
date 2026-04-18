@@ -44,7 +44,7 @@ window.ArticulateActivityScreen = function ({ selectedTopic, onHome, onBack, can
     if (!selectedTopic || !selectedTopic.number) {
       return null;
     }
-    return `articulate-activity/Activity-${selectedTopic.number}/index.html`;
+    return `./articulate-activity/Activity-${selectedTopic.number}/index.html`;
   };
 
   const startActivity = () => {
